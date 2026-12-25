@@ -112,6 +112,12 @@
   outline-offset: -2px; /* inside, so clipped containers cannot hide it */
 }
 
+/* On a filled button an accent ring would not show: it goes further in, in the label's colour */
+:root[data-tdm-ui] :is(#actionbar > a.button.preferred:not(a.preferred ~ a.preferred), [role="menuitem"][handle="dataSave"], .divpopuproot button.primary, .navigation .currentpage):focus-visible {
+  outline-color: var(--ui-on-accent) !important;
+  outline-offset: -4px;
+}
+
 /* The menu and sidebar are dark in TOPdesk's light theme: the ring takes their text colour */
 :root[data-tdm-ui] :is([role="navigation"], [guielement="topdesk-menu"]) :focus-visible {
   outline-color: currentColor !important;

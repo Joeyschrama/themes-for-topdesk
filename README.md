@@ -60,7 +60,7 @@
 - **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
   label.
 - **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
-- **Readable:** the theme colours are tested against WCAG AA contrast.
+- **Readable:** every theme is tested against WCAG AA contrast, including hover, selected and focus states.
 - **Applied early,** as a page starts loading, to avoid a white flash.
 - **Your own domain:** works on on-premise and vanity TOPdesk addresses, enabled one domain at a time.
 - **New look (beta, off by default, since 1.1.0):** a calmer design for incidents, assets, the TOPdesk Menu,

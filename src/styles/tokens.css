@@ -15,7 +15,7 @@
   --tdm-surface-2: #1f242d;
   --tdm-surface-3: #2a303b;
   --tdm-border: #2d333f;
-  --tdm-border-strong: #6e7681;
+  --tdm-border-strong: #737b86;
   --tdm-text: #e6edf3;
   --tdm-text-2: #9198a1;
   --tdm-accent: #4c9aff;
@@ -57,7 +57,7 @@
   --tdm-surface-2: #2a2b30;
   --tdm-surface-3: #34363c;
   --tdm-border: #3a3c43;
-  --tdm-border-strong: #787b84;
+  --tdm-border-strong: #7c7f88;
   --tdm-text: #d9dbe0;
   --tdm-text-2: #a7abb4;
   --tdm-accent: #78a9f0;
@@ -97,23 +97,26 @@
   --tdm-surface-2: #353c4a;
   --tdm-surface-3: #414a5b;
   --tdm-border: #434c5e;
-  --tdm-border-strong: #8591a8;
+  --tdm-border-strong: #8b97ae;
   --tdm-text: #eceff4;
   --tdm-text-2: #bcc5d6;
-  --tdm-accent: #88c0d0;
+  --tdm-accent: #8fc6d6;
   --tdm-accent-hover: #a3d2df;
   --tdm-accent-strong: #3b6e8f;
   --tdm-on-accent: #242933;
   --tdm-keep: 38%;
   --tdm-keep-dark: 30%;
-  --tdm-danger: #ff9b93;
+  --tdm-danger: #ffa8a1;
   --tdm-success: #62d272;
-  --tdm-insight: #caa6ff;
+  --tdm-insight: #d4b6ff;
   --tdm-tint-l: 0.37;
   --tdm-tint-c: 0.032;
   --tdm-fill-l: 0.44;
   --tdm-fill-c: 0.088;
   --tdm-line-l: 0.58;
+  --tdm-warning: #f0b050;
+  --tdm-attention: #e8c23c;
+  --tdm-mid: #6f7a90;
 }
 
 /* Warm Espresso */
@@ -123,7 +126,7 @@
   --tdm-surface-2: #27201c;
   --tdm-surface-3: #332a24;
   --tdm-border: #3a3029;
-  --tdm-border-strong: #807166;
+  --tdm-border-strong: #827368;
   --tdm-text: #efe6dc;
   --tdm-text-2: #b2a294;
   --tdm-accent: #e3a24c;
@@ -144,7 +147,7 @@
   --tdm-surface-2: #1b2822;
   --tdm-surface-3: #24342d;
   --tdm-border: #2a3d35;
-  --tdm-border-strong: #667c72;
+  --tdm-border-strong: #698075;
   --tdm-text: #e3efe8;
   --tdm-text-2: #98ada2;
   --tdm-accent: #48c78e;
@@ -206,6 +209,7 @@
   --tdm-fill-l: 0.37;
   --tdm-fill-c: 0.11;
   --tdm-line-l: 0.65;
+  --tdm-mid: #767676;
 }
 
 /*
@@ -668,8 +672,8 @@
   --ds-color-fg-warning-emphasis-override: color-mix(in srgb, var(--tdm-warning) 65%, #fff);
   --ds-color-fg-warning-muted: var(--tdm-warning);
   --ds-color-fg-warning-muted-override: var(--tdm-warning);
-  --ds-color-field-button-bg-hover: var(--tdm-accent-strong);
-  --ds-color-field-button-bg-hover-override: var(--tdm-accent-strong);
+  --ds-color-field-button-bg-hover: color-mix(in srgb, var(--tdm-accent-strong) 80%, #000);
+  --ds-color-field-button-bg-hover-override: color-mix(in srgb, var(--tdm-accent-strong) 80%, #000);
   --ds-color-field-button-fg: var(--tdm-text);
   --ds-color-field-button-fg-override: var(--tdm-text);
   --ds-fg-danger-default: var(--tdm-danger);
