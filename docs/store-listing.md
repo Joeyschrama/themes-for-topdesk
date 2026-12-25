@@ -50,7 +50,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 > The extension only changes pages of TOPdesk, a service-management product that needs an account.
 > Without one, you can check the popup, which works on any tab. To try the theme on another page,
 > open it, click the extension icon and choose "Enable on this domain". "Remove this domain" restores
-> the page straight away. The "New look" switch in the popup only changes TOPdesk pages.
+> the page straight away. The "New look" switch in the popup is made for TOPdesk; elsewhere it only changes heading fonts.
 
 ## Images
 

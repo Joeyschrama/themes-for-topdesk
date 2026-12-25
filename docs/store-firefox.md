@@ -88,7 +88,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 3. In the popup, switch between the eight themes, or turn dark mode off.
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
-"New look" only changes TOPdesk pages, so it has no visible effect on other sites.
+"New look" is made for TOPdesk; on other sites it only changes heading fonts.
 
 Permissions: storage saves the settings; activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
 
