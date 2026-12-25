@@ -5,7 +5,7 @@
 <h1 align="center">Dark Mode for TOPdesk</h1>
 
 <p align="center">
-  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight presets.<br>
+  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight presets and an optional new look (beta).<br>
   Plain JavaScript and CSS. No dependencies, no build step, no data collection.
 </p>
 
@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="#before-and-after">Before and after</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#themes">Themes</a> ·
   <a href="#installation">Installation</a> ·
@@ -25,7 +26,17 @@
   <a href="#contributing">Contributing</a>
 </p>
 
-![A TOPdesk incident card in the Slate Dark theme](docs/images/incident-card.png)
+## Before and after
+
+<p align="center">
+  <a href="https://joeyschrama.github.io/topdesk-dark-mode/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
+  <br><strong><a href="https://joeyschrama.github.io/topdesk-dark-mode/">Try the interactive slider</a></strong>
+</p>
+
+<p align="center">
+  <a href="https://joeyschrama.github.io/topdesk-dark-mode/"><img src="docs/images/before-after-list.png" alt="An incident list, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
+  <br><sub>Right side: Slate Dark with the New look (beta)</sub>
+</p>
 
 > This is an unofficial community project. It is not affiliated with or endorsed by TOPdesk.
 > All names, calls and messages in the screenshots are made up.
@@ -41,26 +52,44 @@
 - **Readable:** the theme colours are tested against WCAG AA contrast.
 - **Applied early,** as a page starts loading, to avoid a white flash.
 - **Your own domain:** works on on-premise and vanity TOPdesk addresses, enabled one domain at a time.
+- **New look (beta, off by default, since 1.1.0):** a calmer design for incidents, assets, the TOPdesk Menu,
+  drop-down lists and filter windows, with or without dark mode.
 
 ## Screenshots
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="docs/images/incident-list.png"><img src="docs/images/incident-list.png" alt="Incident list in Nordic Frost"></a>
-      <br><sub>Incident list, Nordic Frost</sub>
+      <a href="docs/images/new-look-card.png"><img src="docs/images/new-look-card.png" alt="Incident card with the New look, light"></a>
+      <br><sub>New look without dark mode: incident card</sub>
     </td>
     <td width="50%" align="center">
-      <a href="docs/images/incident-card-espresso.png"><img src="docs/images/incident-card-espresso.png" alt="Incident card in Warm Espresso"></a>
-      <br><sub>Incident card, Warm Espresso</sub>
+      <a href="docs/images/new-look-list.png"><img src="docs/images/new-look-list.png" alt="Incident list with the New look, light"></a>
+      <br><sub>New look without dark mode: incident list</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
+      <a href="docs/images/incident-card.png"><img src="docs/images/incident-card.png" alt="Incident card in Slate Dark"></a>
+      <br><sub>Incident card, Slate Dark</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/incident-list.png"><img src="docs/images/incident-list.png" alt="Incident list in Nordic Frost"></a>
+      <br><sub>Incident list, Nordic Frost</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/incident-card-espresso.png"><img src="docs/images/incident-card-espresso.png" alt="Incident card in Warm Espresso"></a>
+      <br><sub>Incident card, Warm Espresso</sub>
+    </td>
+    <td width="50%" align="center">
       <a href="docs/images/homepage.png"><img src="docs/images/homepage.png" alt="Homepage in Slate Dark"></a>
       <br><sub>Homepage, Slate Dark</sub>
     </td>
-    <td width="50%" align="center">
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the eight themes and the current site">
       <br><sub>The popup</sub>
     </td>
@@ -121,6 +150,13 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
 apply immediately and are saved with your browser's sync storage.
 
+Turn on **New look** for a calmer design of the incident list and card, the asset overview and asset
+card, the TOPdesk Menu, the module pages, drop-down menus, option lists and classic dialogs such as the
+list filter. It is independent of dark mode: an overdue call gets a
+red stripe and a red target date instead of a fully red line, and actions that are hidden from the
+caller are tinted amber. Layout and workflows stay the same. It is in beta and may need updates when
+TOPdesk changes its pages.
+
 ### Your own TOPdesk domain
 
 `https://*.topdesk.net` works out of the box. For any other TOPdesk address:
@@ -135,7 +171,7 @@ apply immediately and are saved with your browser's sync storage.
 
 | Permission | Why it is needed |
 |------------|------------------|
-| `storage` | Saves the on/off switch, the chosen theme and the follow-system setting |
+| `storage` | Saves the on/off switch, the theme, the follow-system setting and the new-look switch |
 | `activeTab` | Lets the popup read the current tab's address, to show and change that site's state |
 | `scripting` | Applies the theme on the domains you enable yourself |
 | `https://*.topdesk.net/*` | TOPdesk's hosted service, where the theme works by default |
@@ -144,7 +180,7 @@ apply immediately and are saved with your browser's sync storage.
 ## Privacy
 
 The extension makes no network requests of its own and collects nothing. It stores your settings in
-browser sync storage, and remembers your theme preference in the site's local storage so pages do not
+browser sync storage, and remembers your appearance preference in the site's local storage so pages do not
 flash white while loading. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Troubleshooting
@@ -181,6 +217,7 @@ the page.
 | Design tokens | `src/styles/tokens.css` | Themes and overrides for TOPdesk's `--ds-*` variables |
 | Defaults | `src/styles/base.css` | Page background, form controls, scrollbars, focus |
 | Screens | `src/styles/operator.css`, `ssp.css`, `editors.css` | Semantic and classic selectors |
+| New look | `src/styles/redesign.css` | The opt-in restyle; its shadow-root rules are in `src/content.js` |
 | Translation | `src/recolor.js` | Rewrites colours in TOPdesk's stylesheets and inline styles |
 | Runtime | `src/content.js` | Theme state, shadow DOM, page changes |
 | Custom domains | `src/background.js` | Registers the theme on domains you enable |

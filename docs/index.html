@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Mode for TOPdesk: before and after</title>
+  <meta name="description" content="Drag to compare standard TOPdesk with the Dark Mode for TOPdesk extension.">
+  <link rel="icon" href="images/compare/icon.png">
+  <style>
+    :root { color-scheme: dark; --bg: #12161c; --surface: #1c222b; --line: #343d4a; --ink: #e8edf3; --ink-2: #a3afbd; --accent: #4c9aff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 56px 20px 72px; }
+    h1 { margin: 0 0 8px; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { margin: 48px 0 14px; font-size: 20px; }
+    p { max-width: 68ch; margin: 0; color: var(--ink-2); }
+    a { color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .actions a { padding: 9px 18px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+    .actions a:first-child { border-color: var(--accent); background: var(--accent); color: #061224; font-weight: 600; }
+    .actions a:hover { border-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .compare { --pos: 50%; position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+    .compare:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .compare img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .compare .after { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--pos)); }
+    .divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+    .divider::after { content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent); color: #061224; font-size: 22px; font-weight: 700; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .tag { position: absolute; bottom: 14px; padding: 4px 14px; border-radius: 30px; font-size: clamp(11px, 1.6vw, 14px); font-weight: 600; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); }
+    .tag.left { left: 14px; background: #fff; color: #17222b; }
+    .tag.right { right: 14px; background: var(--accent); color: #061224; }
+    /* Kept for keyboard and screen reader users; the pointer works on the whole picture. */
+    .compare input { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; pointer-events: none; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TOPdesk, before and after</h1>
+    <p>Drag across a picture, or focus it and use the arrow keys. The right side shows the extension
+      with the Slate Dark theme and the opt-in New look (beta, since version 1.1.0).</p>
+    <div class="actions">
+      <a href="https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest">Download</a>
+      <a href="https://github.com/Joeyschrama/topdesk-dark-mode">Source and install steps</a>
+    </div>
+
+    <h2>Incident card</h2>
+    <figure class="compare">
+      <img src="images/compare/card-before.png" width="1512" height="788" alt="An incident card in standard TOPdesk">
+      <img class="after" src="images/compare/card-after.png" width="1512" height="788" alt="The same incident card with the extension">
+      <span class="tag left">Standard TOPdesk</span>
+      <span class="tag right">With the extension</span>
+      <span class="divider" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Incident card: position of the divider">
+    </figure>
+
+    <h2>Incident list</h2>
+    <figure class="compare">
+      <img src="images/compare/list-before.png" width="1512" height="788" alt="An incident list in standard TOPdesk">
+      <img class="after" src="images/compare/list-after.png" width="1512" height="788" alt="The same incident list with the extension">
+      <span class="tag left">Standard TOPdesk</span>
+      <span class="tag right">With the extension</span>
+      <span class="divider" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Incident list: position of the divider">
+    </figure>
+
+    <footer>An unofficial community project, not affiliated with or endorsed by TOPdesk. All names,
+      calls and messages in the pictures are made up.</footer>
+  </main>
+  <script>
+    for (const figure of document.querySelectorAll('.compare')) {
+      const range = figure.querySelector('input');
+      const set = (value) => {
+        range.value = value;
+        figure.style.setProperty('--pos', range.value + '%');
+      };
+      const follow = (event) => {
+        const box = figure.getBoundingClientRect();
+        set(((event.clientX - box.left) / box.width) * 100);
+      };
+      range.addEventListener('input', () => set(range.value));
+      figure.addEventListener('pointerdown', (event) => {
+        event.preventDefault(); // or the click would take focus away from the range again
+        range.focus({ preventScroll: true, focusVisible: false });
+        figure.setPointerCapture(event.pointerId);
+        follow(event);
+      });
+      figure.addEventListener('pointermove', (event) => {
+        if (figure.hasPointerCapture(event.pointerId)) follow(event);
+      });
+      set(range.value);
+    }
+  </script>
+</body>
+</html>
