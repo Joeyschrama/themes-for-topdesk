@@ -61,7 +61,8 @@
   color: #fff;
 }
 
-:root[data-tdm] :is(a, button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"], [tabindex]):focus-visible {
+/* Not tabindex="-1": TOPdesk focuses whole windows that way, and a ring would frame the page */
+:root[data-tdm] :is(a, button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--tdm-accent);
   outline-offset: -1px;
 }
