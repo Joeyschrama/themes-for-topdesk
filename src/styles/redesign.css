@@ -415,6 +415,13 @@
   box-shadow: inset 3px 0 0 var(--ui-module);
 }
 
+/* TOPdesk puts the avatar flush against the entry's left edge, on top of the stripe above. Paint
+   only: a slightly smaller circle, moved in and up to the line with the name. */
+:root[data-tdm-ui] [guielement="pt-entry-sidebar"] > [guielement="user_image"] {
+  translate: 6px -4px;
+  scale: 0.875;
+}
+
 /* ---------- Asset card (an ordinary flowing page) ---------- */
 
 :root[data-tdm-ui] body:has(> .card > card-header) {
