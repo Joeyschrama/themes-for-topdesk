@@ -87,16 +87,22 @@ function markerPage(marks, hostname) {
   class HTMLElement { append(child) { added.push(child); } }
   const window = {};
   window.top = window;
+  let retitled = () => {};
+  const document = { documentElement: new HTMLElement(), readyState: 'complete', createElement: element, title: 'Incidents' };
   const context = {
-    window, HTMLElement, location: { hostname },
-    document: { documentElement: new HTMLElement(), readyState: 'complete', createElement: element },
+    window, HTMLElement, location: { hostname }, document,
+    MutationObserver: class { constructor(callback) { retitled = callback; } observe() {} disconnect() { retitled = () => {}; } },
     chrome: { storage: {
       local: { get: async () => ({ marks }) },
       onChanged: { addListener: (listener) => { changed = listener; } }
     } }
   };
   vm.runInNewContext(source('src/marker.js'), context);
-  return { added, marker: () => context.tdmMarker, change: (next) => changed({ marks: { newValue: next } }, 'local') };
+  return {
+    added, document, marker: () => context.tdmMarker,
+    rename: (title) => { document.title = title; retitled(); },
+    change: (next) => changed({ marks: { newValue: next } }, 'local')
+  };
 }
 
 (async () => {
@@ -172,8 +178,12 @@ function markerPage(marks, hostname) {
   page.change({ 'a.topdesk.net': 'live' });
   assert.strictEqual(page.added.length, 1);
   assert.strictEqual(page.added[0].firstChild.textContent, 'Live');
+  assert.strictEqual(page.document.title, '[Live] Incidents');
+  page.rename('Assets'); // the page renames its tab: the word comes back, once
+  assert.strictEqual(page.document.title, '[Live] Assets');
   page.change({});
   assert.strictEqual(page.added[0].removed, true);
+  assert.strictEqual(page.document.title, 'Assets');
   // Taking access to a site away removes its marker, and giving it back restores it
   const revoked = markerPage({ 'a.topdesk.net': 'live' }, 'a.topdesk.net');
   await settle();
@@ -255,8 +265,8 @@ function markerPage(marks, hostname) {
 {
   const [en, nl] = ['en', 'nl'].map((lang) => JSON.parse(source(`_locales/${lang}/messages.json`)));
   assert.deepStrictEqual(Object.keys(nl).sort(), Object.keys(en).sort());
-  const html = source('src/popup/popup.html') + source('src/options/options.html');
-  const code = source('src/popup/popup.js') + source('src/options/options.js');
+  const html = ['popup/popup', 'options/options', 'welcome/welcome'].map((name) => source(`src/${name}.html`)).join('');
+  const code = ['popup/popup', 'options/options', 'welcome/welcome'].map((name) => source(`src/${name}.js`)).join('');
   const used = [
     ...[...html.matchAll(/data-i18n(?:-label|-title)?="(\w+)"/g)].map((m) => m[1]),
     ...[...code.matchAll(/\bt\('(\w+)'/g)].map((m) => m[1]),

@@ -60,7 +60,7 @@
     "message": "Mark as"
   },
   "markTitle": {
-    "message": "Puts a coloured label on this site, to tell test and live apart"
+    "message": "Puts a coloured label on this site and in its tab title, to tell test and live apart"
   },
   "markNone": {
     "message": "None"
@@ -354,5 +354,77 @@
   },
   "importFailed": {
     "message": "That file is not a settings backup of this extension."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Themes for TOPdesk"
+  },
+  "welcomeIntro": {
+    "message": "It is on. Pick the theme you like: you see it right away."
+  },
+  "welcomePick": {
+    "message": "Pick a theme"
+  },
+  "welcomeNext": {
+    "message": "Good to know"
+  },
+  "welcomeOpen": {
+    "message": "Open TOPdesk"
+  },
+  "welcomeOpenHelp": {
+    "message": "On a topdesk.net address it works by itself. Reload a tab that was already open if it looks unchanged."
+  },
+  "welcomeDomain": {
+    "message": "TOPdesk on your own domain?"
+  },
+  "welcomePin": {
+    "message": "Keep it at hand"
+  },
+  "welcomePinHelp": {
+    "message": "Click the puzzle piece next to the address bar and pin Themes for TOPdesk to the toolbar."
+  },
+  "welcomeShortcut": {
+    "message": "Switch quickly"
+  },
+  "welcomeSettings": {
+    "message": "More settings"
+  },
+  "aboutHeading": {
+    "message": "About"
+  },
+  "help": {
+    "message": "Help"
+  },
+  "report": {
+    "message": "Report a problem"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "welcomeDomainHelp": {
+    "message": "Open it, click the extension’s icon and choose “Enable on this domain”."
+  },
+  "welcomeShortcutHelp": {
+    "message": "$p1$ turns dark mode on or off.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNote": {
+    "message": "Shortcut: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "version": {
+    "message": "Version $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

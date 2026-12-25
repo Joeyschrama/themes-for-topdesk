@@ -115,7 +115,7 @@ Dark mode, light themes and more for TOPdesk, the service desk and ITSM tool: ca
 - A day and night schedule that switches between your light and dark theme
 - Its own theme for a TOPdesk site, if you like
 - Export your settings to a file and import them again
-- Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
+- Marks a TOPdesk site as Test, Acceptance or Live, with a coloured label and in the tab title
 - Prints tickets in TOPdesk's own colours
 - Popup and settings page in English and Dutch
 - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it

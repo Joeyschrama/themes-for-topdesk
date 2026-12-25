@@ -105,6 +105,13 @@ for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el
 for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
 $('hue').value = HUE;
 
+$('version').textContent = t('version', chrome.runtime.getManifest().version);
+(async () => {
+  const commands = (await chrome.commands?.getAll()) || [];
+  const shortcut = commands.find(({ name }) => name === 'toggle-dark-mode')?.shortcut;
+  if (shortcut) $('shortcutNote').textContent = t('shortcutNote', shortcut);
+})();
+
 systemDark.addEventListener('change', () => wear());
 // The popup and the keyboard shortcut change these too.
 chrome.storage.onChanged?.addListener((changes, area) => {

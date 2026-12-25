@@ -58,7 +58,7 @@
 - **Settings backup:** export your settings to a file and import them again.
 - **A theme per site:** give a TOPdesk address its own theme, if you like.
 - **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
-  label.
+  label, also in the tab title.
 - **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
 - **Readable:** every theme is tested against WCAG AA contrast, including hover, selected and focus states.
 - **Applied early,** as a page starts loading, to avoid a white flash.
@@ -185,7 +185,7 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
 apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
-under **Dark themes** and **Light themes**.
+under **Dark themes** and **Light themes**. After installing, a welcome page lets you pick a first theme.
 
 Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. If **Follow system
 theme** keeps the page light, the shortcut pauses following and goes dark; press again to resume. To change the keys, open
@@ -201,8 +201,8 @@ dark and light theme, for example to make a test environment look different. The
 your usual theme.
 
 Under **This site**, **Mark as** puts a coloured label at the top of that TOPdesk address: amber for
-**Test**, purple for **Acceptance**, red for **Live**. It works with dark mode on or off, and is not
-printed.
+**Test**, purple for **Acceptance**, red for **Live**. The same word leads the tab's title, so you can
+tell tabs apart before opening them. It works with dark mode on or off, and is not printed.
 
 Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
 and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such

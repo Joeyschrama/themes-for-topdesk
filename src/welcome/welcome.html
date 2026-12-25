@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="welcomeTitle">Welcome to Themes for TOPdesk</title>
+  <link rel="icon" href="../../icons/icon48.png">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/accent.css">
+  <link rel="stylesheet" href="../options/options.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1 data-i18n="welcomeTitle">Welcome to Themes for TOPdesk</h1>
+        <p class="hint" data-i18n="welcomeIntro">It is on. Pick the theme you like: you see it right away.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="pickHeading">
+      <h2 id="pickHeading" data-i18n="welcomePick">Pick a theme</h2>
+      <div class="group" role="group" aria-labelledby="darkHeading">
+        <h3 id="darkHeading" data-i18n="darkThemes">Dark themes</h3>
+        <div class="swatches" id="dark"></div>
+      </div>
+      <div class="group" role="group" aria-labelledby="lightHeading">
+        <h3 id="lightHeading" data-i18n="lightThemes">Light themes</h3>
+        <div class="swatches" id="light"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="nextHeading">
+      <h2 id="nextHeading" data-i18n="welcomeNext">Good to know</h2>
+      <p class="row step"><span><strong data-i18n="welcomeOpen">Open TOPdesk</strong><small data-i18n="welcomeOpenHelp">On a topdesk.net address it works by itself. Reload a tab that was already open if it looks unchanged.</small></span></p>
+      <p class="row step"><span><strong data-i18n="welcomeDomain">TOPdesk on your own domain?</strong><small data-i18n="welcomeDomainHelp">Open it, click the extension’s icon and choose “Enable on this domain”.</small></span></p>
+      <p class="row step"><span><strong data-i18n="welcomePin">Keep it at hand</strong><small data-i18n="welcomePinHelp">Click the puzzle piece next to the address bar and pin Themes for TOPdesk to the toolbar.</small></span></p>
+      <p class="row step" id="shortcutRow" hidden><span><strong data-i18n="welcomeShortcut">Switch quickly</strong><small id="shortcutHelp"></small></span></p>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="settings" data-i18n="welcomeSettings">More settings</button>
+    </div>
+  </main>
+
+  <script src="../themes.js"></script>
+  <script src="../schedule.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

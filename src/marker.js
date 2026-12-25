@@ -1,7 +1,7 @@
 /*
  * The site marker: a coloured edge and label on sites marked as Test, Acceptance or Live in the
- * popup, so work meant for a test environment does not end up in the live one. Independent of the
- * themes. Marks are per host name and stay on this device (storage.local).
+ * popup, so work meant for a test environment does not end up in the live one. The same word leads
+ * the tab's title, to tell tabs apart before opening them. Independent of the themes. Marks are per host name and stay on this device (storage.local).
  */
 'use strict';
 
@@ -14,6 +14,25 @@
   let marker = null;
   let marks = {};
   let allowed = true;
+  let tag = ''; // what leads the tab title, e.g. "[Live] "
+  let watcher = null;
+
+  // TOPdesk renames its tab as you move around, so the word is put back each time.
+  function title() {
+    if (tag && !document.title.startsWith(tag)) document.title = tag + document.title;
+  }
+
+  function retitle(label) {
+    const next = label ? `[${label}] ` : '';
+    if (tag && tag !== next && document.title.startsWith(tag.trim())) document.title = document.title.slice(tag.length);
+    tag = next;
+    watcher?.disconnect();
+    watcher = null;
+    if (!tag) return;
+    title();
+    watcher = new MutationObserver(title);
+    watcher.observe(document.head || document.documentElement, { subtree: true, childList: true, characterData: true });
+  }
 
   function show(next = marks) {
     marks = next;
@@ -21,6 +40,7 @@
     if (!LABELS[kind]) {
       marker?.remove();
       marker = null;
+      retitle('');
       return;
     }
     if (!marker) {
@@ -30,7 +50,9 @@
     }
     marker.dataset.tdmMarker = kind; // styles/marker.css
     // The popup's own words, in the browser's language
-    marker.firstChild.textContent = chrome.i18n?.getMessage(`mark${LABELS[kind]}`) || LABELS[kind];
+    const label = chrome.i18n?.getMessage(`mark${LABELS[kind]}`) || LABELS[kind];
+    marker.firstChild.textContent = label;
+    retitle(label);
   }
 
   // content.js, which hears when access to this site is taken away or given back
