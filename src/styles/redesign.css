@@ -375,6 +375,17 @@
   text-overflow: ellipsis;
 }
 
+/* The label is only as wide as its text, so an overdue row's tint would stop at it. An outer shadow
+   continues the tint, cut to the row: the label's 3px and 4px margins, and the column's right edge. */
+:root[data-tdm-ui] #columnsscroll:has(> #_datumafspraak) > #_ref_status {
+  overflow-x: clip;
+}
+
+:root[data-tdm-ui] #columnsscroll:has(> #_datumafspraak) > #_ref_status.column > span.overduealarm:not(:empty) {
+  box-shadow: inset 0 0 0 1px var(--ui-line-strong), 0 0 0 100vmax var(--ui-late-bg);
+  clip-path: inset(-3px -100vmax -3px -4px);
+}
+
 /* Request / action / attachment panes */
 :root[data-tdm-ui] .memoheadergrid {
   background-color: var(--ui-sunk) !important;
@@ -452,6 +463,13 @@
 :root[data-tdm-ui] [role="listitem"]:has([guielement="pt-is-invisible-label"][style*="display: block"]) {
   background-color: var(--ui-hidden) !important;
   box-shadow: inset 3px 0 0 var(--ui-module);
+}
+
+/* TOPdesk puts the avatar flush against the entry's left edge, on top of the stripe above. Paint
+   only: a slightly smaller circle, moved in and up to the line with the name. */
+:root[data-tdm-ui] [guielement="pt-entry-sidebar"] > [guielement="user_image"] {
+  translate: 6px -4px;
+  scale: 0.875;
 }
 
 /* ---------- Asset card (an ordinary flowing page) ---------- */
