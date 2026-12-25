@@ -40,7 +40,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 | Permission | Justification |
 |------------|---------------|
-| `storage` | Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch and the Test, Acceptance or Live markers of sites. |
+| `storage` | Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch, and per site its own theme and its Test, Acceptance or Live marker. |
 | `activeTab` | Reads the current tab's address when the popup is opened, to show and change whether the theme is enabled for that site. |
 | `scripting` | Registers the theme's own bundled scripts and styles for TOPdesk domains that the user enables. |
 | Host `https://*.topdesk.net/*` | TOPdesk's hosted service. The theme restyles these pages. |

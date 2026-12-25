@@ -106,7 +106,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
 
-Permissions: storage saves the settings and the Test, Acceptance or Live markers of sites (on this device only); activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
+Permissions: storage saves the settings, plus per site its own theme and its Test, Acceptance or Live marker (on this device only); activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
 
 The code is plain JavaScript and CSS with no build step, minification or third-party libraries. Source: https://github.com/Joeyschrama/topdesk-dark-mode
 ```
