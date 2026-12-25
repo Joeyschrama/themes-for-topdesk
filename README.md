@@ -6,7 +6,8 @@
 ![No build step](https://img.shields.io/badge/build%20step-none-3fb950)
 
 A clean, accessible dark theme for [TOPdesk](https://www.topdesk.com/), covering the Operator
-Section and the Self-Service Portal. Plain JavaScript and CSS, no dependencies, no data collection.
+Section, with styles for the Self-Service Portal that have not been tested on a live portal yet.
+Plain JavaScript and CSS, no dependencies, no data collection.
 
 > This is an unofficial community project. It is not affiliated with or endorsed by TOPdesk.
 
@@ -26,7 +27,7 @@ Section and the Self-Service Portal. Plain JavaScript and CSS, no dependencies, 
 
 Download the latest zip from the repository's **Releases** page and unzip it, or clone the repository.
 
-### Chrome, Edge and Brave
+### Chrome, Edge and Brave (version 122 or newer)
 
 1. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`).
 2. Turn on **Developer mode**.

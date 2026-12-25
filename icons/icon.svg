@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- icon128.png is this artwork at 104px, leaving the transparent margin the Web Store asks for. -->
   <rect x="4" y="4" width="120" height="120" rx="28" fill="#161b22" stroke="#4c9aff" stroke-width="6"/>
   <path fill="#4c9aff" d="M82 26a40 40 0 1 0 20 63 32 32 0 0 1-20-63z"/>
   <circle cx="94" cy="46" r="7" fill="#e6edf3"/>

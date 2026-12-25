@@ -23,7 +23,7 @@ globalThis.TDM = globalThis.TDM || (() => {
     ['color', 'fg'], ['fill', 'fg'], ['background-color', 'bg'], ['background-image', 'bg'],
     ['border-top-color', 'border'], ['border-right-color', 'border'],
     ['border-bottom-color', 'border'], ['border-left-color', 'border'],
-    ['outline-color', 'border'], ['stroke', 'border'], ['box-shadow', 'shadow']
+    ['outline-color', 'border'], ['stroke', 'stroke'], ['box-shadow', 'shadow']
   ];
 
   function parse(text) {
@@ -47,6 +47,8 @@ globalThis.TDM = globalThis.TDM || (() => {
     return (h * 60 + 360) % 360;
   }
 
+  // Too bright for light text on top (amber, green, orange).
+  const isBright = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.45;
   const themed = (name, original) => `var(--tdm-${name}, ${original})`;
   // Colourful fills and lines keep their hue and take the preset's lightness and chroma, in
   // OKLCH: mixing into a blue-grey surface instead turns gold into olive mud. With the theme
@@ -87,8 +89,7 @@ globalThis.TDM = globalThis.TDM || (() => {
         if (!blue) return retoned('fill', 'fill', original);
         return themed(light < 0.15 ? 'surface-2' : 'surface', original); // brand navigation
       }
-      // Too bright for light text on top (amber, green, orange): deepen, keeping the hue.
-      if ((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.45) return retoned('fill', 'fill', original);
+      if (isBright(r, g, b)) return retoned('fill', 'fill', original); // deepen, keeping the hue
       return blue ? themed('accent-strong', original) : null;
     }
 
@@ -104,12 +105,13 @@ globalThis.TDM = globalThis.TDM || (() => {
       return `color-mix(in srgb, ${original} var(--tdm-${keep}, 100%), var(--tdm-text, ${original}))`;
     }
 
-    if (role === 'border') {
+    if (role === 'border' || role === 'stroke') {
       if (a < 1) return null;
       if (chroma < 0.15) {
         return themed(light >= 0.99 ? 'surface' : light >= 0.8 ? 'border' : 'border-strong', original);
       }
-      if (light >= 0.75) return retoned('line', 'fill', original);
+      // A bright outline is deepened with its fill; strokes (chart lines) keep their colour.
+      if (light >= 0.75 || (role === 'border' && !blue && isBright(r, g, b))) return retoned('line', 'fill', original);
       return blue ? themed('accent', original) : null;
     }
 
@@ -266,7 +268,8 @@ globalThis.TDM = globalThis.TDM || (() => {
     // <input type="image"> cannot be drawn directly; load same-origin ones only.
     // el.src is already absolute unless it cannot be parsed. window.origin, unlike
     // location.origin, is the real origin in about:blank frames too.
-    if (!src.startsWith('data:') && !(URL.canParse(src) && new URL(src).origin === window.origin)) return;
+    // Opaque origins all read 'null', so two of them never count as the same.
+    if (!src.startsWith('data:') && !(URL.canParse(src) && window.origin !== 'null' && new URL(src).origin === window.origin)) return;
     const probe = new Image();
     probe.onload = () => {
       if (el.src === src) label(el, remember(src, classify(probe)));

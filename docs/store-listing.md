@@ -37,7 +37,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 | `activeTab` | Reads the current tab's address when the popup is opened, to show and change whether the theme is enabled for that site. |
 | `scripting` | Registers the theme's own bundled scripts and styles for TOPdesk domains that the user enables. |
 | Host `https://*.topdesk.net/*` | TOPdesk's hosted service. The theme restyles these pages. |
-| Optional hosts `https://*/*`, `http://*/*` | Many organisations run TOPdesk on their own domain. Access is requested for one domain at a time, only when the user clicks "Enable on this domain". |
+| Optional hosts `https://*/*`, `http://*/*` | Many organisations run TOPdesk on their own domain, so the address cannot be listed in advance. These are never requested on install. Access is requested for the current hostname only, when the user clicks "Enable on this domain", and the code ignores blanket "all sites" grants. Restyling happens locally in the browser; no page content is stored or sent. |
 
 - **Remote code:** No, the extension does not use remote code.
 - **Data usage:** tick no data types, and tick all three certifications.
@@ -47,7 +47,8 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 > The extension only changes pages of TOPdesk, a service-management product that needs an account.
 > Without one, you can check the popup, which works on any tab. To try the theme on another page,
-> open it, click the extension icon and choose "Enable on this domain".
+> open it, click the extension icon and choose "Enable on this domain". "Remove this domain" restores
+> the page straight away.
 
 ## Images
 

@@ -23,6 +23,14 @@ assert.strictEqual(map('bg', 'rgb(255, 196, 64)'),
   'oklch(from rgb(255, 196, 64) min(l, var(--tdm-fill-l, l)) min(c, var(--tdm-fill-c, c)) h)');
 assert.match(map('bg', 'rgb(202, 239, 247)'), /var\(--tdm-tint-l, l\)/); // pale info cards
 assert.strictEqual(map('bg', 'rgba(0, 0, 0, 0.4)'), null); // modal backdrop
+// A bright outline is deepened with its fill; blue ones stay accents, chart strokes stay as they are
+for (const gold of ['rgb(217, 160, 0)', 'rgb(255, 196, 64)']) {
+  assert.match(map('border', gold), /^oklch\(from .*--tdm-line-l.*--tdm-fill-c/);
+  assert.strictEqual(map('stroke', gold), null);
+}
+assert.strictEqual(map('border', 'rgb(0, 200, 255)'), 'var(--tdm-accent, rgb(0, 200, 255))');
+assert.strictEqual(map('border', 'rgb(208, 49, 49)'), null);
+assert.strictEqual(map('stroke', 'rgb(64, 64, 64)'), 'var(--tdm-border-strong, rgb(64, 64, 64))');
 
 // Declarations are rewritten once; var() values are left alone
 const values = { color: 'rgb(0, 0, 0)', 'background-color': 'var(--x)', 'background-image': 'url("red.png")' };
@@ -80,7 +88,15 @@ image.naturalWidth = 16;
 icon(image);
 assert.strictEqual(image.dataset.tdmIcon, 'glyph');
 assert.doesNotThrow(() => icon({ src: 'http://[', localName: 'input', offsetWidth: 16, dataset: {} }));
+// In a sandboxed frame both origins read 'null', which must not count as "same origin"
+let probes = 0;
+globalThis.window = { origin: 'null' };
+globalThis.Image = class { constructor() { probes++; } };
+icon({ src: 'file:///icon.png', localName: 'input', offsetWidth: 16, dataset: {} });
+assert.strictEqual(probes, 0);
 delete globalThis.document;
+delete globalThis.window;
+delete globalThis.Image;
 
 // Which granted origins need the dynamic content script
 globalThis.chrome = {
