@@ -50,6 +50,7 @@
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
   HTML e-mail.
 - **Keeps meaning intact:** SLA warnings, status colours, avatars, photos and charts are not inverted.
+- **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
 - **Readable:** the theme colours are tested against WCAG AA contrast.
 - **Applied early,** as a page starts loading, to avoid a white flash.
 - **Your own domain:** works on on-premise and vanity TOPdesk addresses, enabled one domain at a time.
@@ -253,6 +254,7 @@ TOPdesk. Run the checks with Node.js:
 
 ```sh
 node tests/recolor.test.js
+node tests/features.test.js
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains where to fix an unstyled element and how to add a theme.

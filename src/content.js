@@ -61,12 +61,13 @@
   let look = false; // the new look
   let flushScheduled = false;
   let sweepTimer = 0;
+  let printing = false;
 
   // Puts everything the stylesheets key on onto <html>.
   function mark() {
     if (window !== window.top) root.dataset.tdmFrame = ''; // see base.css
     if (location.pathname.includes('/tas/public/ssp')) root.dataset.tdmSsp = ''; // see ssp.css
-    if (theme) root.dataset.tdm = theme;
+    if (theme && !printing) root.dataset.tdm = theme;
     else delete root.dataset.tdm;
     if (look) root.dataset.tdmUi = '';
     else delete root.dataset.tdmUi;
@@ -86,7 +87,7 @@
     else stop();
   }
 
-  const shadowCss = () => (theme && !theme.startsWith('light-') ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
+  const shadowCss = () => (theme && !printing && !theme.startsWith('light-') ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
 
   function apply() {
     if (!settings) return;
@@ -288,4 +289,14 @@
   });
 
   darkQuery.addEventListener('change', apply);
+
+  // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
+  // Without the attribute every translated colour falls back to the original.
+  function setPrinting(next) {
+    printing = next;
+    mark();
+    for (const style of shadows.values()) style.textContent = shadowCss();
+  }
+  window.addEventListener('beforeprint', () => setPrinting(true));
+  window.addEventListener('afterprint', () => setPrinting(false));
 })();
