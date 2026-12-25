@@ -6,15 +6,18 @@ Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla a
 
 | What | File |
 |------|------|
-| Package | `dist/topdesk-dark-mode-v1.1.0-firefox.zip` (also on the GitHub release) |
+| Package | `topdesk-dark-mode-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
 | Screenshots, 1280x800 | `screenshots/store/01` to `05`, plus one of the new look (invented data, English) |
 
 The icon comes from the package.
 
+**Do not submit 1.1.0 to Firefox.** In it, a domain you enable yourself turns light again after a
+reload. Publish a newer release first.
+
 ## Test before you submit
 
 1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and pick `build/firefox/manifest.json`.
+2. Unzip the package. Click **Load Temporary Add-on** and pick the `manifest.json` in that folder.
 3. Open TOPdesk. If it stays light, open the popup and click **Allow access**.
 4. Check the homepage, an incident list, an incident card and its editor. Do not save anything while
    testing.
@@ -23,7 +26,8 @@ The icon comes from the package.
 7. Turn **New look** on and check a list, a card, the TOPdesk Menu, a drop-down list and the filter
    window, with dark mode on and off.
 8. On another `https` site, click **Enable on this domain**. If the popup closes while Firefox asks
-   for permission, open it again. Check that the page is dark, then click **Remove this domain**.
+   for permission, open it again. Check that the page is dark, **reload it** and check that it is
+   still dark, then click **Remove this domain**.
 9. In `about:debugging`, click **Inspect** on the extension and check the console for errors.
 
 Temporary add-ons disappear when Firefox closes.
