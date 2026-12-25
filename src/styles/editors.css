@@ -2,16 +2,16 @@
  * Rich-text editors (CKEditor, TinyMCE, contenteditable) and e-mail content.
  *
  * Read-only e-mail HTML is translated colour by colour in src/recolor.js. Editable content
- * is never modified, so inline colours are overridden here with CSS only.
+ * is never modified, so inline colours are overridden here with CSS only. Light presets leave them.
  * Editors inside shadow roots are styled by SHADOW_CSS in src/content.js.
  */
 
 /* Also for editors shown read-only, which recolor.js leaves alone. Keep in step with SHADOW_CSS. */
-:root[data-tdm] :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="color" i], [color]) {
+:root[data-tdm]:where(:not([data-tdm^="light-"])) :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="color" i], [color]) {
   color: inherit !important;
 }
 
-:root[data-tdm] :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="background" i], [bgcolor]) {
+:root[data-tdm]:where(:not([data-tdm^="light-"])) :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="background" i], [bgcolor]) {
   background-color: transparent !important;
 }
 

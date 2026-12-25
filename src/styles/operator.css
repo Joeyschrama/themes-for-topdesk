@@ -5,8 +5,28 @@
 
 /* ---------- Mango shell ---------- */
 
-:root[data-tdm] [role="navigation"] {
+:root[data-tdm]:where(:not([data-tdm^="light-"])) [role="navigation"] {
   background-color: var(--tdm-surface) !important;
+}
+
+/* TOPdesk's menu is dark with white text. A light preset only changes its background (--tdm-nav,
+   through recolor.js); without these variables everything in it keeps TOPdesk's own colours. */
+:root[data-tdm^="light-"] :is([role="navigation"], [guielement="topdesk-menu"]) {
+  --tdm-bg: initial;
+  --tdm-surface: initial;
+  --tdm-surface-2: initial;
+  --tdm-surface-3: initial;
+  --tdm-border: initial;
+  --tdm-border-strong: initial;
+  --tdm-text: initial;
+  --tdm-text-2: initial;
+  --tdm-accent: initial;
+  --tdm-accent-hover: initial;
+  --tdm-accent-strong: initial;
+}
+
+:root[data-tdm^="light-"] :is([role="navigation"], [guielement="topdesk-menu"]) :focus-visible {
+  outline: 2px solid currentColor;
 }
 
 :root[data-tdm] [role="tooltip"] {
@@ -116,13 +136,14 @@
 
 /* Image checkboxes and radios are white with a coloured tick (classic grid and Mango sprites) */
 :root[data-tdm] img.fakecheckbox,
-:root[data-tdm] img[uchk_off] {
+:root[data-tdm] img[uchk_off],
+:root[data-tdm] input.radio + label.radio:empty {
   filter: var(--tdm-tile-filter);
 }
 
 /* Small monochrome images, classified by src/recolor.js */
 /* A filter also hits the element's own background, which would turn it into a light blob. */
-:root[data-tdm] [data-tdm-icon] {
+:root[data-tdm]:where(:not([data-tdm^="light-"])) [data-tdm-icon] {
   background-color: transparent !important;
 }
 
@@ -153,4 +174,18 @@
 
 :root[data-tdm] :is(.memocontainer, .memoseparator) {
   border-color: var(--tdm-border) !important;
+}
+
+/* ---------- Report charts and dashboard sparklines ---------- */
+
+/* Plot, legend and labels are all pixels: drawn on the server, or on a canvas by the Reporting Hub
+   dashboards. The filter comes from src/recolor.js. Light presets leave the charts alone. */
+:root[data-tdm]:not([data-tdm^="light-"]) :is(td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox], [_echarts_instance_] canvas) {
+  border-radius: 8px;
+  filter: url("#tdm-chart");
+}
+
+/* Promo cards fade to a literal white inside a shorthand with var(), which cannot be translated */
+:root[data-tdm]:where(:not([data-tdm^="light-"])) .promo-card {
+  background: linear-gradient(to bottom, var(--ds-color-bg-attention-soft), var(--tdm-surface)) !important;
 }

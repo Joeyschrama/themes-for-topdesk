@@ -77,8 +77,8 @@ globalThis.TDM = globalThis.TDM || (() => {
           : light >= 0.955 ? 'bg'
           : light >= 0.9 ? 'surface-2'
           : light >= 0.65 ? 'surface-3'
-          : light >= 0.45 ? 'border-strong'
-          : 'surface-3';
+          : light >= 0.45 ? 'mid'
+          : 'shade';
         if (a === 1) return themed(name, original);
         if (light < 0.5) return null;
         return `color-mix(in srgb, ${themed(name, `rgb(${r}, ${g}, ${b})`)} ${Math.round(a * 100)}%, transparent)`;
@@ -87,7 +87,7 @@ globalThis.TDM = globalThis.TDM || (() => {
       if (light >= 0.75) return retoned('tint', 'tint', original);
       if (light < 0.3) {
         if (!blue) return retoned('fill', 'fill', original);
-        return themed(light < 0.15 ? 'surface-2' : 'surface', original); // brand navigation
+        return themed(light < 0.15 ? 'nav-deep' : 'nav', original); // brand navigation
       }
       if (isBright(r, g, b)) return retoned('fill', 'fill', original); // deepen, keeping the hue
       return blue ? themed('accent-strong', original) : null;
@@ -137,19 +137,24 @@ globalThis.TDM = globalThis.TDM || (() => {
     }
   }
 
-  const seenSheets = new WeakMap(); // stylesheet -> { count, imports }
+  const seenSheets = new WeakMap(); // stylesheet -> { count, imports, groups }
   const seenRules = new WeakSet(); // so appending a rule does not re-translate all the others
 
-  // shortcut: rules added later inside an existing @media block are not picked up until the
-  // sheet's top-level rule count changes; track group lengths too if TOPdesk starts doing that.
-  function walk(rules, imports) {
+  // Collects what sheet() has to check again later: @imports, and the length of each nested rule
+  // list (@media and the like). Every style rule has such a list too, for CSS nesting, but nearly
+  // all are empty. Those are skipped to keep the check cheap, so the first rule nested in one
+  // later is only found once something else in the sheet changes.
+  function walk(rules, seen) {
     for (const rule of rules) {
-      if ('href' in rule && 'styleSheet' in rule) imports.push(rule);
+      if ('href' in rule && 'styleSheet' in rule) seen.imports.push(rule);
       if (rule.style && !seenRules.has(rule)) {
         seenRules.add(rule);
         recolor(rule.style);
       }
-      if (rule.cssRules) walk(rule.cssRules, imports);
+      const nested = rule.cssRules;
+      if (!nested || (rule.style && !nested.length)) continue;
+      seen.groups.push({ rules: nested, count: nested.length });
+      walk(nested, seen);
     }
   }
 
@@ -161,9 +166,9 @@ globalThis.TDM = globalThis.TDM || (() => {
       return; // cross-origin or still loading
     }
     let seen = seenSheets.get(stylesheet);
-    if (!seen || seen.count !== rules.length) {
-      seen = { count: rules.length, imports: [] };
-      walk(rules, seen.imports);
+    if (!seen || seen.count !== rules.length || seen.groups.some((group) => group.count !== group.rules.length)) {
+      seen = { count: rules.length, imports: [], groups: [] };
+      walk(rules, seen);
       seenSheets.set(stylesheet, seen);
     }
     // Checked every time: an @import can finish loading after its parent was processed.
@@ -277,7 +282,36 @@ globalThis.TDM = globalThis.TDM || (() => {
     probe.src = src;
   }
 
-  return { parse, map, recolor, sheet, element, icon };
+  // TOPdesk's report charts are pictures. This filter flips only their grey pixels (plot, grid,
+  // labels) and lays the coloured ones back on top unchanged, so that red stays red. The mask is
+  // each pixel's chroma, max(r, g, b) - min(r, g, b); a CSS filter function cannot do that.
+  const channel = (row, name) => `<feColorMatrix in="SourceGraphic" result="${name}" values="${row} ${row} ${row} 0 0 0 0 1"/>`;
+  const extreme = (mode, name) => `<feBlend mode="${mode}" in="r" in2="g" result="rg"/><feBlend mode="${mode}" in="rg" in2="b" result="${name}"/>`;
+  const CHART_FILTER = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position: absolute">' +
+    '<filter id="tdm-chart" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    channel('1 0 0 0 0', 'r') + channel('0 1 0 0 0', 'g') + channel('0 0 1 0 0', 'b') +
+    extreme('lighten', 'max') + extreme('darken', 'min') +
+    '<feBlend mode="difference" in="max" in2="min" result="chroma"/>' +
+    '<feColorMatrix in="chroma" result="mask" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -0.4"/>' +
+    // the same as invert(0.88): white paper becomes near black, black text near white
+    '<feColorMatrix in="SourceGraphic" result="flipped" values="-0.76 0 0 0 0.88 0 -0.76 0 0 0.88 0 0 -0.76 0 0.88 0 0 0 1 0"/>' +
+    '<feComposite in="SourceGraphic" in2="mask" operator="in" result="colours"/>' +
+    '<feMerge><feMergeNode in="flipped"/><feMergeNode in="colours"/></feMerge>' +
+    '</filter></svg>';
+
+  // Report charts, the sparklines of dashboard KPI widgets, and the canvas charts of the Reporting
+  // Hub dashboards. Keep in step with operator.css.
+  const CHARTS = 'td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox], [_echarts_instance_] canvas';
+
+  /** Adds the filter that styles/operator.css puts on charts to the chart's document. */
+  function chart(el) {
+    const doc = el.ownerDocument;
+    if (!el.matches(CHARTS) || doc.getElementById('tdm-chart')) return;
+    const svg = new DOMParser().parseFromString(CHART_FILTER, 'image/svg+xml').documentElement;
+    doc.documentElement.append(doc.importNode(svg, true));
+  }
+
+  return { parse, map, recolor, sheet, element, icon, chart };
 })();
 
 if (typeof module === 'object') module.exports = globalThis.TDM;

@@ -1,9 +1,9 @@
 /*
  * Theme state and DOM watching. Runs in every frame at document_start.
  *
- * The dark theme is switched with a single attribute, html[data-tdm="<preset>"], which its
+ * The theme is switched with a single attribute, html[data-tdm="<preset>"], which its
  * stylesheets and translated colours depend on. The opt-in new look (styles/redesign.css)
- * has its own, html[data-tdm-ui], and works with or without the dark theme.
+ * has its own, html[data-tdm-ui], and works with or without a theme.
  */
 'use strict';
 
@@ -13,13 +13,15 @@
   if (document.tdmStarted || !(document.documentElement instanceof HTMLElement)) return;
   document.tdmStarted = true;
 
-  const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false, redesign: false };
+  // theme is the dark preset; lightTheme is used whenever the page is not dark ('' = TOPdesk's own colours)
+  const DEFAULTS = { enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false };
   const CACHE_KEY = 'tdm-theme';
+  const LIGHT_KEY = 'tdm-light';
   const LOOK_KEY = 'tdm-ui';
   const OBSERVE = { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'bgcolor', 'color', 'fill'] };
 
   // Styles that must live inside shadow roots, where extension stylesheets do not reach.
-  // Keep the editor rules in step with styles/editors.css.
+  // Keep the editor rules in step with styles/editors.css. Light presets need none of these.
   const EDITORS = ':is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable)';
   const SHADOW_CSS = `
     ${EDITORS} :is([style*="color" i], [color]) { color: inherit !important; }
@@ -55,16 +57,32 @@
   let settings = null;
   let allowed = true; // false after the current custom domain has been removed
   let started = false;
-  let theme = null;
+  let theme = null; // the preset on the page, dark or light
   let look = false; // the new look
   let flushScheduled = false;
   let sweepTimer = 0;
+  let printing = false;
+
+  // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
+  // Without the attribute every translated colour falls back to the original. Declared here
+  // because a rewritten document needs the same listeners again.
+  function setPrinting(next) {
+    printing = next;
+    mark();
+    for (const style of shadows.values()) style.textContent = shadowCss();
+  }
+  const beforePrint = () => setPrinting(true);
+  const afterPrint = () => setPrinting(false);
+  function watchPrinting() {
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+  }
 
   // Puts everything the stylesheets key on onto <html>.
   function mark() {
     if (window !== window.top) root.dataset.tdmFrame = ''; // see base.css
     if (location.pathname.includes('/tas/public/ssp')) root.dataset.tdmSsp = ''; // see ssp.css
-    if (theme) root.dataset.tdm = theme;
+    if (theme && !printing) root.dataset.tdm = theme;
     else delete root.dataset.tdm;
     if (look) root.dataset.tdmUi = '';
     else delete root.dataset.tdmUi;
@@ -78,27 +96,31 @@
     mark();
     for (const style of shadows.values()) style.textContent = shadowCss();
     // Components are watched for either feature. Restarting visits everything again, so turning
-    // the dark theme on colours what the new look alone had already seen.
+    // a theme on colours what the new look alone had already seen.
     if (darkened) stop();
     if (theme || look) start();
     else stop();
   }
 
-  const shadowCss = () => (theme ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
+  const shadowCss = () => (theme && !printing && !theme.startsWith('light-') ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
 
   function apply() {
     if (!settings) return;
     const on = allowed && settings.enabled;
     look = allowed && settings.redesign;
-    paint(on && (!settings.followSystem || darkQuery.matches) ? settings.theme : null);
+    const dark = settings.enabled && (!settings.followSystem || darkQuery.matches);
+    paint((allowed && (dark ? settings.theme : settings.lightTheme)) || null);
     // The preference, not the outcome, is remembered per origin, so the next page load can
     // resolve "follow system" itself before settings arrive.
     try {
       if (!allowed) {
         localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem(LIGHT_KEY);
         localStorage.removeItem(LOOK_KEY);
       } else {
         localStorage.setItem(CACHE_KEY, on ? settings.theme + (settings.followSystem ? '|sys' : '') : 'off');
+        if (settings.lightTheme) localStorage.setItem(LIGHT_KEY, settings.lightTheme);
+        else localStorage.removeItem(LIGHT_KEY);
         if (look) localStorage.setItem(LOOK_KEY, '1');
         else localStorage.removeItem(LOOK_KEY);
       }
@@ -117,7 +139,12 @@
     if (theme) TDM.element(el);
     const tag = el.localName;
     if (tag === 'img' || (tag === 'input' && el.type === 'image')) {
-      if (theme) TDM.icon(el);
+      if (theme) {
+        TDM.icon(el);
+        TDM.chart(el);
+      }
+    } else if (tag === 'canvas') {
+      if (theme) TDM.chart(el);
     } else if (el.shadowRoot) adopt(el.shadowRoot);
     else if (tag.includes('-') && !el.matches(':defined')) pending.set(el, 0);
   }
@@ -131,7 +158,10 @@
     if (!theme) return;
     const el = event.target;
     if (el.localName === 'link') recolorSheets(el.getRootNode());
-    else if (el.localName === 'img' || el.type === 'image') TDM.icon(el);
+    else if (el.localName === 'img' || el.type === 'image') {
+      TDM.icon(el);
+      if (el.localName === 'img') TDM.chart(el);
+    }
   }
 
   function watch(scope) {
@@ -206,6 +236,7 @@
     flushScheduled = false;
     mark();
     document.addEventListener('load', onLoad, true);
+    watchPrinting();
     queue(root);
   }
 
@@ -247,7 +278,8 @@
     look = localStorage.getItem(LOOK_KEY) === '1';
     mark();
     const [cached, system] = (localStorage.getItem(CACHE_KEY) || DEFAULTS.theme).split('|');
-    paint(cached !== 'off' && !(system && !darkQuery.matches) ? cached : null);
+    const dark = cached !== 'off' && !(system && !darkQuery.matches);
+    paint(dark ? cached : localStorage.getItem(LIGHT_KEY));
   } catch {
     paint(DEFAULTS.theme);
   }
@@ -281,4 +313,6 @@
   });
 
   darkQuery.addEventListener('change', apply);
+
+  watchPrinting();
 })();

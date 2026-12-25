@@ -5,7 +5,7 @@
 <h1 align="center">Dark Mode for TOPdesk</h1>
 
 <p align="center">
-  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight presets and an optional new look (beta).<br>
+  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight dark presets, seven light ones and an optional new look (beta).<br>
   Plain JavaScript and CSS. No dependencies, no build step, no data collection.
 </p>
 
@@ -43,12 +43,18 @@
 
 ## Features
 
-- **Eight themes,** from a soft charcoal to OLED black and high contrast.
-- **Instant switching** across all open tabs and frames, without reloading.
+- **Eight dark themes,** from a soft charcoal to OLED black and high contrast.
+- **Seven light themes,** from warm paper to black-on-white high contrast, or TOPdesk's own colours.
+- **Instant switching** across all open tabs and frames, without reloading, also with **Alt+Shift+D**.
 - **Follows your system,** if you like: dark only when your operating system is dark.
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
   HTML e-mail.
-- **Keeps meaning intact:** SLA warnings, status colours, avatars, photos and charts are not inverted.
+- **Keeps meaning intact:** SLA warnings, status colours, avatars and photos are not inverted.
+- **Dark charts:** TOPdesk's report charts and dashboard sparklines are pictures; their white, grey and black parts are
+  flipped and their colours stay exactly as they are.
+- **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
+  label.
+- **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
 - **Readable:** the theme colours are tested against WCAG AA contrast.
 - **Applied early,** as a page starts loading, to avoid a white flash.
 - **Your own domain:** works on on-premise and vanity TOPdesk addresses, enabled one domain at a time.
@@ -90,15 +96,15 @@
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the eight themes and the current site">
-      <br><sub>The popup</sub>
+      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the theme previews, the settings and the current site">
+      <br><sub>The popup, in English or Dutch to match your browser</sub>
     </td>
   </tr>
 </table>
 
 ## Themes
 
-![The eight themes side by side](docs/images/themes.png)
+![The eight dark themes side by side](docs/images/themes.png)
 
 | Theme | Character |
 |-------|-----------|
@@ -111,13 +117,32 @@
 | Royal Plum | Muted purples with a lavender accent |
 | High Contrast | Maximum legibility |
 
+### Light themes
+
+![The seven light themes side by side](docs/images/themes-light.png)
+
+| Theme | Character |
+|-------|-----------|
+| Warm Paper | Cream surfaces with an amber accent |
+| Soft Grey | Dimmed white, for less glare |
+| Nordic Mist | Cool blue-grey |
+| Garden Sage | Soft green |
+| Dusty Rose | Pink with a berry accent |
+| Lavender | Pale violet |
+| High Contrast | Black on white |
+
+A light theme shows while dark mode is off, or while **Follow system theme** is on and your system is
+light. It tints the pages and the TOPdesk menu and keeps status colours and text in editors as they
+are. Choose **TOPdesk** to keep the original colours.
+
 ## Installation
 
 | Browser | Version | Status |
 |---------|---------|--------|
 | Chrome | 122 or newer | Tested |
-| Edge, Brave | 122 or newer | Expected to work, not tested yet |
-| Firefox | 140 or newer | Supported in the code, not tested yet |
+| Edge | 122 or newer | Checked on a test page, not yet on a live TOPdesk |
+| Brave | 122 or newer | Expected to work, not tested yet |
+| Firefox | 140 or newer | Checked on a test page, not yet on a live TOPdesk |
 
 Download the latest zip from [Releases](https://github.com/Joeyschrama/topdesk-dark-mode/releases)
 and unzip it, or clone the repository:
@@ -148,11 +173,20 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 ## Usage
 
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
-apply immediately and are saved with your browser's sync storage.
+apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
+under **Dark themes** and **Light themes**.
 
-Turn on **New look** for a calmer design of the incident list and card, the asset overview and asset
-card, the TOPdesk Menu, the module pages, drop-down menus, option lists and classic dialogs such as the
-list filter. It is independent of dark mode: an overdue call gets a
+Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. To change the keys, open
+`chrome://extensions/shortcuts` (`edge://extensions/shortcuts`), or in Firefox the gear menu on
+`about:addons` > **Manage Extension Shortcuts**.
+
+Under **This site**, **Mark as** puts a coloured label at the top of that TOPdesk address: amber for
+**Test**, purple for **Acceptance**, red for **Live**. It works with dark mode on or off, and is not
+printed.
+
+Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
+and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such
+as the list filter, and newer pages built on TOPdesk's design system. It is independent of dark mode: an overdue call gets a
 red stripe and a red target date instead of a fully red line, and actions that are hidden from the
 caller are tinted amber. Layout and workflows stay the same. It is in beta and may need updates when
 TOPdesk changes its pages.
@@ -171,7 +205,7 @@ TOPdesk changes its pages.
 
 | Permission | Why it is needed |
 |------------|------------------|
-| `storage` | Saves the on/off switch, the theme, the follow-system setting and the new-look switch |
+| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting, the new-look switch and the site markers |
 | `activeTab` | Lets the popup read the current tab's address, to show and change that site's state |
 | `scripting` | Applies the theme on the domains you enable yourself |
 | `https://*.topdesk.net/*` | TOPdesk's hosted service, where the theme works by default |
@@ -192,6 +226,9 @@ domain**. In Firefox, click **Allow access** in the popup, or check **Permission
 **Pages stay light although dark mode is on.** **Follow system theme** is on and your operating
 system uses a light theme.
 
+**Pages have other colours although dark mode is off.** A light theme is selected. Choose
+**TOPdesk** under **Light themes** for the original colours.
+
 **An editor stays light after enabling a domain.** It was already open: save your work and reload the
 tab.
 
@@ -202,7 +239,7 @@ company names, ticket text or screenshots of production systems.
 ## Known limitations
 
 - Styles for the Self-Service Portal are included but have not been tested on a live portal yet.
-- Charts drawn on a `<canvas>` keep their original colours.
+- Charts drawn on a `<canvas>` keep their original colours, except the Reporting Hub dashboards.
 - Third-party widgets from other domains are not themed.
 
 ## How it works
@@ -230,6 +267,7 @@ TOPdesk. Run the checks with Node.js:
 
 ```sh
 node tests/recolor.test.js
+node tests/features.test.js
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains where to fix an unstyled element and how to add a theme.

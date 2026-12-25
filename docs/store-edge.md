@@ -6,7 +6,7 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 
 | What | File |
 |------|------|
-| Package | `dist/topdesk-dark-mode-v1.1.0-chromium.zip` (also on the GitHub release) |
+| Package | `topdesk-dark-mode-v<version>-chromium.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
 | Extension logo, 300x300 | `screenshots/store/edge-logo-300.png` |
 | Small promo tile, 440x280 | `screenshots/store/promo-tile-440x280.png` |
 | Large promo tile, 1400x560 | `screenshots/store/edge-promo-1400x560.png` |
@@ -15,15 +15,15 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 ## Test before you submit
 
 1. Open `edge://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick the `build/chromium` folder.
+2. Unzip the package. Click **Load unpacked** and pick that folder.
 3. Open TOPdesk and check the homepage, an incident list, an incident card and its editor. Do not
    save anything while testing.
 4. In the popup, switch themes, turn dark mode off and on, and try **Follow system theme**.
 5. Reload a TOPdesk tab: it should not flash white.
 6. Turn **New look** on and check a list, a card, the TOPdesk Menu, a drop-down list and the filter
    window, with dark mode on and off.
-7. On another `https` site, click **Enable on this domain**, check that it turns dark, then click
-   **Remove this domain** and check that it turns back.
+7. On another `https` site, click **Enable on this domain**, check that it turns dark and stays dark
+   after a reload, then click **Remove this domain** and check that it turns back.
 8. Back on `edge://extensions`, there should be no **Errors** button on the extension.
 
 ## Account
