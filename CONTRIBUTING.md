@@ -27,7 +27,7 @@ and no screenshots of production data. Replace text with dummy values before pas
    | an editor or e-mail body | `src/styles/editors.css` (inside shadow DOM: `SHADOW_CSS` in `src/content.js`) |
 
 3. Reload the extension, refresh TOPdesk, and check a few dark and light presets and the "off" state.
-4. Run `node tests/recolor.test.js`.
+4. Run `node tests/recolor.test.js` and `node tests/features.test.js`.
 
 ## Add a theme preset
 

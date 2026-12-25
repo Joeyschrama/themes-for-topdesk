@@ -14,7 +14,10 @@
       <h1>Dark Mode for TOPdesk</h1>
       <p id="showing" role="status"></p>
     </div>
-    <input type="checkbox" role="switch" id="enabled" aria-label="Dark mode">
+    <div class="power">
+      <input type="checkbox" role="switch" id="enabled" aria-label="Dark mode" aria-describedby="shortcut">
+      <kbd id="shortcut" title="Keyboard shortcut" hidden></kbd>
+    </div>
   </header>
 
   <main>
@@ -44,9 +47,20 @@
 
   <footer aria-labelledby="domain-heading">
     <h2 id="domain-heading" class="visually-hidden">This site</h2>
-    <div>
-      <p id="host"></p>
-      <p id="status" role="status"></p>
+    <div class="site">
+      <div>
+        <p id="host"></p>
+        <p id="status" role="status"></p>
+      </div>
+      <label id="markRow" hidden>
+        <span>Mark as</span>
+        <select id="mark" title="Puts a coloured label on this site, to tell test and live apart">
+          <option value="">None</option>
+          <option value="test">Test</option>
+          <option value="acceptance">Acceptance</option>
+          <option value="live">Live</option>
+        </select>
+      </label>
     </div>
     <button type="button" id="domainButton" hidden></button>
   </footer>

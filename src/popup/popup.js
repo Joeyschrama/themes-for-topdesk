@@ -68,8 +68,8 @@ async function initSettings() {
     const dark = showsDark();
     const theme = (dark ? DARK : LIGHT).find(({ id }) => id === (dark ? settings.theme : settings.lightTheme));
     wear(theme.id);
-    if (!settings.enabled) $('showing').textContent = theme.id ? `Dark mode is off. Showing ${theme.name}.` : 'Dark mode is off.';
-    else if (!dark) $('showing').textContent = theme.id ? `Following your computer: ${theme.name}.` : 'Following your computer: light.';
+    if (!settings.enabled) $('showing').textContent = theme.id ? `Dark mode off: ${theme.name}.` : 'Dark mode is off.';
+    else if (!dark) $('showing').textContent = theme.id ? `System is light: ${theme.name}.` : 'System is light: dark mode waits.';
     else $('showing').textContent = `${theme.name} is on.`;
 
     $('themes').hidden = !$('darkGroup').checked;
@@ -118,7 +118,22 @@ async function initSettings() {
   });
   for (const id of ['darkGroup', 'lightGroup']) $(id).addEventListener('change', update);
   systemDark.addEventListener('change', showGroup);
+  // The keyboard shortcut can flip the switch while the popup is open.
+  chrome.storage.onChanged?.addListener(({ enabled }, area) => {
+    if (area !== 'sync' || !enabled || (enabled.newValue ?? DEFAULTS.enabled) === settings.enabled) return;
+    settings.enabled = $('enabled').checked = enabled.newValue ?? DEFAULTS.enabled;
+    showGroup();
+  });
   showGroup();
+}
+
+// The browser may leave the shortcut unassigned, or the user may have changed it.
+async function initShortcut() {
+  const commands = (await chrome.commands?.getAll()) || [];
+  const shortcut = commands.find(({ name }) => name === 'toggle-dark-mode')?.shortcut;
+  if (!shortcut) return;
+  $('shortcut').textContent = shortcut;
+  $('shortcut').hidden = false;
 }
 
 async function initDomain() {
@@ -140,13 +155,24 @@ async function initDomain() {
   const own = { origins: [`${url.protocol}//${url.hostname}/*`] };
   let granted = await chrome.permissions.contains(own);
 
+  // The marker is per host name and stays on this device (see marker.js).
+  const { marks } = await chrome.storage.local.get({ marks: {} });
+  const saveMark = async (kind) => {
+    if (kind) marks[url.hostname] = kind;
+    else delete marks[url.hostname];
+    await chrome.storage.local.set({ marks });
+  };
+  $('mark').value = marks[url.hostname] || '';
+  $('mark').addEventListener('change', (event) => saveMark(event.target.value));
+
   const render = () => {
     document.querySelector('footer').dataset.state = granted ? 'on' : 'off';
+    $('markRow').hidden = !granted; // the marker needs the content script
     button.hidden = builtIn && granted;
     button.textContent = builtIn ? 'Allow access' : granted ? 'Remove this domain' : 'Enable on this domain';
     button.className = granted ? 'secondary' : '';
     if (builtIn) {
-      $('status').textContent = granted ? 'Works on this site automatically.' : 'Access to TOPdesk sites is turned off.';
+      $('status').textContent = granted ? 'Works here automatically.' : 'Access to TOPdesk sites is turned off.';
     } else {
       $('status').textContent = granted
         ? 'Turned on for this site.'
@@ -160,7 +186,13 @@ async function initDomain() {
       // request() must be the first await, or the browser no longer sees a user gesture.
       // The background worker injects the theme on grant and turns it off on removal.
       if (!granted) granted = await chrome.permissions.request(builtIn ? { origins: [BUILT_IN] } : own);
-      else granted = !(await chrome.permissions.remove(own));
+      else {
+        granted = !(await chrome.permissions.remove(own));
+        if (!granted) {
+          $('mark').value = '';
+          await saveMark('');
+        }
+      }
       render();
     } catch (error) {
       $('status').textContent = `Could not change access: ${error.message}`;
@@ -173,4 +205,5 @@ async function initDomain() {
 
 wear(localStorage.getItem('tdm-popup') ?? (systemDark.matches ? DEFAULTS.theme : ''));
 initSettings();
+initShortcut();
 initDomain();

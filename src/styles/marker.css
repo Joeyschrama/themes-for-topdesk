@@ -1,0 +1,50 @@
+/*
+ * The site marker of marker.js. Its colours are fixed, not themed: a mark has to look the same in
+ * every preset. It never takes clicks and is left off paper.
+ */
+[data-tdm-marker] {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tdm-mark);
+  color: var(--tdm-mark-text);
+  pointer-events: none;
+  text-align: center;
+}
+
+[data-tdm-marker] > span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 12px 3px;
+  border-radius: 0 0 8px 8px;
+  background: var(--tdm-mark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font: 700 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-tdm-marker="test"] {
+  --tdm-mark: #f2b01e;
+  --tdm-mark-text: #1d1400;
+}
+
+[data-tdm-marker="acceptance"] {
+  --tdm-mark: #7446c9;
+  --tdm-mark-text: #fff;
+}
+
+[data-tdm-marker="live"] {
+  --tdm-mark: #c0261d;
+  --tdm-mark-text: #fff;
+}
+
+@media print {
+  [data-tdm-marker] {
+    display: none;
+  }
+}

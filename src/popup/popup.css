@@ -51,9 +51,21 @@ header {
 }
 
 header div,
-footer div {
+.site div {
   flex: 1;
   min-width: 0;
+}
+
+header .power {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: 4px;
+}
+
+kbd {
+  color: var(--text-2);
+  font: 10px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 h1 {
@@ -349,8 +361,49 @@ input:disabled,
 /* This site */
 
 footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   border-top: 1px solid var(--border);
   background: var(--surface);
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#markRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+select {
+  padding: 4px 6px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The chosen mark's own colour, as on the page (styles/marker.css) */
+#mark:has([value="test"]:checked) {
+  box-shadow: inset 4px 0 0 #f2b01e;
+}
+
+#mark:has([value="acceptance"]:checked) {
+  box-shadow: inset 4px 0 0 #7446c9;
+}
+
+#mark:has([value="live"]:checked) {
+  box-shadow: inset 4px 0 0 #c0261d;
 }
 
 #host {
@@ -404,18 +457,9 @@ button.secondary:hover {
   filter: none;
 }
 
-/* A custom domain has a longer button: give it its own line */
-footer:has(#domainButton:not([hidden])) {
-  flex-wrap: wrap;
-}
-
-footer:has(#domainButton:not([hidden])) div {
-  flex-basis: 100%;
-}
-
 footer button {
   width: 100%;
-  padding: 8px 12px;
+  padding: 7px 12px;
 }
 
 :focus-visible {

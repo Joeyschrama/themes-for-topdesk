@@ -18,6 +18,9 @@ The popup reads the address of the current tab to show whether the theme is enab
   it follows the system, and whether the new look is on) in the
   TOPdesk site's local storage, so pages do not flash white while loading.
 
+- **Site markers** (the address of a site you marked, and whether it is test, acceptance or live) in
+  the extension's local storage on this device. They are not synced.
+
 ## Network
 
 The extension sends nothing to the developer or to third parties. It has no analytics, no tracking
