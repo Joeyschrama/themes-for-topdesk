@@ -40,9 +40,10 @@
         "src/styles/operator.css",
         "src/styles/ssp.css",
         "src/styles/editors.css",
-        "src/styles/redesign.css"
+        "src/styles/redesign.css",
+        "src/styles/marker.css"
       ],
-      "js": ["src/recolor.js", "src/content.js"],
+      "js": ["src/recolor.js", "src/content.js", "src/marker.js"],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,

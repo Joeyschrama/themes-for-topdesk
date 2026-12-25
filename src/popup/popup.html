@@ -42,6 +42,15 @@
     <h2 id="domain-heading">This site</h2>
     <p id="host"></p>
     <p id="status" role="status"></p>
+    <label id="markRow" hidden>
+      <span>Mark as<small>Test or live, at a glance</small></span>
+      <select id="mark">
+        <option value="">None</option>
+        <option value="test">Test</option>
+        <option value="acceptance">Acceptance</option>
+        <option value="live">Live</option>
+      </select>
+    </label>
     <button type="button" id="domainButton" hidden></button>
   </section>
 

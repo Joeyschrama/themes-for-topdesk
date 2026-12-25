@@ -50,6 +50,8 @@
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
   HTML e-mail.
 - **Keeps meaning intact:** SLA warnings, status colours, avatars, photos and charts are not inverted.
+- **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
+  label.
 - **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
 - **Readable:** the theme colours are tested against WCAG AA contrast.
 - **Applied early,** as a page starts loading, to avoid a white flash.
@@ -175,6 +177,10 @@ Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. To 
 `chrome://extensions/shortcuts` (`edge://extensions/shortcuts`), or in Firefox the gear menu on
 `about:addons` > **Manage Extension Shortcuts**.
 
+Under **This site**, **Mark as** puts a coloured label at the top of that TOPdesk address: amber for
+**Test**, purple for **Acceptance**, red for **Live**. It works with dark mode on or off, and is not
+printed.
+
 Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
 and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such
 as the list filter, and newer pages built on TOPdesk's design system. It is independent of dark mode: an overdue call gets a
@@ -196,7 +202,7 @@ TOPdesk changes its pages.
 
 | Permission | Why it is needed |
 |------------|------------------|
-| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting and the new-look switch |
+| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting, the new-look switch and the site markers |
 | `activeTab` | Lets the popup read the current tab's address, to show and change that site's state |
 | `scripting` | Applies the theme on the domains you enable yourself |
 | `https://*.topdesk.net/*` | TOPdesk's hosted service, where the theme works by default |

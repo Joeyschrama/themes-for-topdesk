@@ -223,6 +223,22 @@ section p {
   color: var(--text-2);
 }
 
+#markRow {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+select {
+  flex: none;
+  padding: 5px 8px;
+  border: 1px solid #6e7681;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
 button {
   width: 100%;
   margin-top: 6px;

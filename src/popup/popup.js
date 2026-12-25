@@ -90,7 +90,18 @@ async function initDomain() {
   const own = { origins: [`${url.protocol}//${url.hostname}/*`] };
   let granted = await chrome.permissions.contains(own);
 
+  // The marker is per host name and stays on this device (see marker.js).
+  const { marks } = await chrome.storage.local.get({ marks: {} });
+  const saveMark = async (kind) => {
+    if (kind) marks[url.hostname] = kind;
+    else delete marks[url.hostname];
+    await chrome.storage.local.set({ marks });
+  };
+  $('mark').value = marks[url.hostname] || '';
+  $('mark').addEventListener('change', (event) => saveMark(event.target.value));
+
   const render = () => {
+    $('markRow').hidden = !granted; // the marker needs the content script
     button.hidden = builtIn && granted;
     button.textContent = builtIn ? 'Allow access' : granted ? 'Remove this domain' : 'Enable on this domain';
     button.className = granted ? 'secondary' : '';
@@ -109,7 +120,13 @@ async function initDomain() {
       // request() must be the first await, or the browser no longer sees a user gesture.
       // The background worker injects the theme on grant and turns it off on removal.
       if (!granted) granted = await chrome.permissions.request(builtIn ? { origins: [BUILT_IN] } : own);
-      else granted = !(await chrome.permissions.remove(own));
+      else {
+        granted = !(await chrome.permissions.remove(own));
+        if (!granted) {
+          $('mark').value = '';
+          await saveMark('');
+        }
+      }
       render();
     } catch (error) {
       $('status').textContent = `Could not change access: ${error.message}`;

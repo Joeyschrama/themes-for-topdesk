@@ -52,6 +52,29 @@ function background() {
   return { command, stored };
 }
 
+// marker.js in a parsed top-level page
+function markerPage(marks, hostname) {
+  const added = [];
+  let changed;
+  const element = () => ({
+    dataset: {},
+    append(child) { this.firstChild = child; },
+    remove() { this.removed = true; }
+  });
+  class HTMLElement { append(child) { added.push(child); } }
+  const window = {};
+  window.top = window;
+  vm.runInNewContext(source('src/marker.js'), {
+    window, HTMLElement, location: { hostname },
+    document: { documentElement: new HTMLElement(), readyState: 'complete', createElement: element },
+    chrome: { storage: {
+      local: { get: async () => ({ marks }) },
+      onChanged: { addListener: (listener) => { changed = listener; } }
+    } }
+  });
+  return { added, change: (next) => changed({ marks: { newValue: next } }, 'local') };
+}
+
 (async () => {
   // Printing uses TOPdesk's own colours, and the theme returns afterwards
   const { root, listeners } = contentPage();
@@ -71,6 +94,21 @@ function background() {
   assert.strictEqual(stored.enabled, true);
   await command('something-else');
   assert.strictEqual(stored.enabled, true);
+
+  // The marker is opt-in per host name, follows changes and never doubles up
+  const page = markerPage({ 'a.topdesk.net': 'test' }, 'a.topdesk.net');
+  await settle();
+  assert.strictEqual(page.added.length, 1);
+  assert.strictEqual(page.added[0].dataset.tdmMarker, 'test');
+  assert.strictEqual(page.added[0].firstChild.textContent, 'Test');
+  page.change({ 'a.topdesk.net': 'live' });
+  assert.strictEqual(page.added.length, 1);
+  assert.strictEqual(page.added[0].firstChild.textContent, 'Live');
+  page.change({});
+  assert.strictEqual(page.added[0].removed, true);
+  const unmarked = markerPage({ 'a.topdesk.net': 'test' }, 'b.topdesk.net');
+  await settle();
+  assert.strictEqual(unmarked.added.length, 0);
 
   console.log('Feature checks passed.');
 })();
