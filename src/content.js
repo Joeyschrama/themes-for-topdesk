@@ -56,6 +56,8 @@
   const pending = new Map(); // custom elements still waiting for their shadow root
   let settings = null;
   let allowed = true; // false after the current custom domain has been removed
+  let site = {}; // this host's own theme choice, if the popup gave it one
+  const host = window.origin && window.origin !== 'null' ? new URL(window.origin).hostname : location.hostname;
   let started = false;
   let theme = null; // the preset on the page, dark or light
   let look = false; // the new look
@@ -106,10 +108,12 @@
 
   function apply() {
     if (!settings) return;
+    globalThis.tdmMarker?.allow(allowed); // a removed domain loses its marker too (marker.js)
     const on = allowed && settings.enabled;
     look = allowed && settings.redesign;
     const dark = settings.enabled && (!settings.followSystem || darkQuery.matches);
-    paint((allowed && (dark ? settings.theme : settings.lightTheme)) || null);
+    const chosen = { ...settings, ...site };
+    paint((allowed && (dark ? chosen.theme : chosen.lightTheme)) || null);
     // The preference, not the outcome, is remembered per origin, so the next page load can
     // resolve "follow system" itself before settings arrive.
     try {
@@ -118,8 +122,8 @@
         localStorage.removeItem(LIGHT_KEY);
         localStorage.removeItem(LOOK_KEY);
       } else {
-        localStorage.setItem(CACHE_KEY, on ? settings.theme + (settings.followSystem ? '|sys' : '') : 'off');
-        if (settings.lightTheme) localStorage.setItem(LIGHT_KEY, settings.lightTheme);
+        localStorage.setItem(CACHE_KEY, on ? chosen.theme + (settings.followSystem ? '|sys' : '') : 'off');
+        if (chosen.lightTheme) localStorage.setItem(LIGHT_KEY, chosen.lightTheme);
         else localStorage.removeItem(LIGHT_KEY);
         if (look) localStorage.setItem(LOOK_KEY, '1');
         else localStorage.removeItem(LOOK_KEY);
@@ -277,21 +281,35 @@
   try {
     look = localStorage.getItem(LOOK_KEY) === '1';
     mark();
-    const [cached, system] = (localStorage.getItem(CACHE_KEY) || DEFAULTS.theme).split('|');
+    // Nothing remembered here yet: the default, unless start-off.js already said otherwise.
+    const [cached, system] = (localStorage.getItem(CACHE_KEY) || (globalThis.tdmStartOff ? 'off' : DEFAULTS.theme)).split('|');
     const dark = cached !== 'off' && !(system && !darkQuery.matches);
     paint(dark ? cached : localStorage.getItem(LIGHT_KEY));
   } catch {
     paint(DEFAULTS.theme);
   }
 
-  chrome.storage.sync.get(DEFAULTS).then((stored) => {
+  Promise.all([chrome.storage.sync.get(DEFAULTS), chrome.storage.local.get({ siteThemes: {} })]).then(([stored, { siteThemes }]) => {
     settings = stored;
+    site = siteThemes[host] || {};
     apply();
   });
 
+  // For start-off.js when it runs after this file: take the assumed default off again.
+  globalThis.tdmContent = {
+    startOff() {
+      try {
+        if (!settings && !localStorage.getItem(CACHE_KEY)) paint(null);
+      } catch { /* storage blocked: leave it to the settings */ }
+    }
+  };
+
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'sync' || !settings) return;
-    for (const [key, { newValue }] of Object.entries(changes)) settings[key] = newValue ?? DEFAULTS[key];
+    if (!settings) return;
+    if (area === 'sync') {
+      for (const [key, { newValue }] of Object.entries(changes)) settings[key] = newValue ?? DEFAULTS[key];
+    } else if (area === 'local' && changes.siteThemes) site = changes.siteThemes.newValue?.[host] || {};
+    else return;
     apply();
   });
 
@@ -305,7 +323,9 @@
     return hostname === host.slice(2) || hostname.endsWith(host.slice(1));
   }
 
-  chrome.runtime.onMessage.addListener((message) => {
+  chrome.runtime.onMessage.addListener((message, sender, respond) => {
+    // For the keyboard shortcut: the background worker cannot see the system's scheme itself.
+    if (message?.type === 'tdm-system') return respond(darkQuery.matches);
     if (message?.type === 'tdm-active') allowed = message.active;
     else if (message?.type === 'tdm-revoked' && message.origins.some(revoked)) allowed = false;
     else return;

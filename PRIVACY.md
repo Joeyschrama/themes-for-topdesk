@@ -21,6 +21,9 @@ The popup reads the address of the current tab to show whether the theme is enab
 - **Site markers** (the address of a site you marked, and whether it is test, acceptance or live) in
   the extension's local storage on this device. They are not synced.
 
+- **Site themes** (the address of a site you gave its own theme, and which themes) in the extension's
+  local storage on this device. They are not synced.
+
 ## Network
 
 The extension sends nothing to the developer or to third parties. It has no analytics, no tracking

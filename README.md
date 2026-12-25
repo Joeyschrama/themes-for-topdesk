@@ -52,6 +52,7 @@
 - **Keeps meaning intact:** SLA warnings, status colours, avatars and photos are not inverted.
 - **Dark charts:** TOPdesk's report charts and dashboard sparklines are pictures; their white, grey and black parts are
   flipped and their colours stay exactly as they are.
+- **A theme per site:** give a TOPdesk address its own theme, if you like.
 - **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
   label.
 - **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
@@ -176,9 +177,14 @@ Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the 
 apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
 under **Dark themes** and **Light themes**.
 
-Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. To change the keys, open
+Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. If **Follow system
+theme** keeps the page light, the shortcut pauses following and goes dark; press again to resume. To change the keys, open
 `chrome://extensions/shortcuts` (`edge://extensions/shortcuts`), or in Firefox the gear menu on
 `about:addons` > **Manage Extension Shortcuts**.
+
+Turn on **Own theme for this site** at the bottom of the popup to give one TOPdesk address its own
+dark and light theme, for example to make a test environment look different. The other sites keep
+your usual theme.
 
 Under **This site**, **Mark as** puts a coloured label at the top of that TOPdesk address: amber for
 **Test**, purple for **Acceptance**, red for **Live**. It works with dark mode on or off, and is not

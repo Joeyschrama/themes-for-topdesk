@@ -52,10 +52,26 @@ function wear(id) {
   localStorage.setItem('tdm-popup', id);
 }
 
+// The address of the tab the popup was opened on, if it is a web page.
+const siteUrl = chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
+  try {
+    const url = new URL(tab.url);
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch {
+    return null; // no URL access, e.g. a browser page
+  }
+});
+
 async function initSettings() {
   const settings = await chrome.storage.sync.get(DEFAULTS);
   if (!DARK.some(({ id }) => id === settings.theme)) settings.theme = DEFAULTS.theme;
   if (!LIGHT.some(({ id }) => id === settings.lightTheme)) settings.lightTheme = DEFAULTS.lightTheme;
+  // A site may have its own theme: kept per host name and on this device, like the markers.
+  const host = (await siteUrl)?.hostname;
+  const { siteThemes } = await chrome.storage.local.get({ siteThemes: {} });
+  let own = siteThemes[host];
+  const current = (key) => own?.[key] ?? settings[key];
+  const saveSites = () => chrome.storage.local.set({ siteThemes });
   $('themes').append(...DARK.map((theme) => themeCard('theme', theme)));
   $('lightThemes').append(...LIGHT.map((theme) => themeCard('lightTheme', theme)));
   const showsDark = () => settings.enabled && (!settings.followSystem || systemDark.matches);
@@ -75,7 +91,7 @@ async function initSettings() {
 
   const update = () => {
     const dark = showsDark();
-    const theme = (dark ? DARK : LIGHT).find(({ id }) => id === (dark ? settings.theme : settings.lightTheme));
+    const theme = (dark ? DARK : LIGHT).find(({ id }) => id === current(dark ? 'theme' : 'lightTheme'));
     wear(theme.id);
     const name = t(`theme_${themeKey(theme.id)}`);
     if (!settings.enabled) $('showing').textContent = theme.id ? t('showingOffTheme', name) : t('showingOff');
@@ -87,8 +103,8 @@ async function initSettings() {
     $('followSystem').disabled = !settings.enabled;
 
     const picked = $('darkGroup').checked
-      ? DARK.find(({ id }) => id === settings.theme)
-      : LIGHT.find(({ id }) => id === settings.lightTheme);
+      ? DARK.find(({ id }) => id === current('theme'))
+      : LIGHT.find(({ id }) => id === current('lightTheme'));
     $('about').textContent = t('themeAbout', t(`theme_${themeKey(picked.id)}`), t(`about_${themeKey(picked.id)}`));
 
     const [text, label] = notice() || [];
@@ -97,9 +113,18 @@ async function initSettings() {
     $('noticeButton').textContent = label || '';
   };
   const save = (key, value) => {
+    if (own && key in own) {
+      own[key] = value;
+      update();
+      saveSites();
+      return;
+    }
     settings[key] = value;
     update();
     chrome.storage.sync.set({ [key]: value });
+  };
+  const checkThemes = () => {
+    for (const radio of document.querySelectorAll('fieldset input')) radio.checked = radio.value === current(radio.name);
   };
   // Show the themes that apply now, also after flipping a switch.
   const showGroup = () => {
@@ -111,13 +136,29 @@ async function initSettings() {
     $(id).checked = settings[id];
     $(id).addEventListener('change', (event) => {
       save(id, event.target.checked);
-      if (id !== 'redesign') showGroup();
+      // The user's own choice about following the system outranks what the shortcut paused.
+      if (id !== 'redesign') {
+        chrome.storage.local.remove('followPaused');
+        showGroup();
+      }
     });
   }
+  checkThemes();
   for (const radio of document.querySelectorAll('fieldset input')) {
-    radio.checked = radio.value === settings[radio.name];
     radio.addEventListener('change', () => save(radio.name, radio.value));
   }
+  $('ownTheme').checked = Boolean(own);
+  $('ownTheme').addEventListener('change', (event) => {
+    // It starts as the theme in use, so turning it on changes nothing yet.
+    if (event.target.checked) own = siteThemes[host] = { theme: current('theme'), lightTheme: current('lightTheme') };
+    else {
+      own = undefined;
+      delete siteThemes[host];
+    }
+    saveSites();
+    checkThemes();
+    update();
+  });
   $('noticeButton').addEventListener('click', () => {
     const [, , key, value] = notice();
     $(key).checked = value;
@@ -147,14 +188,9 @@ async function initShortcut() {
 }
 
 async function initDomain() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  let url;
-  try {
-    url = new URL(tab.url);
-  } catch { /* no URL access, e.g. a browser page */ }
-
+  const url = await siteUrl;
   const button = $('domainButton');
-  if (!url || !/^https?:$/.test(url.protocol)) {
+  if (!url) {
     $('status').textContent = t('openSite');
     return;
   }
@@ -177,7 +213,7 @@ async function initDomain() {
 
   const render = () => {
     document.querySelector('footer').dataset.state = granted ? 'on' : 'off';
-    $('markRow').hidden = !granted; // the marker needs the content script
+    $('markRow').hidden = $('ownRow').hidden = !granted; // both need the content script
     button.hidden = builtIn && granted;
     button.textContent = t(builtIn ? 'allowAccess' : granted ? 'removeDomain' : 'enableDomain');
     button.className = granted ? 'secondary' : '';
@@ -196,6 +232,7 @@ async function initDomain() {
         if (!granted) {
           $('mark').value = '';
           await saveMark('');
+          if ($('ownTheme').checked) $('ownTheme').click(); // forgets this site's theme
         }
       }
       render();

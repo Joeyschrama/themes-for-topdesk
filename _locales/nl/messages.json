@@ -50,6 +50,12 @@
   "thisSite": {
     "message": "Deze site"
   },
+  "ownTheme": {
+    "message": "Eigen thema voor deze site"
+  },
+  "ownThemeTitle": {
+    "message": "Het thema dat je kiest geldt dan alleen op deze site"
+  },
   "markAs": {
     "message": "Markeer als"
   },

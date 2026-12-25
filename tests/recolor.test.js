@@ -122,7 +122,8 @@ delete globalThis.Image;
 // Which granted origins need the dynamic content script
 globalThis.chrome = {
   runtime: { getManifest: () => ({ content_scripts: [{ css: [], js: [] }] }), onInstalled: { addListener() {} }, onStartup: { addListener() {} } },
-  permissions: { onAdded: { addListener() {} }, onRemoved: { addListener() {} } }
+  permissions: { onAdded: { addListener() {} }, onRemoved: { addListener() {} } },
+  storage: { onChanged: { addListener() {} } }
 };
 const { isCustom, relative } = require('../src/background.js');
 // Chrome returns the manifest's paths as written, Firefox as full URLs
