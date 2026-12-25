@@ -136,7 +136,8 @@
 
 /* Image checkboxes and radios are white with a coloured tick (classic grid and Mango sprites) */
 :root[data-tdm] img.fakecheckbox,
-:root[data-tdm] img[uchk_off] {
+:root[data-tdm] img[uchk_off],
+:root[data-tdm] input.radio + label.radio:empty {
   filter: var(--tdm-tile-filter);
 }
 
