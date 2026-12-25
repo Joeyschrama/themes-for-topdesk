@@ -3,7 +3,7 @@
     "message": "en"
   },
   "extDescription": {
-    "message": "A polished, accessible dark theme for TOPdesk, plus an optional new look (beta). Unofficial, not affiliated with TOPdesk."
+    "message": "Accessible dark and light themes for TOPdesk, plus an optional new look (beta). Unofficial, not affiliated with TOPdesk."
   },
   "commandToggle": {
     "message": "Turn dark mode on or off"
