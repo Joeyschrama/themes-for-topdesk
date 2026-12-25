@@ -26,13 +26,16 @@ and no screenshots of production data. Replace text with dummy values before pas
    | the Self-Service Portal | `src/styles/ssp.css` |
    | an editor or e-mail body | `src/styles/editors.css` (inside shadow DOM: `SHADOW_CSS` in `src/content.js`) |
 
-3. Reload the extension, refresh TOPdesk, and check a few presets and the "off" state.
+3. Reload the extension, refresh TOPdesk, and check a few dark and light presets and the "off" state.
 4. Run `node tests/recolor.test.js`.
 
 ## Add a theme preset
 
 Add its colours to `src/styles/tokens.css` (only what differs from Slate) and its name to
 `src/themes.js`. The popup picks it up, and the tests check that it is readable.
+
+The id of a light preset starts with `light-`. It inherits from the shared light block in
+`tokens.css`, so give it all its surface, text, accent and menu colours.
 
 ## Selector rules
 

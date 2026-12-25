@@ -168,9 +168,20 @@ const highlights = ['#ffff00', '#00ff00', '#00ffff', '#ffc000', '#ff9900', '#92d
 const darkText = ['#800000', '#8b0000', '#4b0082', '#800080', '#006400', '#008000'];
 const colouredText = ['#ff0000', '#c00000', '#d03131', '#7030a0', '#e26b0a', '#00b050'];
 
+const isLight = (id) => id.startsWith('light-');
+// The colours of one preset, stacked like the stylesheet does. In the shared light block "initial"
+// brings back TOPdesk's own colour, so such a token has no value here.
+const lightBlock = css.split(':is(:root, [data-tdm-swatch])[data-tdm^="light-"] {')[1].split('}')[0];
+function presetOf(id) {
+  if (id === 'slate') return block();
+  if (!isLight(id)) return { ...block(), ...block(id) };
+  const shared = Object.fromEntries([...lightBlock.matchAll(/--tdm-([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2] === 'initial' ? undefined : m[2]]));
+  return { ...block(), ...shared, ...block(id) };
+}
+
 for (const { id } of themes) {
-  const theme = id === 'slate' ? block() : { ...block(), ...block(id) };
-  const min = id === 'high-contrast' ? 7 : 4.5;
+  const theme = presetOf(id);
+  const min = id === 'high-contrast' || id === 'light-contrast' ? 7 : 4.5;
   for (const surface of ['bg', 'surface', 'surface-2']) {
     for (const text of ['text', 'text-2', 'accent', 'danger', 'warning', 'success', 'insight', 'attention']) {
       check(theme[text], theme[surface], min, `${id}: ${text} on ${surface}`);
@@ -178,6 +189,24 @@ for (const { id } of themes) {
     check(theme['border-strong'], theme[surface], 3, `${id}: control border on ${surface}`);
   }
   for (const text of ['text', 'text-2']) check(theme[text], theme['surface-3'], 4.5, `${id}: ${text} on surface-3`);
+  for (const fill of ['accent', 'accent-hover']) check(theme['on-accent'], theme[fill], 4.5, `${id}: primary button on ${fill}`);
+  check('#ffffff', theme['accent-strong'], 4.5, `${id}: white on accent-strong`);
+  if (isLight(id)) {
+    assert.ok(luminance(theme.surface) > 0.8, `${id}: surface is not light`);
+    for (const nav of ['nav', 'nav-deep']) check('#ffffff', theme[nav], 7, `${id}: menu text on ${nav}`);
+    for (const share of [24, 14]) check(theme.text, mix(theme.accent, theme.surface, share), 4.5, `${id}: selected row`);
+    // Fills and coloured text keep TOPdesk's lightness; only the chroma of pale fills is capped
+    for (const name of ['shade', 'mid', 'tint-l', 'fill-l', 'fill-c', 'line-l', 'keep-dark']) assert.strictEqual(theme[name], undefined, `${id}: ${name}`);
+    for (const colour of colouredText) {
+      const min = Math.min(4.5, contrast(colour, '#ffffff')); // at least as readable as on TOPdesk's white
+      for (const surface of ['bg', 'surface', 'surface-2']) check(mix(colour, theme.text, theme.keep), theme[surface], min, `${id}: ${colour} on ${surface}`);
+    }
+    for (let hue = 0; hue < 360; hue += 15) {
+      const tint = retone(hsl(hue, 0.7, 0.9), 1, theme['tint-c']);
+      for (const text of ['text', 'text-2', 'accent']) check(theme[text], tint, 4.5, `${id}: ${text} on a hue ${hue} tint`);
+    }
+    continue;
+  }
   // Pale fills (info cards, e-mail) become quiet panels that still stand out from the surface
   const fillOf = (colour) => retone(colour, theme['fill-l'], theme['fill-c']);
   for (let hue = 0; hue < 360; hue += 15) {
@@ -189,9 +218,13 @@ for (const { id } of themes) {
   for (const fill of highlights) check(theme.text, fillOf(fill), 4.5, `${id}: text on ${fill}`);
   for (const colour of darkText) check(mix(colour, theme.text, theme['keep-dark']), theme['surface-2'], 4.5, `${id}: ${colour} text`);
   for (const colour of colouredText) check(mix(colour, theme.text, theme.keep), theme['surface-2'], 4.5, `${id}: ${colour} text`);
-  for (const fill of ['accent', 'accent-hover']) check(theme['on-accent'], theme[fill], 4.5, `${id}: primary button on ${fill}`);
-  check('#ffffff', theme['accent-strong'], 4.5, `${id}: white on accent-strong`);
 }
+
+// Every variable that recolor.js writes for a white-on-dark fill exists, and light presets override it
+assert.match(map('bg', 'rgb(0, 70, 85)'), /^var\(--tdm-nav, /);
+assert.match(map('bg', 'rgb(64, 64, 64)'), /^var\(--tdm-shade, /);
+assert.match(map('bg', 'rgb(128, 128, 128)'), /^var\(--tdm-mid, /);
+for (const name of ['nav', 'nav-deep', 'shade', 'mid']) assert.match(css, new RegExp(`--tdm-${name}: var\\(--tdm-`), name);
 
 // The new look is opt-in: without html[data-tdm-ui] none of its rules may apply
 const look = fs.readFileSync(path.join(__dirname, '../src/styles/redesign.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -205,9 +238,10 @@ for (const prelude of preludes) {
 }
 for (const file of ['../src/content.js', '../src/popup/popup.js']) {
   assert.match(fs.readFileSync(path.join(__dirname, file), 'utf8'), /const DEFAULTS = \{[^}]*redesign: false/, file);
+  assert.match(fs.readFileSync(path.join(__dirname, file), 'utf8'), /const DEFAULTS = \{[^}]*lightTheme: ''/, file);
 }
 
-// New look: the light tokens and the dark mappings stay readable
+// New look: the standard tokens and the preset mappings stay readable
 const ui = fs.readFileSync(path.join(__dirname, '../src/styles/redesign.css'), 'utf8').replace(/\r\n/g, '\n');
 const uiTokens = (selector) => Object.fromEntries(
   [...ui.split(`\n${selector} {`)[1].split('}')[0].matchAll(/--ui-([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]])
@@ -225,8 +259,8 @@ function resolve(value, theme) {
 const lightUi = uiTokens(':root[data-tdm-ui]');
 const darkUi = { ...lightUi, ...uiTokens(':root[data-tdm-ui][data-tdm]') };
 for (const id of ['light', ...themes.map((t) => t.id)]) {
-  const theme = id === 'slate' ? block() : { ...block(), ...block(id === 'light' ? undefined : id) };
-  const set = id === 'light' ? lightUi : darkUi;
+  const theme = id === 'light' ? block() : presetOf(id);
+  const set = id === 'light' ? lightUi : isLight(id) ? { ...darkUi, ...uiTokens(':root[data-tdm-ui][data-tdm^="light-"]') } : darkUi;
   const c = (name) => resolve(set[name], theme)[0];
   const [lateBg, alpha] = resolve(set['late-bg'], theme);
   const late = (under) => mix(lateBg, under, alpha * 100);
