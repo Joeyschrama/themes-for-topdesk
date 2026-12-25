@@ -141,7 +141,10 @@
     if (!theme) return;
     const el = event.target;
     if (el.localName === 'link') recolorSheets(el.getRootNode());
-    else if (el.localName === 'img' || el.type === 'image') TDM.icon(el);
+    else if (el.localName === 'img' || el.type === 'image') {
+      TDM.icon(el);
+      if (el.localName === 'img') TDM.chart(el);
+    }
   }
 
   function watch(scope) {

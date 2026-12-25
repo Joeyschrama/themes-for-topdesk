@@ -299,10 +299,13 @@ globalThis.TDM = globalThis.TDM || (() => {
     '<feMerge><feMergeNode in="flipped"/><feMergeNode in="colours"/></feMerge>' +
     '</filter></svg>';
 
-  /** Adds the filter that styles/operator.css puts on report charts to the chart's document. */
+  // Report charts, and the sparklines of dashboard KPI widgets. Keep in step with operator.css.
+  const CHARTS = 'td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox]';
+
+  /** Adds the filter that styles/operator.css puts on charts to the chart's document. */
   function chart(el) {
     const doc = el.ownerDocument;
-    if (!el.matches('td.reportimage > img') || doc.getElementById('tdm-chart')) return;
+    if (!el.matches(CHARTS) || doc.getElementById('tdm-chart')) return;
     const svg = new DOMParser().parseFromString(CHART_FILTER, 'image/svg+xml').documentElement;
     doc.documentElement.append(doc.importNode(svg, true));
   }
