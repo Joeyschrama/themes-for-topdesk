@@ -72,6 +72,27 @@ imported.styleSheet = { cssRules: [rule()] };
 sheet(stylesheet);
 assert.strictEqual(translations, 3);
 
+// So is a rule added inside an existing @media block, however deep, and also when it was empty
+const inner = { cssRules: [] };
+const media = { cssRules: [rule(), inner] };
+stylesheet.cssRules.push(media);
+sheet(stylesheet);
+assert.strictEqual(translations, 4);
+media.cssRules.push(rule());
+sheet(stylesheet);
+assert.strictEqual(translations, 5, 'rule added inside @media');
+inner.cssRules.push(rule());
+sheet(stylesheet);
+assert.strictEqual(translations, 6, 'rule added inside a nested block');
+// ... and one nested in a style rule that already has nested rules
+const nesting = { ...rule(), cssRules: [rule()] };
+stylesheet.cssRules.push(nesting);
+sheet(stylesheet);
+assert.strictEqual(translations, 8);
+nesting.cssRules.push(rule());
+sheet(stylesheet);
+assert.strictEqual(translations, 9, 'rule added inside a style rule');
+
 // A broken image is not remembered as "no icon", and an unparsable URL cannot throw
 let broken = true;
 const pixels = new Uint8ClampedArray(24 * 24 * 4);

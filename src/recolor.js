@@ -137,19 +137,24 @@ globalThis.TDM = globalThis.TDM || (() => {
     }
   }
 
-  const seenSheets = new WeakMap(); // stylesheet -> { count, imports }
+  const seenSheets = new WeakMap(); // stylesheet -> { count, imports, groups }
   const seenRules = new WeakSet(); // so appending a rule does not re-translate all the others
 
-  // shortcut: rules added later inside an existing @media block are not picked up until the
-  // sheet's top-level rule count changes; track group lengths too if TOPdesk starts doing that.
-  function walk(rules, imports) {
+  // Collects what sheet() has to check again later: @imports, and the length of each nested rule
+  // list (@media and the like). Every style rule has such a list too, for CSS nesting, but nearly
+  // all are empty. Those are skipped to keep the check cheap, so the first rule nested in one
+  // later is only found once something else in the sheet changes.
+  function walk(rules, seen) {
     for (const rule of rules) {
-      if ('href' in rule && 'styleSheet' in rule) imports.push(rule);
+      if ('href' in rule && 'styleSheet' in rule) seen.imports.push(rule);
       if (rule.style && !seenRules.has(rule)) {
         seenRules.add(rule);
         recolor(rule.style);
       }
-      if (rule.cssRules) walk(rule.cssRules, imports);
+      const nested = rule.cssRules;
+      if (!nested || (rule.style && !nested.length)) continue;
+      seen.groups.push({ rules: nested, count: nested.length });
+      walk(nested, seen);
     }
   }
 
@@ -161,9 +166,9 @@ globalThis.TDM = globalThis.TDM || (() => {
       return; // cross-origin or still loading
     }
     let seen = seenSheets.get(stylesheet);
-    if (!seen || seen.count !== rules.length) {
-      seen = { count: rules.length, imports: [] };
-      walk(rules, seen.imports);
+    if (!seen || seen.count !== rules.length || seen.groups.some((group) => group.count !== group.rules.length)) {
+      seen = { count: rules.length, imports: [], groups: [] };
+      walk(rules, seen);
       seenSheets.set(stylesheet, seen);
     }
     // Checked every time: an @import can finish loading after its parent was processed.
