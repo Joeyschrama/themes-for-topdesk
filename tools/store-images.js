@@ -58,9 +58,9 @@ const SHOT = `
 const capture = (file, title, text) =>
   page(1280, 800, SHOT, `${header(title, text)}<div class="frame"><img src="${dataUrl(file)}"></div>`);
 
-// The popup as it looks with the given settings, as an image
-async function popup(browser, settings) {
-  const context = await browser.newContext({ viewport: { width: 340, height: 600 }, deviceScaleFactor: 2, colorScheme: 'dark' });
+// An extension page as it looks with the given settings, as an image
+async function extensionPage(browser, file, ready, settings, width = 340) {
+  const context = await browser.newContext({ viewport: { width, height: 600 }, deviceScaleFactor: 2, colorScheme: 'dark', locale: 'en-GB' });
   const messages = require('../_locales/en/messages.json');
   await context.addInitScript(([stored, words]) => {
     window.chrome = {
@@ -82,12 +82,28 @@ async function popup(browser, settings) {
     };
   }, [settings, messages]);
   const tab = await context.newPage();
-  await tab.goto(pathToFileURL(path.join(ROOT, 'src/popup/popup.html')).href);
-  await tab.waitForSelector('footer[data-state]');
+  await tab.goto(pathToFileURL(path.join(ROOT, file)).href);
+  await tab.waitForSelector(ready, { state: 'attached' });
   await tab.evaluate(() => document.fonts.ready);
   const png = await tab.locator('body').screenshot();
   await context.close();
   return `data:image/png;base64,${png.toString('base64')}`;
+}
+
+const popup = (browser, settings) => extensionPage(browser, 'src/popup/popup.html', 'footer[data-state]', settings);
+
+async function settingsShot(browser) {
+  // The schedule stays off, so the picture does not depend on when it is drawn
+  const settings = { accent: 280 };
+  const src = await extensionPage(browser, 'src/options/options.html', '#hue', settings, 560);
+  const css = `${SHOT}
+    header { position: absolute; left: 80px; top: 230px; width: 500px; padding: 0; }
+    p { line-height: 1.5; }
+    .shot { position: absolute; right: 96px; top: 40px; height: 716px; border: 1px solid #38445a; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
+  `;
+  return page(1280, 800, css, `${header('Make it yours',
+    'Your own accent colour, a day and night schedule, a theme per site, and a backup of your settings.')}
+    <img class="shot" src="${src}">`);
 }
 
 async function popupShot(browser) {
@@ -129,9 +145,20 @@ function tile(width, height, scale) {
     <p>${themeLine}. Unofficial.</p><div class="swatches">${swatches()}</div>`);
 }
 
+// node tools/store-images.js --readme also redraws the popup and settings pictures of the README
+async function readmeImages(browser) {
+  const pictures = {
+    popup: await popup(browser, { theme: 'slate' }),
+    settings: await extensionPage(browser, 'src/options/options.html', '#hue', { accent: 280 }, 560)
+  };
+  for (const [name, src] of Object.entries(pictures)) {
+    fs.writeFileSync(path.join(ROOT, 'docs/images', `${name}.png`), Buffer.from(src.split(',')[1], 'base64'));
+  }
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--lang=en-GB'] });
   const images = {
     '01-incident-card': capture('docs/images/incident-card.png', 'TOPdesk, easy on the eyes',
       'A calm dark theme, down to cards, editors and incoming e-mail.'),
@@ -142,8 +169,7 @@ async function main() {
     '04-themes': await popupShot(browser),
     '05-new-look': capture('docs/images/new-look-list.png', 'A new look, if you want one',
       'An optional cleaner design (beta) that also works without dark mode.'),
-    '06-warm-espresso': capture('docs/images/incident-card-espresso.png', 'Make it yours',
-      'Warm Espresso is one of the presets.'),
+    '06-settings': await settingsShot(browser),
     'promo-tile-440x280': tile(440, 280, 1),
     'edge-promo-1400x560': tile(1400, 560, 2.4),
     'edge-logo-300': { ...page(300, 300, 'body{background:none}img{width:300px;height:300px;display:block}', `<img src="${icon}">`), transparent: true }
@@ -157,6 +183,7 @@ async function main() {
     await tab.screenshot({ path: path.join(OUT, `${name}.png`), omitBackground: Boolean(transparent) });
     console.log(`screenshots/store/${name}.png  ${width}x${height}`);
   }
+  if (process.argv.includes('--readme')) await readmeImages(browser);
   await browser.close();
 }
 

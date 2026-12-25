@@ -34,6 +34,11 @@ Draw the images with `node tools/store-images.js`.
 12. Open the print preview of an incident while dark mode is on: it uses TOPdesk's own colours.
    Close it without printing.
 13. With the browser set to Dutch, the popup is in Dutch.
+14. Open the settings page with the button at the top of the popup. Turn on **Your own accent colour**,
+   move the slider and check a TOPdesk tab, then turn it off.
+15. Turn on **Dark on a schedule** with times around now and check that TOPdesk follows, then turn it off.
+16. Click **Export settings**, then **Import settings** with that file.
+17. In the popup, turn on **Own theme for this site**, pick another theme, then turn it off again.
 
 ## Account
 
@@ -106,9 +111,13 @@ Calm, readable dark and light themes for TOPdesk, the service desk and ITSM tool
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
 - Darkens report charts and dashboard sparklines, and keeps their colours as they are
+- Your own accent colour, readable in every theme
+- A day and night schedule that switches between your light and dark theme
+- Its own theme for a TOPdesk site, if you like
+- Export your settings to a file and import them again
 - Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
 - Prints tickets in TOPdesk's own colours
-- Popup in English and Dutch
+- Popup and settings page in English and Dutch
 - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
   lists and classic dialogs, with or without the dark theme
@@ -144,7 +153,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off. The button at the top of the popup opens the settings page (accent colour, schedule, export and import).
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.

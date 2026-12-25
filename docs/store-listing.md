@@ -17,9 +17,13 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 > - Covers grids, cards, menus, rich-text editors and HTML e-mail
 > - Keeps SLA warnings, status colours, avatars and photos recognisable
 > - Darkens report charts and dashboard sparklines, and keeps their colours as they are
+> - Your own accent colour, readable in every theme
+> - A day and night schedule that switches between your light and dark theme
+> - Its own theme for a TOPdesk site, if you like
+> - Export your settings to a file and import them again
 > - Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
 > - Prints tickets in TOPdesk's own colours
-> - Popup in English and Dutch
+> - Popup and settings page in English and Dutch
 > - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 > - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
 >  lists and classic dialogs, with or without the dark theme

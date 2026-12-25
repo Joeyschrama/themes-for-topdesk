@@ -105,6 +105,12 @@
       <br><sub>The popup, in English or Dutch to match your browser</sub>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/images/settings.png" width="420" alt="The settings page: accent colour, day and night schedule and backup">
+      <br><sub>Settings page</sub>
+    </td>
+  </tr>
 </table>
 
 ## Themes
@@ -282,6 +288,7 @@ TOPdesk. Run the checks with Node.js:
 ```sh
 node tests/recolor.test.js
 node tests/features.test.js
+node tests/contrast.test.js
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains where to fix an unstyled element and how to add a theme.
