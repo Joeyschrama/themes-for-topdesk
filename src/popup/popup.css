@@ -223,14 +223,26 @@ section p {
   color: var(--text-2);
 }
 
+/* Heading and host name share a line: the popup may be 600 px high at most */
+section h2,
+#host {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+#shortcut {
+  display: inline;
+  margin-left: 4px;
+}
+
 #markRow {
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 select {
   flex: none;
-  padding: 5px 8px;
+  padding: 3px 6px;
   border: 1px solid #6e7681;
   border-radius: 6px;
   background: var(--surface);

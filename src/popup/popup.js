@@ -68,7 +68,7 @@ async function initSettings() {
 async function initShortcut() {
   const commands = (await chrome.commands?.getAll()) || [];
   const shortcut = commands.find(({ name }) => name === 'toggle-dark-mode')?.shortcut;
-  if (shortcut) $('shortcut').textContent = `Shortcut: ${shortcut}`;
+  if (shortcut) $('shortcut').textContent = shortcut;
 }
 
 async function initDomain() {
