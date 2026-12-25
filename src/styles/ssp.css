@@ -6,7 +6,7 @@
  * and knowledge items their own surfaces, using semantic selectors.
  */
 
-:root[data-tdm][data-tdm-ssp] :is(header, [role="banner"]) {
+:root[data-tdm]:where(:not([data-tdm^="light-"]))[data-tdm-ssp] :is(header, [role="banner"]) {
   background-color: var(--tdm-surface) !important;
   border-color: var(--tdm-border) !important;
 }

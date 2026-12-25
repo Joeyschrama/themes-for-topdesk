@@ -1,17 +1,22 @@
 'use strict';
 
-const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false, redesign: false };
+const DEFAULTS = { enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false };
 const BUILT_IN = 'https://*.topdesk.net/*';
+const isLight = ({ id }) => id.startsWith('light-');
+const DARK = TDM_THEMES.filter((theme) => !isLight(theme));
+const LIGHT = [{ id: '', name: 'TOPdesk', description: 'Original colours' }, ...TDM_THEMES.filter(isLight)];
 const $ = (id) => document.getElementById(id);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
-function themeCard({ id, name, description }) {
-  const radio = Object.assign(document.createElement('input'), { type: 'radio', name: 'theme', value: id });
+function themeCard(group, { id, name, description }) {
+  const radio = Object.assign(document.createElement('input'), { type: 'radio', name: group, value: id });
   const swatch = document.createElement('span');
   swatch.className = 'swatch';
   swatch.setAttribute('aria-hidden', 'true');
-  swatch.dataset.tdm = id; // tokens.css fills in this preset's colours
-  swatch.dataset.tdmSwatch = '';
+  if (id) {
+    swatch.dataset.tdm = id; // tokens.css fills in this preset's colours
+    swatch.dataset.tdmSwatch = '';
+  }
   const text = document.createElement('span');
   text.append(name, Object.assign(document.createElement('small'), { textContent: description }));
   const card = document.createElement('label');
@@ -21,11 +26,18 @@ function themeCard({ id, name, description }) {
 
 async function initSettings() {
   const settings = await chrome.storage.sync.get(DEFAULTS);
-  if (!TDM_THEMES.some(({ id }) => id === settings.theme)) settings.theme = DEFAULTS.theme;
-  $('themes').append(...TDM_THEMES.map(themeCard));
+  if (!DARK.some(({ id }) => id === settings.theme)) settings.theme = DEFAULTS.theme;
+  if (!LIGHT.some(({ id }) => id === settings.lightTheme)) settings.lightTheme = DEFAULTS.lightTheme;
+  $('themes').append(...DARK.map((theme) => themeCard('theme', theme)));
+  $('lightThemes').append(...LIGHT.map((theme) => themeCard('lightTheme', theme)));
+  const showsDark = () => settings.enabled && (!settings.followSystem || systemDark.matches);
 
   const update = () => {
+    $('themes').hidden = !$('darkGroup').checked;
+    $('lightThemes').hidden = $('darkGroup').checked;
     $('followSystem').disabled = $('themes').disabled = !settings.enabled;
+    $('lightThemes').disabled = settings.enabled && !settings.followSystem; // it would never show
+    $('lightHint').hidden = $('lightThemes').hidden || !$('lightThemes').disabled;
     $('hint').hidden = !(settings.enabled && settings.followSystem && !systemDark.matches);
   };
   const save = (key, value) => {
@@ -37,12 +49,19 @@ async function initSettings() {
     $(id).checked = settings[id];
     $(id).addEventListener('change', (event) => save(id, event.target.checked));
   }
-  for (const radio of document.querySelectorAll('input[name="theme"]')) {
-    radio.checked = radio.value === settings.theme;
-    radio.addEventListener('change', () => save('theme', radio.value));
+  for (const radio of document.querySelectorAll('fieldset input')) {
+    radio.checked = radio.value === settings[radio.name];
+    radio.addEventListener('change', () => save(radio.name, radio.value));
   }
-  systemDark.addEventListener('change', update);
-  update();
+  // Show the themes that apply now, also after flipping a switch.
+  const showGroup = () => {
+    $(showsDark() ? 'darkGroup' : 'lightGroup').checked = true;
+    update();
+  };
+  for (const id of ['enabled', 'followSystem']) $(id).addEventListener('change', showGroup);
+  for (const id of ['darkGroup', 'lightGroup']) $(id).addEventListener('change', update);
+  systemDark.addEventListener('change', showGroup);
+  showGroup();
 }
 
 async function initDomain() {

@@ -77,8 +77,8 @@ globalThis.TDM = globalThis.TDM || (() => {
           : light >= 0.955 ? 'bg'
           : light >= 0.9 ? 'surface-2'
           : light >= 0.65 ? 'surface-3'
-          : light >= 0.45 ? 'border-strong'
-          : 'surface-3';
+          : light >= 0.45 ? 'mid'
+          : 'shade';
         if (a === 1) return themed(name, original);
         if (light < 0.5) return null;
         return `color-mix(in srgb, ${themed(name, `rgb(${r}, ${g}, ${b})`)} ${Math.round(a * 100)}%, transparent)`;
@@ -87,7 +87,7 @@ globalThis.TDM = globalThis.TDM || (() => {
       if (light >= 0.75) return retoned('tint', 'tint', original);
       if (light < 0.3) {
         if (!blue) return retoned('fill', 'fill', original);
-        return themed(light < 0.15 ? 'surface-2' : 'surface', original); // brand navigation
+        return themed(light < 0.15 ? 'nav-deep' : 'nav', original); // brand navigation
       }
       if (isBright(r, g, b)) return retoned('fill', 'fill', original); // deepen, keeping the hue
       return blue ? themed('accent-strong', original) : null;

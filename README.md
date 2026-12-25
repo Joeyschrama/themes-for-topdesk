@@ -5,7 +5,7 @@
 <h1 align="center">Dark Mode for TOPdesk</h1>
 
 <p align="center">
-  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight presets and an optional new look (beta).<br>
+  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight dark presets, seven light ones and an optional new look (beta).<br>
   Plain JavaScript and CSS. No dependencies, no build step, no data collection.
 </p>
 
@@ -43,7 +43,8 @@
 
 ## Features
 
-- **Eight themes,** from a soft charcoal to OLED black and high contrast.
+- **Eight dark themes,** from a soft charcoal to OLED black and high contrast.
+- **Seven light themes,** from warm paper to black-on-white high contrast, or TOPdesk's own colours.
 - **Instant switching** across all open tabs and frames, without reloading.
 - **Follows your system,** if you like: dark only when your operating system is dark.
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
@@ -90,7 +91,7 @@
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the eight themes and the current site">
+      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the theme picker and the current site">
       <br><sub>The popup</sub>
     </td>
   </tr>
@@ -98,7 +99,7 @@
 
 ## Themes
 
-![The eight themes side by side](docs/images/themes.png)
+![The eight dark themes side by side](docs/images/themes.png)
 
 | Theme | Character |
 |-------|-----------|
@@ -110,6 +111,24 @@
 | Deep Forest | Pine greens with a mint accent |
 | Royal Plum | Muted purples with a lavender accent |
 | High Contrast | Maximum legibility |
+
+### Light themes
+
+![The seven light themes side by side](docs/images/themes-light.png)
+
+| Theme | Character |
+|-------|-----------|
+| Warm Paper | Cream surfaces with an amber accent |
+| Soft Grey | Dimmed white, for less glare |
+| Nordic Mist | Cool blue-grey |
+| Garden Sage | Soft green |
+| Dusty Rose | Pink with a berry accent |
+| Lavender | Pale violet |
+| High Contrast | Black on white |
+
+A light theme shows while dark mode is off, or while **Follow system theme** is on and your system is
+light. It tints the pages and the TOPdesk menu and keeps status colours and text in editors as they
+are. Choose **TOPdesk** to keep the original colours.
 
 ## Installation
 
@@ -148,7 +167,8 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 ## Usage
 
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
-apply immediately and are saved with your browser's sync storage.
+apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
+under **Dark themes** and **Light themes**.
 
 Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
 and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such
@@ -171,7 +191,7 @@ TOPdesk changes its pages.
 
 | Permission | Why it is needed |
 |------------|------------------|
-| `storage` | Saves the on/off switch, the theme, the follow-system setting and the new-look switch |
+| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting and the new-look switch |
 | `activeTab` | Lets the popup read the current tab's address, to show and change that site's state |
 | `scripting` | Applies the theme on the domains you enable yourself |
 | `https://*.topdesk.net/*` | TOPdesk's hosted service, where the theme works by default |
@@ -191,6 +211,9 @@ domain**. In Firefox, click **Allow access** in the popup, or check **Permission
 
 **Pages stay light although dark mode is on.** **Follow system theme** is on and your operating
 system uses a light theme.
+
+**Pages have other colours although dark mode is off.** A light theme is selected. Choose
+**TOPdesk** under **Light themes** for the original colours.
 
 **An editor stays light after enabling a domain.** It was already open: save your work and reload the
 tab.

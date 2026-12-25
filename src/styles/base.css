@@ -1,5 +1,5 @@
 /*
- * Global dark defaults. Most selectors are wrapped in :where() so they have no extra
+ * Global defaults. Most selectors are wrapped in :where() so they have no extra
  * specificity: they only replace browser defaults, and TOPdesk's own (translated) rules win.
  */
 
@@ -11,9 +11,13 @@
   accent-color: var(--tdm-accent);
 }
 
+:root[data-tdm^="light-"] {
+  color-scheme: light;
+}
+
 /*
  * Only the top document gets a page colour. Frames stay transparent (both sides use the
- * dark color-scheme), so they blend into whatever card or pane holds them.
+ * same color-scheme), so they blend into whatever card or pane holds them.
  */
 :root[data-tdm]:not([data-tdm-frame]),
 :root[data-tdm]:not([data-tdm-frame]) > body {

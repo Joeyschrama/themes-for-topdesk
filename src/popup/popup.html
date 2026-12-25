@@ -25,9 +25,13 @@
 
   <p id="hint" hidden>Your system uses a light theme, so pages stay light.</p>
 
-  <fieldset id="themes">
-    <legend>Theme</legend>
-  </fieldset>
+  <div id="groups" role="radiogroup" aria-label="Themes to choose from">
+    <label><input type="radio" name="group" id="darkGroup">Dark themes</label>
+    <label><input type="radio" name="group" id="lightGroup">Light themes</label>
+  </div>
+  <fieldset id="themes" aria-label="Dark theme"></fieldset>
+  <fieldset id="lightThemes" aria-label="Light theme"></fieldset>
+  <p id="lightHint" hidden>Turn dark mode off, or follow your system, to use a light theme.</p>
 
   <label class="row">
     <span>New look<small>Beta: restyles lists, cards and menus</small></span>

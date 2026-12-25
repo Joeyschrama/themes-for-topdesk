@@ -31,7 +31,7 @@
   --ui-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 }
 
-/* With the dark theme on, the new look takes the chosen preset's colours. */
+/* With a theme on, the new look takes the chosen preset's colours. */
 :root[data-tdm-ui][data-tdm] {
   --ui-canvas: var(--tdm-bg);
   --ui-surface: var(--tdm-surface);
@@ -49,6 +49,11 @@
   --ui-late-bg: color-mix(in srgb, var(--tdm-danger) 6%, transparent);
   --ui-hidden: color-mix(in srgb, var(--tdm-warning) 12%, var(--tdm-surface));
   --ui-module: var(--tdm-warning);
+}
+
+/* On a light surface a fainter selection is enough, and keeps red dates readable on it */
+:root[data-tdm-ui][data-tdm^="light-"] {
+  --ui-select: color-mix(in srgb, var(--tdm-accent-strong) 10%, var(--tdm-surface));
 }
 
 /* ---------- Newer pages ---------- */
@@ -144,13 +149,13 @@
 }
 
 /* In the dark theme menus and option lists float above the page, so they are a step lighter */
-:root[data-tdm-ui][data-tdm] :is([guielement="topdesk-menu"], [guielement="popupmenu_content"], .more-menu, [guielement="toolbar_menu"], [role="listbox"]:has(> [mango_combobox])) {
+:root[data-tdm-ui][data-tdm]:where(:not([data-tdm^="light-"])) :is([guielement="topdesk-menu"], [guielement="popupmenu_content"], .more-menu, [guielement="toolbar_menu"], [role="listbox"]:has(> [mango_combobox])) {
   background-color: var(--ui-sunk) !important;
 }
 
 /* Their items paint their own background, which would show as darker blocks. Kept above the
    hover and current-option rules, which must win. */
-:root[data-tdm-ui][data-tdm] :is([guielement="toolbar_menu_button"], [guielement="toolbar_menu_button"] > [mtype="label"], [role="option"][mango_combobox]) {
+:root[data-tdm-ui][data-tdm]:where(:not([data-tdm^="light-"])) :is([guielement="toolbar_menu_button"], [guielement="toolbar_menu_button"] > [mtype="label"], [role="option"][mango_combobox]) {
   background-color: transparent !important;
 }
 
@@ -442,6 +447,11 @@
 
 :root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"]:not([disabled]):hover {
   border-color: var(--ui-accent) !important;
+}
+
+/* While its menu is open TOPdesk makes the label white, for a blue fill that the rule above replaces */
+:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"][mstyles~="toolbar_menu_opened"] > [mtype="label"] {
+  color: var(--ui-ink) !important;
 }
 
 :root[data-tdm-ui] [role="menuitem"][handle="dataSave"]:not([disabled]) {
