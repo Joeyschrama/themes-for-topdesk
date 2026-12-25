@@ -31,7 +31,7 @@ function rules(css) {
   return found;
 }
 
-const SHEETS = Object.fromEntries(['tokens', 'base', 'operator', 'redesign'].map((name) => [name, rules(read(`styles/${name}.css`))]));
+const SHEETS = Object.fromEntries(['tokens', 'base', 'operator', 'redesign', 'accent'].map((name) => [name, rules(read(`styles/${name}.css`))]));
 SHEETS.popup = rules(read('popup/popup.css'));
 
 /** The value one rule gives a property. The selector must match a whole rule's selector. */
@@ -49,7 +49,19 @@ const block = (sheet, selector) =>
 const PRESET = ':is(:root, [data-tdm-swatch])[data-tdm';
 const isLight = (id) => id.startsWith('light-');
 
-function variables(id) {
+// Your own accent colour (accent.css): every check also runs for hues all round the circle
+function accent(id, hue) {
+  if (hue === null) return {};
+  const rule = (extra) => block('accent', `${PRESET}${extra}[data-tdm-accent]`);
+  return {
+    '--tdm-hue': String(hue),
+    ...rule(']'),
+    ...(isLight(id) && rule('^="light-"]')),
+    ...rule(`="${id}"]`)
+  };
+}
+
+function variables(id, hue) {
   return {
     ...block('tokens', `${PRESET}]`),
     ...(isLight(id) && block('tokens', `${PRESET}^="light-"]`)),
@@ -59,6 +71,7 @@ function variables(id) {
     ...block('redesign', ':root[data-tdm-ui]'),
     ...block('redesign', ':root[data-tdm-ui][data-tdm]'),
     ...(isLight(id) && block('redesign', ':root[data-tdm-ui][data-tdm^="light-"]')),
+    ...accent(id, hue),
     ...popupAliases
   };
 }
@@ -90,6 +103,18 @@ const inside = (text) => text.slice(text.indexOf('(') + 1, text.lastIndexOf(')')
 // sRGB <-> OKLab, for the oklch(from ...) that recolor.js writes
 const linear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const gamma = (c) => Math.min(1, Math.max(0, c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
+function oklab(L, A, B, alpha) {
+  const [p, q, t] = [
+    L + 0.3963377774 * A + 0.2158037573 * B,
+    L - 0.1055613458 * A - 0.0638541728 * B,
+    L - 0.0894841775 * A - 1.291485548 * B
+  ].map((v) => v ** 3);
+  return [
+    4.0767416621 * p - 3.3077115913 * q + 0.2309699292 * t,
+    -1.2684380046 * p + 2.6097574011 * q - 0.3413193965 * t,
+    -0.0041960863 * p - 0.7034186147 * q + 1.707614701 * t
+  ].map((c) => gamma(c) * 255).concat(alpha);
+}
 function retone([r, g, b, a], maxLightness, maxChroma) {
   const [x, y, z] = [r, g, b].map((c) => linear(c / 255));
   const l = Math.cbrt(0.4122214708 * x + 0.5363325363 * y + 0.0514459929 * z);
@@ -100,16 +125,7 @@ function retone([r, g, b, a], maxLightness, maxChroma) {
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   const C = Math.hypot(A, B);
   const keep = C > maxChroma ? maxChroma / C : 1;
-  const [p, q, t] = [
-    L + 0.3963377774 * A * keep + 0.2158037573 * B * keep,
-    L - 0.1055613458 * A * keep - 0.0638541728 * B * keep,
-    L - 0.0894841775 * A * keep - 1.291485548 * B * keep
-  ].map((v) => v ** 3);
-  return [
-    4.0767416621 * p - 3.3077115913 * q + 0.2309699292 * t,
-    -1.2684380046 * p + 2.6097574011 * q - 0.3413193965 * t,
-    -0.0041960863 * p - 0.7034186147 * q + 1.707614701 * t
-  ].map((c) => gamma(c) * 255).concat(a);
+  return oklab(L, A * keep, B * keep, a);
 }
 
 /** Puts in the variables, using a fallback where a variable is unset or "initial". */
@@ -151,6 +167,12 @@ function colour(value, vars) {
     };
     return retone(colour(parts[0], vars), limit(parts[1]), limit(parts[2]));
   }
+  // accent.css writes its colours as oklch(lightness chroma hue)
+  const lch = text.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/);
+  if (lch) {
+    const [L, C, H] = lch.slice(1).map(Number);
+    return oklab(L, C * Math.cos((H * Math.PI) / 180), C * Math.sin((H * Math.PI) / 180), 1);
+  }
   const rgba = parse(text);
   assert.ok(rgba, `not a colour: "${text}" from "${value}"`);
   return rgba;
@@ -189,8 +211,11 @@ const brighter = (value, factor, vars) => {
   return `rgb(${r}, ${g}, ${b})`;
 };
 
-for (const { id } of themes) {
-  const vars = variables(id);
+const HUES = [null, ...Array.from({ length: 120 }, (_, i) => i * 3)]; // null: the preset's own accent
+for (const hue of HUES) for (const { id: preset } of themes) {
+  const vars = variables(preset, hue);
+  const id = preset;
+  const from = results.length;
   const high = id.endsWith('contrast');
   const text = high ? 7 : TEXT;
   const is = (what, fg, bg, min, options) => check(id, vars, what, fg, bg, min, options);
@@ -314,6 +339,7 @@ for (const { id } of themes) {
   // Disabled controls are exempt from WCAG, but must not vanish
   const faded = Number(css('popup', 'input:disabled, .settings label:has(:disabled)', 'opacity'));
   is('popup: disabled setting', popup('var(--text)'), card, 3, { opacity: faded });
+  if (hue !== null) for (const result of results.slice(from)) result.id = `${preset}, accent hue ${hue}`;
 }
 
 if (process.argv.includes('--report')) {
