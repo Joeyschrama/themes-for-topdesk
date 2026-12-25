@@ -52,6 +52,10 @@
 - **Keeps meaning intact:** SLA warnings, status colours, avatars and photos are not inverted.
 - **Dark charts:** TOPdesk's report charts and dashboard sparklines are pictures; their white, grey and black parts are
   flipped and their colours stay exactly as they are.
+- **Your own accent colour:** pick a hue for links, buttons and selections; every hue stays readable
+  in every theme.
+- **Day and night:** switch between your light and dark theme by the clock.
+- **Settings backup:** export your settings to a file and import them again.
 - **A theme per site:** give a TOPdesk address its own theme, if you like.
 - **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
   label.
@@ -182,6 +186,10 @@ theme** keeps the page light, the shortcut pauses following and goes dark; press
 `chrome://extensions/shortcuts` (`edge://extensions/shortcuts`), or in Firefox the gear menu on
 `about:addons` > **Manage Extension Shortcuts**.
 
+The button with the two sliders at the top of the popup opens the settings page, with your own
+accent colour, a dark schedule and the settings backup. A schedule replaces **Follow system theme**:
+turning one on turns the other off. The shortcut also pauses a schedule to go dark by day.
+
 Turn on **Own theme for this site** at the bottom of the popup to give one TOPdesk address its own
 dark and light theme, for example to make a test environment look different. The other sites keep
 your usual theme.
@@ -211,7 +219,7 @@ TOPdesk changes its pages.
 
 | Permission | Why it is needed |
 |------------|------------------|
-| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting, the new-look switch and the site markers |
+| `storage` | Saves the on/off switch, the dark and light themes, the follow-system setting, the new-look switch, the accent colour, the schedule and the site markers |
 | `activeTab` | Lets the popup read the current tab's address, to show and change that site's state |
 | `scripting` | Applies the theme on the domains you enable yourself |
 | `https://*.topdesk.net/*` | TOPdesk's hosted service, where the theme works by default |
