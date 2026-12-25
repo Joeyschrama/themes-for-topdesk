@@ -49,7 +49,8 @@
 - **Follows your system,** if you like: dark only when your operating system is dark.
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
   HTML e-mail.
-- **Keeps meaning intact:** SLA warnings, status colours, avatars, photos and charts are not inverted.
+- **Keeps meaning intact:** SLA warnings, status colours, avatars and photos are not inverted.
+- **Dark charts:** TOPdesk's report charts are pictures; their lightness is flipped and their hues kept.
 - **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
   label.
 - **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
