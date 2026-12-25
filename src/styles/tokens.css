@@ -522,10 +522,8 @@
   --ds-fg-warning-default: var(--tdm-warning);
   --ds-fg-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 65%, #fff);
   --ds-fg-warning-muted: var(--tdm-warning);
-  --ds-link-bg-color: var(--tdm-accent-strong);
-  --ds-link-bg-color-override: var(--tdm-accent-strong);
-  --ds-link-focus-bg-color: var(--tdm-accent-strong);
-  --ds-link-focus-bg-color-override: var(--tdm-accent-strong);
+  --ds-link-focus-bg-color: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-link-focus-bg-color-override: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
   --ds-link-focus-text-decoration-color: var(--tdm-accent-hover);
   --ds-link-focus-text-decoration-color-override: var(--tdm-accent-hover);
   --ds-link-hover-fg-color: var(--tdm-accent-hover);

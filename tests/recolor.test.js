@@ -254,3 +254,6 @@ for (const rule of shadowUi.trim().split(/\r?\n/)) {
 }
 
 console.log(`All checks passed for ${themes.length} presets.`);
+
+// Design-system links are plain text: a filled --ds-link-bg-color boxes every link
+assert.doesNotMatch(css, /--ds-link-bg-color/);
