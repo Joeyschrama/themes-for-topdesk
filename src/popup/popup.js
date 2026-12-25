@@ -2,15 +2,20 @@
 
 const DEFAULTS = { enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false };
 const BUILT_IN = 'https://*.topdesk.net/*';
+// English and Dutch live in _locales/; the browser picks by its own language, English otherwise.
+const t = (key, ...values) => chrome.i18n.getMessage(key, values);
+const themeKey = (id) => (id || 'original').replaceAll('-', '_');
 const isLight = ({ id }) => id.startsWith('light-');
 const DARK = TDM_THEMES.filter((theme) => !isLight(theme));
-const LIGHT = [{ id: '', name: 'TOPdesk', description: 'Original colours' }, ...TDM_THEMES.filter(isLight)];
+const LIGHT = [{ id: '' }, ...TDM_THEMES.filter(isLight)];
 const $ = (id) => document.getElementById(id);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const span = (className) => Object.assign(document.createElement('span'), { className });
 
-function themeCard(group, { id, name, description }) {
+function themeCard(group, { id }) {
+  const name = t(`theme_${themeKey(id)}`);
+  const description = t(`about_${themeKey(id)}`);
   const radio = Object.assign(document.createElement('input'), { type: 'radio', name: group, value: id });
   radio.setAttribute('aria-label', name);
   const preview = span('preview');
@@ -25,7 +30,11 @@ function themeCard(group, { id, name, description }) {
   radio.setAttribute('aria-describedby', about.id);
   const card = document.createElement('label');
   card.title = description;
-  card.append(radio, preview, Object.assign(span('name'), { textContent: name }), about);
+  const caption = Object.assign(span('name'), { textContent: name });
+  // The radio already carries the name and description; hearing them again adds nothing.
+  caption.setAttribute('aria-hidden', 'true');
+  about.setAttribute('aria-hidden', 'true');
+  card.append(radio, preview, caption, about);
   return card;
 }
 
@@ -55,22 +64,23 @@ async function initSettings() {
   const notice = () => {
     if ($('darkGroup').checked) {
       if (showsDark()) return null;
-      if (!settings.enabled) return ['Dark mode is off.', 'Turn on', 'enabled', true];
-      return ['Your computer is light right now.', 'Always dark', 'followSystem', false];
+      if (!settings.enabled) return [t('noticeOff'), t('turnOn'), 'enabled', true];
+      return [t('noticeSystemLight'), t('alwaysDark'), 'followSystem', false];
     }
     if (!showsDark()) return null;
     return settings.followSystem
-      ? ['Used when your computer is light.', 'Turn dark off', 'enabled', false]
-      : ['Used while dark mode is off.', 'Turn dark off', 'enabled', false];
+      ? [t('noticeUsedWhenLight'), t('turnDarkOff'), 'enabled', false]
+      : [t('noticeUsedWhenOff'), t('turnDarkOff'), 'enabled', false];
   };
 
   const update = () => {
     const dark = showsDark();
     const theme = (dark ? DARK : LIGHT).find(({ id }) => id === (dark ? settings.theme : settings.lightTheme));
     wear(theme.id);
-    if (!settings.enabled) $('showing').textContent = theme.id ? `Dark mode off: ${theme.name}.` : 'Dark mode is off.';
-    else if (!dark) $('showing').textContent = theme.id ? `System is light: ${theme.name}.` : 'System is light: dark mode waits.';
-    else $('showing').textContent = `${theme.name} is on.`;
+    const name = t(`theme_${themeKey(theme.id)}`);
+    if (!settings.enabled) $('showing').textContent = theme.id ? t('showingOffTheme', name) : t('showingOff');
+    else if (!dark) $('showing').textContent = theme.id ? t('showingSystem', name) : t('showingSystemPlain');
+    else $('showing').textContent = t('showingOn', name);
 
     $('themes').hidden = !$('darkGroup').checked;
     $('lightThemes').hidden = $('darkGroup').checked;
@@ -79,7 +89,7 @@ async function initSettings() {
     const picked = $('darkGroup').checked
       ? DARK.find(({ id }) => id === settings.theme)
       : LIGHT.find(({ id }) => id === settings.lightTheme);
-    $('about').textContent = `${picked.name}: ${picked.description}`;
+    $('about').textContent = t('themeAbout', t(`theme_${themeKey(picked.id)}`), t(`about_${themeKey(picked.id)}`));
 
     const [text, label] = notice() || [];
     $('notice').hidden = !text;
@@ -145,7 +155,7 @@ async function initDomain() {
 
   const button = $('domainButton');
   if (!url || !/^https?:$/.test(url.protocol)) {
-    $('status').textContent = 'Open your TOPdesk site to manage it from here.';
+    $('status').textContent = t('openSite');
     return;
   }
   $('host').textContent = $('host').title = url.hostname;
@@ -169,15 +179,10 @@ async function initDomain() {
     document.querySelector('footer').dataset.state = granted ? 'on' : 'off';
     $('markRow').hidden = !granted; // the marker needs the content script
     button.hidden = builtIn && granted;
-    button.textContent = builtIn ? 'Allow access' : granted ? 'Remove this domain' : 'Enable on this domain';
+    button.textContent = t(builtIn ? 'allowAccess' : granted ? 'removeDomain' : 'enableDomain');
     button.className = granted ? 'secondary' : '';
-    if (builtIn) {
-      $('status').textContent = granted ? 'Works here automatically.' : 'Access to TOPdesk sites is turned off.';
-    } else {
-      $('status').textContent = granted
-        ? 'Turned on for this site.'
-        : 'Not turned on here. Only add sites that run TOPdesk.';
-    }
+    if (builtIn) $('status').textContent = t(granted ? 'worksHere' : 'accessOff');
+    else $('status').textContent = t(granted ? 'siteOn' : 'siteOff');
   };
 
   button.addEventListener('click', async () => {
@@ -195,7 +200,7 @@ async function initDomain() {
       }
       render();
     } catch (error) {
-      $('status').textContent = `Could not change access: ${error.message}`;
+      $('status').textContent = t('accessError', error.message);
     } finally {
       button.disabled = false;
     }
@@ -203,6 +208,15 @@ async function initDomain() {
   render();
 }
 
+// The English in popup.html is replaced by the browser's language.
+function localise() {
+  document.documentElement.lang = t('lang'); // screen readers pick their voice by this
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+  for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
+}
+
+localise();
 wear(localStorage.getItem('tdm-popup') ?? (systemDark.matches ? DEFAULTS.theme : ''));
 initSettings();
 initShortcut();

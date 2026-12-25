@@ -26,7 +26,8 @@
       document.documentElement.append(marker);
     }
     marker.dataset.tdmMarker = kind; // styles/marker.css
-    marker.firstChild.textContent = LABELS[kind];
+    // The popup's own words, in the browser's language
+    marker.firstChild.textContent = chrome.i18n?.getMessage(`mark${LABELS[kind]}`) || LABELS[kind];
   }
 
   const load = () => chrome.storage.local.get({ marks: {} }).then(({ marks }) => show(marks));

@@ -112,3 +112,21 @@ function markerPage(marks, hostname) {
 
   console.log('Feature checks passed.');
 })();
+
+// Both languages have the same messages, and every message the code asks for exists
+{
+  const [en, nl] = ['en', 'nl'].map((lang) => JSON.parse(source(`_locales/${lang}/messages.json`)));
+  assert.deepStrictEqual(Object.keys(nl).sort(), Object.keys(en).sort());
+  const html = source('src/popup/popup.html');
+  const code = source('src/popup/popup.js');
+  const used = [
+    ...[...html.matchAll(/data-i18n(?:-label|-title)?="(\w+)"/g)].map((m) => m[1]),
+    ...[...code.matchAll(/\bt\('(\w+)'/g)].map((m) => m[1]),
+    ...[...source('manifest.json').matchAll(/__MSG_(\w+)__/g)].map((m) => m[1]),
+    ...['', ...require('../src/themes.js').map(({ id }) => id)].flatMap((id) => {
+      const key = (id || 'original').replaceAll('-', '_');
+      return [`theme_${key}`, `about_${key}`];
+    })
+  ];
+  for (const key of used) assert.ok(en[key], `missing message ${key}`);
+}
