@@ -9,12 +9,13 @@ const source = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 // content.js in a minimal page: just enough DOM for it to start
-function contentPage({ sites = {}, system = false, cached = {}, before = '' } = {}) {
+function contentPage({ sites = {}, system = false, cached = {}, before = '', sync = {} } = {}) {
   const listeners = {};
   let message;
   let changed;
   class HTMLElement {
     dataset = {};
+    style = { setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; } };
     querySelectorAll() { return []; }
   }
   const root = new HTMLElement();
@@ -26,10 +27,10 @@ function contentPage({ sites = {}, system = false, cached = {}, before = '' } = 
     MutationObserver: class { observe() {} disconnect() {} },
     matchMedia: (query) => ({ matches: query.includes('light') ? system : false, addEventListener() {} }),
     localStorage: { getItem: (key) => cached[key] ?? null, setItem: (key, value) => { cached[key] = value; }, removeItem: (key) => { delete cached[key]; } },
-    requestAnimationFrame() {}, setTimeout, clearTimeout,
+    requestAnimationFrame() {}, setTimeout: () => 1, clearTimeout() {},
     chrome: {
       storage: {
-        sync: { get: async (defaults) => ({ ...defaults }) },
+        sync: { get: async (defaults) => ({ ...defaults, ...sync }) },
         local: { get: async () => ({ siteThemes: sites }) },
         onChanged: { addListener: (listener) => { changed = listener; } }
       },
@@ -39,6 +40,7 @@ function contentPage({ sites = {}, system = false, cached = {}, before = '' } = 
   window.top = window;
   vm.createContext(context);
   vm.runInContext(before, context);
+  vm.runInContext(source('src/schedule.js'), context);
   vm.runInContext(source('src/content.js'), context);
   return {
     run: (file) => vm.runInContext(source(file), context),
@@ -51,7 +53,7 @@ function contentPage({ sites = {}, system = false, cached = {}, before = '' } = 
 // background.js with fake browser APIs; returns its shortcut handler and the stored settings.
 // page.systemDark is what the active tab answers; undefined is a tab without the extension.
 function background(initial = {}) {
-  const stored = { enabled: true, followSystem: false, ...initial };
+  const stored = { enabled: true, followSystem: false, schedule: false, ...initial };
   const local = {};
   const page = { systemDark: false };
   let command;
@@ -67,7 +69,9 @@ function background(initial = {}) {
     commands: { onCommand: { addListener: (listener) => { command = listener; } } },
     storage: { sync: area(stored), local: area(local), onChanged: event }
   };
-  vm.runInNewContext(source('src/background.js'), { chrome, console });
+  const context = vm.createContext({ chrome, console });
+  vm.runInContext(source('src/schedule.js'), context);
+  vm.runInContext(source('src/background.js'), context);
   return { press: (name = 'toggle-dark-mode') => command(name, { id: 1 }), stored, local, page };
 }
 
@@ -181,15 +185,78 @@ function markerPage(marks, hostname) {
   await settle();
   assert.strictEqual(unmarked.added.length, 0);
 
+  // Scheduled hours that do, or do not, include the present moment
+  const clock = (hours) => new Date(Date.now() + hours * 3600000).toTimeString().slice(0, 5);
+  const byDay = { schedule: true, darkFrom: clock(2), darkUntil: clock(4) };
+  const atNight = { schedule: true, darkFrom: clock(-2), darkUntil: clock(2) };
+
+  const day = contentPage({ sync: { ...byDay, lightTheme: 'light-sage', accent: 200 } });
+  await settle();
+  assert.strictEqual(day.root.dataset.tdm, 'light-sage');
+  assert.strictEqual(day.root.style['--tdm-hue'], 200);
+  assert.strictEqual(day.root.dataset.tdmAccent, '');
+  assert.strictEqual(day.cached['tdm-theme'], `slate|${byDay.darkFrom}-${byDay.darkUntil}`);
+  const nightPage = contentPage({ sync: atNight });
+  await settle();
+  assert.strictEqual(nightPage.root.dataset.tdm, 'slate');
+  assert.strictEqual(nightPage.root.dataset.tdmAccent, undefined);
+  // With no theme (TOPdesk's own colours) there is nothing to accent
+  const bare = contentPage({ sync: { ...byDay, accent: 200 } });
+  await settle();
+  assert.deepStrictEqual([bare.root.dataset.tdm, bare.root.dataset.tdmAccent], [undefined, undefined]);
+
+  // By day the shortcut pauses the schedule to darken, and the next press resumes it
+  const scheduled = background(byDay);
+  await scheduled.press();
+  assert.deepStrictEqual([scheduled.stored.enabled, scheduled.stored.schedule, scheduled.local.paused], [true, false, 'schedule']);
+  await scheduled.press();
+  assert.deepStrictEqual([scheduled.stored.enabled, scheduled.stored.schedule, scheduled.local.paused], [true, true, '']);
+  // At night it is dark already, so the press just switches dark mode off
+  const late2 = background(atNight);
+  await late2.press();
+  assert.deepStrictEqual([late2.stored.enabled, late2.stored.schedule], [false, true]);
+
   console.log('Feature checks passed.');
 })();
+
+// A backup brings back what was saved, and only sensible values
+{
+  const { create, parse, DEFAULTS } = require('../src/options/backup.js');
+  const settings = { ...DEFAULTS, theme: 'nord', lightTheme: 'light-sage', schedule: true, darkFrom: '18:30', accent: 200 };
+  const marks = { 'acme.topdesk.net': 'live' };
+  const siteThemes = { 'acme.topdesk.net': { theme: 'plum', lightTheme: '' } };
+  assert.deepStrictEqual(parse(JSON.stringify(create(settings, marks, siteThemes))), { settings, marks, siteThemes });
+
+  const odd = create(
+    { enabled: 'yes', theme: 'light-sage', darkFrom: '25:00', accent: 400, followSystem: true, schedule: true, other: 1 },
+    { 'a.nl': 'nope', 'bad host': 'test', 'b.nl': 'test' },
+    { 'a.nl': { theme: 'gone', lightTheme: '' }, 'b.nl': null }
+  );
+  assert.deepStrictEqual(parse(JSON.stringify(odd)), {
+    settings: { followSystem: false, schedule: true },
+    marks: { 'b.nl': 'test' },
+    siteThemes: {}
+  });
+  for (const text of ['', 'null', '{}', '{"app":"other","version":1,"settings":{}}']) assert.throws(() => parse(text), text);
+}
+
+// The schedule, also across midnight
+{
+  const { night } = require('../src/schedule.js'), at = (h, m) => new Date(2026, 0, 1, h, m);
+  assert.strictEqual(night('19:00', '07:00', at(18, 59)), false);
+  assert.strictEqual(night('19:00', '07:00', at(19, 0)), true);
+  assert.strictEqual(night('19:00', '07:00', at(2, 0)), true);
+  assert.strictEqual(night('19:00', '07:00', at(7, 0)), false);
+  assert.strictEqual(night('09:00', '17:00', at(12, 0)), true);
+  assert.strictEqual(night('09:00', '17:00', at(20, 0)), false);
+}
 
 // Both languages have the same messages, and every message the code asks for exists
 {
   const [en, nl] = ['en', 'nl'].map((lang) => JSON.parse(source(`_locales/${lang}/messages.json`)));
   assert.deepStrictEqual(Object.keys(nl).sort(), Object.keys(en).sort());
-  const html = source('src/popup/popup.html');
-  const code = source('src/popup/popup.js');
+  const html = source('src/popup/popup.html') + source('src/options/options.html');
+  const code = source('src/popup/popup.js') + source('src/options/options.js');
   const used = [
     ...[...html.matchAll(/data-i18n(?:-label|-title)?="(\w+)"/g)].map((m) => m[1]),
     ...[...code.matchAll(/\bt\('(\w+)'/g)].map((m) => m[1]),

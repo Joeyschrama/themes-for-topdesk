@@ -4,6 +4,9 @@
  */
 'use strict';
 
+// Chrome runs this file as a service worker; Firefox lists schedule.js in the manifest instead.
+if (typeof importScripts === 'function') importScripts('schedule.js');
+
 const SCRIPT_ID = 'tdm-custom';
 const CONTENT = chrome.runtime.getManifest().content_scripts[0];
 // Firefox returns these paths as full moz-extension:// URLs, which registerContentScripts rejects.
@@ -112,20 +115,33 @@ chrome.permissions.onRemoved.addListener(async ({ origins = [] }) => {
 chrome.runtime.onInstalled.addListener(sync);
 chrome.runtime.onStartup.addListener(sync);
 
-// The keyboard shortcut switches between dark and not dark, going by what is on screen. With
-// "Follow system theme" on and a light system, going dark has to pause following; the next press
-// resumes it, so the choice is not lost. followPaused remembers that, on this device.
+// The keyboard shortcut switches between dark and not dark, going by what is on screen. When a
+// rule keeps the page light (a light system while following it, or daytime on the schedule),
+// going dark has to pause that rule; the next press resumes it, so the choice is not lost.
+// "paused" remembers which one, on this device.
 async function toggle(tab) {
-  const { enabled, followSystem } = await chrome.storage.sync.get({ enabled: true, followSystem: false });
-  const { followPaused } = await chrome.storage.local.get({ followPaused: false });
+  const settings = await chrome.storage.sync.get({
+    enabled: true, followSystem: false, schedule: false, darkFrom: '19:00', darkUntil: '07:00'
+  });
+  const { paused } = await chrome.storage.local.get({ paused: '' });
   // Only the top frame sees the system's own scheme. Unknown on tabs without the extension.
   const systemDark = tab && (await chrome.tabs.sendMessage(tab.id, { type: 'tdm-system' }, { frameId: 0 }).catch(() => undefined));
-  const dark = enabled && !(followSystem && systemDark === false);
+  // Would this rule make it dark right now?
+  const allows = (rule) => (rule === 'schedule' ? TDM_SCHEDULE.night(settings.darkFrom, settings.darkUntil) : systemDark !== false);
+  const rule = settings.schedule ? 'schedule' : settings.followSystem ? 'followSystem' : '';
+  const dark = settings.enabled && (!rule || allows(rule));
 
   let next;
-  if (dark) next = followPaused ? { followSystem: true, enabled: systemDark === false } : { enabled: false };
-  else next = followSystem && systemDark === false ? { enabled: true, followSystem: false } : { enabled: true };
-  await chrome.storage.local.set({ followPaused: next.followSystem === false });
+  let pausing = '';
+  if (!dark) {
+    next = { enabled: true };
+    if (rule && !allows(rule)) {
+      next[rule] = false;
+      pausing = rule;
+    }
+  } else if (paused) next = { [paused]: true, enabled: !allows(paused) };
+  else next = { enabled: false };
+  await chrome.storage.local.set({ paused: pausing });
   await chrome.storage.sync.set(next);
 }
 

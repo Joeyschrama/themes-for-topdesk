@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dark Mode for TOPdesk</title>
   <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/accent.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -14,6 +15,9 @@
       <h1>Dark Mode for TOPdesk</h1>
       <p id="showing" role="status"></p>
     </div>
+    <button type="button" id="settings" class="secondary" aria-label="Settings" data-i18n-label="settings" title="Accent colour, schedule and backup" data-i18n-title="settingsTitle">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
     <div class="power">
       <input type="checkbox" role="switch" id="enabled" aria-label="Dark mode" data-i18n-label="darkMode" aria-describedby="shortcut">
       <kbd id="shortcut" aria-hidden="true" title="Keyboard shortcut" data-i18n-title="shortcutTitle" hidden></kbd>
@@ -70,6 +74,7 @@
   </footer>
 
   <script src="../themes.js"></script>
+  <script src="../schedule.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

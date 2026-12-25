@@ -263,5 +263,96 @@
   },
   "about_light_contrast": {
     "message": "Zwart op wit"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "settingsTitle": {
+    "message": "Accentkleur, schema en back-up"
+  },
+  "settingsPage": {
+    "message": "Dark Mode for TOPdesk: instellingen"
+  },
+  "noticeSchedule": {
+    "message": "Volgens je schema donker vanaf $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noticeUsedByDay": {
+    "message": "Overdag gebruikt volgens je schema."
+  },
+  "showingDay": {
+    "message": "Overdag: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingDayPlain": {
+    "message": "Overdag: donkere modus wacht."
+  },
+  "accentHeading": {
+    "message": "Accentkleur"
+  },
+  "ownAccent": {
+    "message": "Eigen accentkleur"
+  },
+  "ownAccentHelp": {
+    "message": "Voor links, knoppen en selecties, in elk thema"
+  },
+  "hue": {
+    "message": "Kleurtint"
+  },
+  "sampleLink": {
+    "message": "Een link"
+  },
+  "sampleSelected": {
+    "message": "Een gekozen rij"
+  },
+  "sampleButton": {
+    "message": "Een knop"
+  },
+  "scheduleHeading": {
+    "message": "Dag en nacht"
+  },
+  "useSchedule": {
+    "message": "Donker volgens een schema"
+  },
+  "useScheduleHelp": {
+    "message": "Overdag je lichte thema, ’s nachts je donkere"
+  },
+  "darkFrom": {
+    "message": "Donker van"
+  },
+  "darkUntil": {
+    "message": "tot"
+  },
+  "scheduleWaits": {
+    "message": "Donkere modus staat uit, dus het schema wacht."
+  },
+  "backupHeading": {
+    "message": "Back-up"
+  },
+  "backupHelp": {
+    "message": "Bewaar je instellingen, thema’s per site en sitelabels in een bestand, of zet ze terug. Toegang tot eigen domeinen staat niet in het bestand: sta die opnieuw toe in de pop-up."
+  },
+  "exportSettings": {
+    "message": "Instellingen exporteren"
+  },
+  "importSettings": {
+    "message": "Instellingen importeren"
+  },
+  "exported": {
+    "message": "Opgeslagen bij je downloads."
+  },
+  "imported": {
+    "message": "Instellingen geïmporteerd."
+  },
+  "importFailed": {
+    "message": "Dat bestand is geen back-up van deze extensie."
   }
 }

@@ -14,10 +14,14 @@
   document.tdmStarted = true;
 
   // theme is the dark preset; lightTheme is used whenever the page is not dark ('' = TOPdesk's own colours)
-  const DEFAULTS = { enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false };
+  const DEFAULTS = {
+    enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false,
+    schedule: false, darkFrom: '19:00', darkUntil: '07:00', accent: -1 // accent: a hue, -1 = the theme's own
+  };
   const CACHE_KEY = 'tdm-theme';
   const LIGHT_KEY = 'tdm-light';
   const LOOK_KEY = 'tdm-ui';
+  const ACCENT_KEY = 'tdm-accent';
   const OBSERVE = { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'bgcolor', 'color', 'fill'] };
 
   // Styles that must live inside shadow roots, where extension stylesheets do not reach.
@@ -64,6 +68,9 @@
   let flushScheduled = false;
   let sweepTimer = 0;
   let printing = false;
+  let accent = -1;
+  let clock = 0; // the schedule's next look at the time
+  let night = false; // whether it was dark by the schedule when last applied
 
   // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
   // Without the attribute every translated colour falls back to the original. Declared here
@@ -88,6 +95,13 @@
     else delete root.dataset.tdm;
     if (look) root.dataset.tdmUi = '';
     else delete root.dataset.tdmUi;
+    if (theme && !printing && accent >= 0) { // see accent.css
+      root.style.setProperty('--tdm-hue', accent);
+      root.dataset.tdmAccent = '';
+    } else if (root.dataset.tdmAccent !== undefined) {
+      root.style.removeProperty('--tdm-hue');
+      delete root.dataset.tdmAccent;
+    }
   }
 
   function paint(next) {
@@ -111,7 +125,10 @@
     globalThis.tdmMarker?.allow(allowed); // a removed domain loses its marker too (marker.js)
     const on = allowed && settings.enabled;
     look = allowed && settings.redesign;
-    const dark = settings.enabled && (!settings.followSystem || darkQuery.matches);
+    accent = settings.accent;
+    night = TDM_SCHEDULE.night(settings.darkFrom, settings.darkUntil);
+    const dark = settings.enabled && (settings.schedule ? night : !settings.followSystem || darkQuery.matches);
+    watchClock();
     const chosen = { ...settings, ...site };
     paint((allowed && (dark ? chosen.theme : chosen.lightTheme)) || null);
     // The preference, not the outcome, is remembered per origin, so the next page load can
@@ -121,14 +138,30 @@
         localStorage.removeItem(CACHE_KEY);
         localStorage.removeItem(LIGHT_KEY);
         localStorage.removeItem(LOOK_KEY);
+        localStorage.removeItem(ACCENT_KEY);
       } else {
-        localStorage.setItem(CACHE_KEY, on ? chosen.theme + (settings.followSystem ? '|sys' : '') : 'off');
+        // What makes it dark: '' always, 'sys' with the system, or the scheduled hours
+        const rule = settings.schedule ? `|${settings.darkFrom}-${settings.darkUntil}` : settings.followSystem ? '|sys' : '';
+        if (accent >= 0) localStorage.setItem(ACCENT_KEY, accent);
+        else localStorage.removeItem(ACCENT_KEY);
+        localStorage.setItem(CACHE_KEY, on ? chosen.theme + rule : 'off');
         if (chosen.lightTheme) localStorage.setItem(LIGHT_KEY, chosen.lightTheme);
         else localStorage.removeItem(LIGHT_KEY);
         if (look) localStorage.setItem(LOOK_KEY, '1');
         else localStorage.removeItem(LOOK_KEY);
       }
     } catch { /* storage blocked in sandboxed frames */ }
+  }
+
+  // Looks at the clock again at the start of each minute, which also copes with a computer that
+  // slept or a clock that was changed. Only a change between day and night repaints.
+  function watchClock() {
+    clearTimeout(clock);
+    if (!settings.enabled || !settings.schedule) return;
+    clock = setTimeout(() => {
+      if (TDM_SCHEDULE.night(settings.darkFrom, settings.darkUntil) !== night) apply();
+      else watchClock();
+    }, 60000 - (Date.now() % 60000));
   }
 
   function recolorSheets(scope) {
@@ -282,8 +315,9 @@
     look = localStorage.getItem(LOOK_KEY) === '1';
     mark();
     // Nothing remembered here yet: the default, unless start-off.js already said otherwise.
-    const [cached, system] = (localStorage.getItem(CACHE_KEY) || (globalThis.tdmStartOff ? 'off' : DEFAULTS.theme)).split('|');
-    const dark = cached !== 'off' && !(system && !darkQuery.matches);
+    accent = Number(localStorage.getItem(ACCENT_KEY) ?? -1);
+    const [cached, rule] = (localStorage.getItem(CACHE_KEY) || (globalThis.tdmStartOff ? 'off' : DEFAULTS.theme)).split('|');
+    const dark = cached !== 'off' && (!rule || (rule === 'sys' ? darkQuery.matches : TDM_SCHEDULE.night(...rule.split('-'))));
     paint(dark ? cached : localStorage.getItem(LIGHT_KEY));
   } catch {
     paint(DEFAULTS.theme);
@@ -333,6 +367,10 @@
   });
 
   darkQuery.addEventListener('change', apply);
+  // Timers of hidden tabs are slowed down: catch up as soon as the tab is looked at.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && settings?.schedule) apply();
+  });
 
   watchPrinting();
 })();

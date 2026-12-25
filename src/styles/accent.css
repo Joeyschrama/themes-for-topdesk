@@ -1,0 +1,28 @@
+/*
+ * Your own accent colour, chosen on the settings page. Only the hue is yours (--tdm-hue);
+ * lightness and chroma are fixed per kind of preset, so it stays readable in every theme.
+ * tests/recolor.test.js checks every hue against every preset.
+ */
+:is(:root, [data-tdm-swatch])[data-tdm][data-tdm-accent] {
+  --tdm-accent: oklch(0.77 0.12 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.83 0.09 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.5 0.13 var(--tdm-hue));
+}
+
+:is(:root, [data-tdm-swatch])[data-tdm="high-contrast"][data-tdm-accent] {
+  --tdm-accent: oklch(0.85 0.1 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.9 0.07 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.45 0.12 var(--tdm-hue));
+}
+
+:is(:root, [data-tdm-swatch])[data-tdm^="light-"][data-tdm-accent] {
+  --tdm-accent: oklch(0.45 0.12 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.39 0.11 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.45 0.12 var(--tdm-hue));
+}
+
+:is(:root, [data-tdm-swatch])[data-tdm="light-contrast"][data-tdm-accent] {
+  --tdm-accent: oklch(0.36 0.11 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.3 0.09 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.36 0.11 var(--tdm-hue));
+}

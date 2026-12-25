@@ -466,6 +466,14 @@ button.secondary:hover {
   filter: none;
 }
 
+#settings {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
 footer button {
   width: 100%;
   padding: 7px 12px;
