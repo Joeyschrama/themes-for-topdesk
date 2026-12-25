@@ -52,7 +52,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 - **Remote code:** No, the extension does not use remote code.
 - **Data usage:** tick no data types, and tick all three certifications.
-- **Privacy policy URL:** <https://github.com/Joeyschrama/topdesk-dark-mode/blob/main/PRIVACY.md>
+- **Privacy policy URL:** <https://github.com/Joeyschrama/themes-for-topdesk/blob/main/PRIVACY.md>
 
 ## Test instructions tab
 

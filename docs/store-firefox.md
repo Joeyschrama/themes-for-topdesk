@@ -6,7 +6,7 @@ Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla a
 
 | What | File |
 |------|------|
-| Package | `themes-for-topdesk-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
+| Package | `themes-for-topdesk-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) |
 | Screenshots, 1280x800 | `screenshots/store/01` to `06` (made-up data, English) |
 
 The icon comes from the package. Draw the images with `node tools/store-images.js`.
@@ -60,8 +60,8 @@ Temporary add-ons disappear when Firefox closes.
 - **Name:** `Themes for TOPdesk`
 - **Category:** Appearance
 - **Tags:** pick any that fit, such as dark mode or dark theme
-- **Support website:** `https://github.com/Joeyschrama/topdesk-dark-mode/issues`
-- **Homepage:** `https://github.com/Joeyschrama/topdesk-dark-mode`
+- **Support website:** `https://github.com/Joeyschrama/themes-for-topdesk/issues`
+- **Homepage:** `https://github.com/Joeyschrama/themes-for-topdesk`
 - **License:** MIT License
 - **Experimental / requires payment:** leave unticked
 - **Privacy policy:** nothing is transmitted, so it is optional. To add it anyway, paste the text of
@@ -117,7 +117,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 Permissions: storage saves the settings, plus per site its own theme and its Test, Acceptance or Live marker (on this device only); activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
 
-The code is plain JavaScript and CSS with no build step, minification or third-party libraries. Source: https://github.com/Joeyschrama/topdesk-dark-mode
+The code is plain JavaScript and CSS with no build step, minification or third-party libraries. Source: https://github.com/Joeyschrama/themes-for-topdesk
 ```
 
 **Version notes**
