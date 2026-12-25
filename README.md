@@ -5,113 +5,109 @@
 <h1 align="center">Themes for TOPdesk</h1>
 
 <p align="center">
-  Dark mode, light themes and more for <a href="https://www.topdesk.com/">TOPdesk</a>: eight dark presets, seven light ones and an optional new look (beta).<br>
-  Plain JavaScript and CSS. No dependencies, no build step, no data collection.
+  <strong>Dark mode, light themes and more for <a href="https://www.topdesk.com/">TOPdesk</a>.</strong><br>
+  A browser extension that is easy on the eyes and keeps every status colour where it belongs.
 </p>
 
 <p align="center">
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><img src="https://img.shields.io/github/v/release/Joeyschrama/themes-for-topdesk?label=release&color=4c9aff" alt="Latest release"></a>
   <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/manifest-v3-4c9aff" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/build%20step-none-3fb950" alt="No build step">
+  <img src="https://img.shields.io/badge/data%20collected-none-3fb950" alt="Collects no data">
 </p>
 
 <p align="center">
-  <a href="#before-and-after">Before and after</a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#themes">Themes</a> ·
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><strong>Download</strong></a> ·
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><strong>Live before and after</strong></a> ·
   <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#features">Features</a> ·
+  <a href="#themes">Themes</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
 </p>
-
-## Before and after
 
 <p align="center">
   <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
-  <br><strong><a href="https://joeyschrama.github.io/themes-for-topdesk/">Try the interactive slider, with or without the New look</a></strong>
+  <br><sub>Standard TOPdesk on the left, Slate Dark with the New look on the right.
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/">Drag the slider yourself.</a></sub>
 </p>
 
-<p align="center">
-  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-list.png" alt="An incident list, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
-  <br><sub>Right side: Slate Dark with the New look (beta)</sub>
-</p>
-
-> This is an unofficial community project. It is not affiliated with or endorsed by TOPdesk.
+> [!NOTE]
+> An unofficial community project, not affiliated with or endorsed by TOPdesk.
 > All names, calls and messages in the screenshots are made up.
 
 ## Features
 
-- **Eight dark themes,** from a soft charcoal to OLED black and high contrast.
-- **Seven light themes,** from warm paper to black-on-white high contrast, or TOPdesk's own colours.
-- **Instant switching** across all open tabs and frames, without reloading, also with **Alt+Shift+D**.
-- **Follows your system,** if you like: dark only when your operating system is dark.
-- **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
-  HTML e-mail.
-- **Keeps meaning intact:** SLA warnings, status colours, avatars and photos are not inverted.
-- **Dark charts:** TOPdesk's report charts and dashboard sparklines are pictures; their white, grey and black parts are
-  flipped and their colours stay exactly as they are.
-- **Your own accent colour:** pick a hue for links, buttons and selections; every hue stays readable
-  in every theme.
-- **Day and night:** switch between your light and dark theme by the clock.
-- **Settings backup:** export your settings to a file and import them again.
-- **A theme per site:** give a TOPdesk address its own theme, if you like.
-- **Test or live at a glance:** mark a TOPdesk site as Test, Acceptance or Live and it gets a coloured
-  label, also in the tab title.
-- **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
+### Look
+
+- **15 themes:** eight dark and seven light, plus your own accent colour.
+- **New look (beta, off by default):** a calmer design for incidents, assets, menus and filter windows,
+  with or without dark mode.
+- **Meaning stays intact:** SLA warnings, status colours, avatars and photos are not inverted.
 - **Readable:** every theme is tested against WCAG AA contrast, including hover, selected and focus states.
-- **Applied early,** as a page starts loading, to avoid a white flash.
-- **Your own domain:** works on on-premise and vanity TOPdesk addresses, enabled one domain at a time.
-- **New look (beta, off by default, since 1.1.0):** a calmer design for incidents, assets, the TOPdesk Menu,
-  drop-down lists and filter windows, with or without dark mode.
+
+### Comfort
+
+- **One shortcut:** **Alt+Shift+D** switches all open tabs at once, without reloading.
+- **Automatic:** follow your system theme, or switch by the clock.
+- **Per site:** give a TOPdesk address its own theme, and mark it as Test, Acceptance or Live.
+- **Yours to keep:** export your settings to a file and import them again. English and Dutch.
+
+### Coverage
+
+- **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and HTML e-mail.
+- **Dark charts:** report charts and dashboard sparklines turn dark and keep their colours.
+- **Your own domain:** on-premise and vanity TOPdesk addresses work too, one domain at a time.
+- **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <a href="docs/images/new-look-card.png"><img src="docs/images/new-look-card.png" alt="Incident card with the New look, light"></a>
-      <br><sub>New look without dark mode: incident card</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="docs/images/new-look-list.png"><img src="docs/images/new-look-list.png" alt="Incident list with the New look, light"></a>
-      <br><sub>New look without dark mode: incident list</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="docs/images/incident-card.png"><img src="docs/images/incident-card.png" alt="Incident card with the New look in Slate Dark"></a>
-      <br><sub>New look with Slate Dark</sub>
-    </td>
-    <td width="50%" align="center">
+    <td width="50%" align="center" valign="top">
       <a href="docs/images/incident-list.png"><img src="docs/images/incident-list.png" alt="Incident list with the New look in Nordic Frost"></a>
-      <br><sub>New look with Nordic Frost</sub>
+      <br><sub>Incident list in Nordic Frost</sub>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
+    <td width="50%" align="center" valign="top">
       <a href="docs/images/incident-card-espresso.png"><img src="docs/images/incident-card-espresso.png" alt="Incident card with the New look in Warm Espresso"></a>
-      <br><sub>New look with Warm Espresso</sub>
+      <br><sub>Incident card in Warm Espresso</sub>
     </td>
-    <td width="50%" align="center">
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
       <a href="docs/images/homepage.png"><img src="docs/images/homepage.png" alt="Homepage in Slate Dark"></a>
-      <br><sub>Homepage, Slate Dark</sub>
+      <br><sub>Homepage in Slate Dark</sub>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the theme previews, the settings and the current site">
-      <br><sub>The popup, in English or Dutch to match your browser</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/images/settings.png" width="420" alt="The settings page: accent colour, day and night schedule and backup">
-      <br><sub>Settings page</sub>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/images/new-look-card.png"><img src="docs/images/new-look-card.png" alt="Incident card with the New look in light"></a>
+      <br><sub>The New look without dark mode</sub>
     </td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/popup.png" width="300" alt="The popup with the on/off switch, theme previews, settings and the current site">
+      <br><sub><strong>Popup:</strong> themes and everyday switches</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/settings.png" width="320" alt="The settings page with accent colour, day and night schedule and backup">
+      <br><sub><strong>Settings:</strong> accent colour, schedule and backup</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>More screenshots</strong></summary>
+<br>
+
+![An incident list, split diagonally: standard TOPdesk on the left, the extension on the right](docs/images/before-after-list.png)
+
+![Incident card with the New look in Slate Dark](docs/images/incident-card.png)
+
+![Incident list with the New look in light](docs/images/new-look-list.png)
+
+</details>
 
 ## Themes
 
@@ -155,8 +151,10 @@ are. Choose **TOPdesk** to keep the original colours.
 | Brave | 122 or newer | Expected to work, not tested yet |
 | Firefox | 140 or newer | Checked on a test page, not yet on a live TOPdesk |
 
-Download the latest zip from [Releases](https://github.com/Joeyschrama/themes-for-topdesk/releases)
-and unzip it, or clone the repository:
+Download the zip for your browser from the
+[latest release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) and unzip it into a folder you
+keep. To update later, copy the new files over that folder, so your settings stay. You can also clone
+the repository:
 
 ```sh
 git clone https://github.com/Joeyschrama/themes-for-topdesk.git
