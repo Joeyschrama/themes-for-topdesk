@@ -178,9 +178,9 @@
 
 /* ---------- Report charts and dashboard sparklines ---------- */
 
-/* TOPdesk draws them on the server, so plot, legend and labels are all pixels. The filter comes
-   from src/recolor.js. Light presets leave the charts alone. */
-:root[data-tdm]:not([data-tdm^="light-"]) :is(td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox]) {
+/* Plot, legend and labels are all pixels: drawn on the server, or on a canvas by the Reporting Hub
+   dashboards. The filter comes from src/recolor.js. Light presets leave the charts alone. */
+:root[data-tdm]:not([data-tdm^="light-"]) :is(td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox], [_echarts_instance_] canvas) {
   border-radius: 8px;
   filter: url("#tdm-chart");
 }
