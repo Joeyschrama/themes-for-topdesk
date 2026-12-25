@@ -13,7 +13,7 @@
 body {
   width: 320px;
   margin: 0;
-  padding: 14px;
+  padding: 12px;
   background: var(--bg);
   color: var(--text);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -54,7 +54,7 @@ label {
 
 .row {
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
@@ -164,7 +164,7 @@ fieldset label {
   position: relative;
   align-items: flex-start;
   gap: 8px;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
@@ -210,7 +210,7 @@ fieldset input {
 }
 
 section {
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 

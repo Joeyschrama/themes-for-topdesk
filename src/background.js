@@ -6,6 +6,10 @@
 
 const SCRIPT_ID = 'tdm-custom';
 const CONTENT = chrome.runtime.getManifest().content_scripts[0];
+// Firefox returns these paths as full moz-extension:// URLs, which registerContentScripts rejects.
+const relative = (files) => files.map((file) => file.replace(/^[a-z-]+:\/\/[^/]+\//, ''));
+const CSS = relative(CONTENT.css);
+const JS = relative(CONTENT.js);
 
 // "All sites" grants are ignored everywhere: the theme is opt-in per domain.
 const isBroad = (origin) => origin === '<all_urls>' || origin.includes('://*/');
@@ -23,8 +27,8 @@ async function register() {
   const script = {
     id: SCRIPT_ID,
     matches,
-    js: CONTENT.js,
-    css: CONTENT.css,
+    js: JS,
+    css: CSS,
     runAt: CONTENT.run_at,
     allFrames: true,
     matchOriginAsFallback: true,
@@ -51,8 +55,8 @@ async function inject(origins) {
       const frameIds = frames.filter((frame) => frame.result).map((frame) => frame.frameId);
       if (frameIds.length) {
         const target = { tabId: tab.id, frameIds };
-        await chrome.scripting.insertCSS({ target, files: CONTENT.css });
-        await chrome.scripting.executeScript({ target, files: CONTENT.js });
+        await chrome.scripting.insertCSS({ target, files: CSS });
+        await chrome.scripting.executeScript({ target, files: JS });
       }
       await chrome.tabs.sendMessage(tab.id, { type: 'tdm-active', active: true });
     } catch (error) {
@@ -77,4 +81,4 @@ chrome.permissions.onRemoved.addListener(async ({ origins = [] }) => {
 chrome.runtime.onInstalled.addListener(sync);
 chrome.runtime.onStartup.addListener(sync);
 
-if (typeof module === 'object') module.exports = { isBroad, isCustom }; // for the tests
+if (typeof module === 'object') module.exports = { isBroad, isCustom, relative }; // for the tests
