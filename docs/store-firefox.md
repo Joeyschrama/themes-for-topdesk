@@ -1,0 +1,137 @@
+# Firefox Add-ons (AMO): submission kit
+
+Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla account.
+
+## Files
+
+| What | File |
+|------|------|
+| Package | `dist/topdesk-dark-mode-v1.1.0-firefox.zip` (also on the GitHub release) |
+| Screenshots, 1280x800 | `screenshots/store/01` to `05`, plus one of the new look (invented data, English) |
+
+The icon comes from the package.
+
+## Test before you submit
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and pick `build/firefox/manifest.json`.
+3. Open TOPdesk. If it stays light, open the popup and click **Allow access**.
+4. Check the homepage, an incident list, an incident card and its editor. Do not save anything while
+   testing.
+5. In the popup, switch themes, turn dark mode off and on, and try **Follow system theme**.
+6. Reload a TOPdesk tab: it should not flash white.
+7. Turn **New look** on and check a list, a card, the TOPdesk Menu, a drop-down list and the filter
+   window, with dark mode on and off.
+8. On another `https` site, click **Enable on this domain**. If the popup closes while Firefox asks
+   for permission, open it again. Check that the page is dark, then click **Remove this domain**.
+9. In `about:debugging`, click **Inspect** on the extension and check the console for errors.
+
+Temporary add-ons disappear when Firefox closes.
+
+## Steps
+
+1. Choose **On this site**.
+2. Upload the package and wait for validation. Expect no errors and one warning about Firefox for
+   Android (`KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION`); it does not matter for a
+   desktop-only listing.
+3. Compatibility: tick **Firefox** only, **not Firefox for Android**. The extension has not been
+   designed or tested for phones.
+4. Source code: **No**. Nothing is minified, bundled or generated.
+5. Fill in the fields below, then **Submit Version**.
+
+## Fields
+
+- **Name:** `Dark Mode for TOPdesk`
+- **Category:** Appearance
+- **Tags:** pick any that fit, such as dark mode or dark theme
+- **Support website:** `https://github.com/Joeyschrama/topdesk-dark-mode/issues`
+- **Homepage:** `https://github.com/Joeyschrama/topdesk-dark-mode`
+- **License:** MIT License
+- **Experimental / requires payment:** leave unticked
+- **Privacy policy:** nothing is transmitted, so it is optional. To add it anyway, paste the text of
+  `PRIVACY.md`.
+
+**Summary** (250 characters at most)
+
+```text
+A calm, readable dark theme for TOPdesk with eight presets, plus an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
+```
+
+**Description**
+
+```text
+A calm, readable dark theme for **TOPdesk**, the service desk and ITSM tool, with an optional new
+look.
+
+- Eight themes, from a soft charcoal to OLED black and high contrast
+- Switches instantly, or follows your system's light and dark setting
+- Covers grids, cards, menus, rich-text editors and HTML e-mail
+- Keeps SLA warnings, status colours, avatars and photos recognisable
+- Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
+- New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
+  lists and classic dialogs, with or without the dark theme
+
+No account, no tracking, no data collection. Open source under the MIT license.
+
+Styles for the Self-Service Portal are included but have not been tested on a live portal yet.
+
+This is an unofficial community project. It is not affiliated with or endorsed by TOPdesk.
+```
+
+**Notes to reviewer**
+
+```text
+The extension only changes pages of TOPdesk, a service management product that needs an account. No test account is needed to check it:
+
+1. Open any https website and click the extension icon.
+2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
+3. In the popup, switch between the eight themes, or turn dark mode off.
+4. Click "Remove this domain". The page returns to normal and the permission is revoked.
+
+"New look" only changes TOPdesk pages, so it has no visible effect on other sites.
+
+Permissions: storage saves the settings; activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
+
+The code is plain JavaScript and CSS with no build step, minification or third-party libraries. Source: https://github.com/Joeyschrama/topdesk-dark-mode
+```
+
+**Version notes**
+
+```text
+Adds "New look" (beta), an optional cleaner design that is off by default. The dark theme works as
+before.
+```
+
+## Dutch listing
+
+The listing can be translated separately from the extension. If the edit page lets you add
+**Nederlands**, paste these.
+
+**Summary**
+
+```text
+Een rustig, goed leesbaar donker thema voor TOPdesk met acht varianten, plus een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
+```
+
+**Description**
+
+```text
+Een rustig, goed leesbaar donker thema voor **TOPdesk**, de servicedesk- en ITSM-tool, met een
+optioneel nieuw design.
+
+- Acht thema's, van zacht antraciet tot OLED-zwart en hoog contrast
+- Schakelt direct om, of volgt de licht/donker-instelling van je systeem
+- Werkt in overzichten, kaarten, menu's, tekstverwerkers en HTML-mail
+- SLA-waarschuwingen, statuskleuren, avatars en foto's blijven herkenbaar
+- Werkt op *.topdesk.net, en op je eigen TOPdesk-domein nadat je dat inschakelt
+- Nieuw design (bèta, standaard uit): een rustiger uiterlijk voor meldingen, assets, menu's,
+  keuzelijsten en klassieke vensters, met of zonder donker thema
+
+Geen account, geen tracking, geen dataverzameling. Open source onder de MIT-licentie.
+
+De stijlen voor de Selfserviceportal zijn inbegrepen, maar nog niet op een live portal getest.
+
+De extensie zelf is Engelstalig.
+
+Dit is een onofficieel communityproject, niet verbonden aan of goedgekeurd door TOPdesk.
+```

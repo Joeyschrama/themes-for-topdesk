@@ -1,8 +1,9 @@
 /*
  * Theme state and DOM watching. Runs in every frame at document_start.
  *
- * The theme is switched with a single attribute, html[data-tdm="<preset>"], which all
- * stylesheets and translated colours depend on.
+ * The dark theme is switched with a single attribute, html[data-tdm="<preset>"], which its
+ * stylesheets and translated colours depend on. The opt-in new look (styles/redesign.css)
+ * has its own, html[data-tdm-ui], and works with or without the dark theme.
  */
 'use strict';
 
@@ -12,8 +13,9 @@
   if (document.tdmStarted || !(document.documentElement instanceof HTMLElement)) return;
   document.tdmStarted = true;
 
-  const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false };
+  const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false, redesign: false };
   const CACHE_KEY = 'tdm-theme';
+  const LOOK_KEY = 'tdm-ui';
   const OBSERVE = { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'bgcolor', 'color', 'fill'] };
 
   // Styles that must live inside shadow roots, where extension stylesheets do not reach.
@@ -29,6 +31,20 @@
     [data-tdm-icon="tile"] { filter: var(--tdm-tile-filter); }
   `;
 
+  // The new look inside shadow roots. Colours come from the --ui-* tokens of redesign.css, which
+  // inherit into components; no literal colours, as the dark theme translates this sheet too.
+  // Each rule names its host, so only the asset screens are touched.
+  const SHADOW_UI_CSS = `
+    :host(overview-page) .overview-page { background-color: var(--ui-canvas) !important; font-family: var(--ui-font) !important; }
+    :host(overview-page) [data-testid="save-overview-menu-item"]:not([disabled]):not([aria-disabled="true"]) { border-color: var(--ui-control) !important; background-color: var(--ui-surface) !important; color: var(--ui-ink) !important; }
+    :host(overview-page) [data-testid="create-asset-menu-item"]:not([disabled]):not([aria-disabled="true"]) { border-color: var(--ui-accent) !important; background-color: var(--ui-accent) !important; color: var(--ui-on-accent) !important; }
+    :host(overview-page) .asset-id-cell a { font-weight: 600; font-variant-numeric: tabular-nums; }
+    :host(.overview-grid) .table__container { border-radius: 12px; outline: 1px solid var(--ui-line); outline-offset: -1px; background-color: var(--ui-surface); }
+    :host(.overview-grid) th.table__header-cell { background-color: var(--ui-sunk) !important; font-weight: 600; }
+    :host(.overview-filter-panel) .panel { overflow: hidden; border: 1px solid var(--ui-line); border-radius: 12px; }
+    :host(relationships-widget) .button.is-primary:not([disabled]):not([aria-disabled="true"]) { border-color: var(--ui-control) !important; background-color: var(--ui-surface) !important; color: var(--ui-accent) !important; font-weight: 600; }
+  `;
+
   let root = document.documentElement;
   let rewritten = false; // the document was replaced with document.write()
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
@@ -40,6 +56,7 @@
   let allowed = true; // false after the current custom domain has been removed
   let started = false;
   let theme = null;
+  let look = false; // the new look
   let flushScheduled = false;
   let sweepTimer = 0;
 
@@ -49,31 +66,47 @@
     if (location.pathname.includes('/tas/public/ssp')) root.dataset.tdmSsp = ''; // see ssp.css
     if (theme) root.dataset.tdm = theme;
     else delete root.dataset.tdm;
+    if (look) root.dataset.tdmUi = '';
+    else delete root.dataset.tdmUi;
   }
 
   function paint(next) {
+    const darkened = next && !theme;
     theme = next;
-    // While the theme is off nothing observes the document, so a rewrite is caught here.
+    // While both are off nothing observes the document, so a rewrite is caught here.
     if (document.documentElement && document.documentElement !== root) adoptRewrite();
     mark();
-    for (const style of shadows.values()) style.disabled = !next;
-    if (next) start();
+    for (const style of shadows.values()) style.textContent = shadowCss();
+    // Components are watched for either feature. Restarting visits everything again, so turning
+    // the dark theme on colours what the new look alone had already seen.
+    if (darkened) stop();
+    if (theme || look) start();
     else stop();
   }
+
+  const shadowCss = () => (theme ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
 
   function apply() {
     if (!settings) return;
     const on = allowed && settings.enabled;
+    look = allowed && settings.redesign;
     paint(on && (!settings.followSystem || darkQuery.matches) ? settings.theme : null);
     // The preference, not the outcome, is remembered per origin, so the next page load can
     // resolve "follow system" itself before settings arrive.
     try {
-      if (!allowed) localStorage.removeItem(CACHE_KEY);
-      else localStorage.setItem(CACHE_KEY, on ? settings.theme + (settings.followSystem ? '|sys' : '') : 'off');
+      if (!allowed) {
+        localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem(LOOK_KEY);
+      } else {
+        localStorage.setItem(CACHE_KEY, on ? settings.theme + (settings.followSystem ? '|sys' : '') : 'off');
+        if (look) localStorage.setItem(LOOK_KEY, '1');
+        else localStorage.removeItem(LOOK_KEY);
+      }
     } catch { /* storage blocked in sandboxed frames */ }
   }
 
   function recolorSheets(scope) {
+    if (!theme) return;
     for (const sheet of scope.styleSheets || []) TDM.sheet(sheet);
     try {
       for (const sheet of scope.adoptedStyleSheets || []) TDM.sheet(sheet);
@@ -81,10 +114,11 @@
   }
 
   function handle(el) {
-    TDM.element(el);
+    if (theme) TDM.element(el);
     const tag = el.localName;
-    if (tag === 'img' || (tag === 'input' && el.type === 'image')) TDM.icon(el);
-    else if (el.shadowRoot) adopt(el.shadowRoot);
+    if (tag === 'img' || (tag === 'input' && el.type === 'image')) {
+      if (theme) TDM.icon(el);
+    } else if (el.shadowRoot) adopt(el.shadowRoot);
     else if (tag.includes('-') && !el.matches(':defined')) pending.set(el, 0);
   }
 
@@ -109,9 +143,8 @@
     if (shadows.has(shadow)) return;
     watch(shadow);
     const style = document.createElement('style');
-    style.textContent = SHADOW_CSS;
+    style.textContent = shadowCss();
     shadow.append(style);
-    style.disabled = !theme;
     shadows.set(shadow, style);
     visit(shadow);
     recolorSheets(shadow);
@@ -130,7 +163,7 @@
 
   function flush() {
     flushScheduled = false;
-    if (theme) {
+    if (theme || look) {
       const scopes = new Set([document]);
       for (const el of changed) {
         if (!el.isConnected) continue;
@@ -189,7 +222,7 @@
     started = true;
     watch(document);
     queue(root);
-    // Anything that changed inside components while the theme was off.
+    // Anything that changed inside components while nothing was watching.
     for (const shadow of shadows.keys()) {
       watch(shadow);
       queue(shadow);
@@ -211,8 +244,10 @@
   window.addEventListener('load', () => queue(root), { once: true });
 
   try {
+    look = localStorage.getItem(LOOK_KEY) === '1';
+    mark();
     const [cached, system] = (localStorage.getItem(CACHE_KEY) || DEFAULTS.theme).split('|');
-    if (cached !== 'off' && !(system && !darkQuery.matches)) paint(cached);
+    paint(cached !== 'off' && !(system && !darkQuery.matches) ? cached : null);
   } catch {
     paint(DEFAULTS.theme);
   }

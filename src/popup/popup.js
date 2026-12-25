@@ -1,6 +1,6 @@
 'use strict';
 
-const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false };
+const DEFAULTS = { enabled: true, theme: 'slate', followSystem: false, redesign: false };
 const BUILT_IN = 'https://*.topdesk.net/*';
 const $ = (id) => document.getElementById(id);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
@@ -33,7 +33,7 @@ async function initSettings() {
     update();
     chrome.storage.sync.set({ [key]: value });
   };
-  for (const id of ['enabled', 'followSystem']) {
+  for (const id of ['enabled', 'followSystem', 'redesign']) {
     $(id).checked = settings[id];
     $(id).addEventListener('change', (event) => save(id, event.target.checked));
   }

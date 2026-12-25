@@ -1,0 +1,606 @@
+/*
+ * Opt-in "new look" for the incident list and card, the asset card, the TOPdesk Menu and the
+ * module pages, plus drop-down menus, option lists and classic dialogs.
+ * Everything is scoped to html[data-tdm-ui]; it works with the dark theme on or off.
+ * The asset overview lives in shadow roots: see SHADOW_UI_CSS in content.js.
+ *
+ * TOPdesk positions most of its interface absolutely and computes sizes in script, so this
+ * only changes paint and type and leaves sizes alone. Selectors use semantic hooks (roles, mtype,
+ * guielement, grid column ids), never the generated class names.
+ */
+
+:root[data-tdm-ui] {
+  --ui-canvas: #eef1f3;
+  --ui-surface: #fff;
+  --ui-sunk: #f7f9fa;
+  --ui-line: #e3e8eb;
+  --ui-line-strong: #c3ccd3;
+  --ui-control: #7b8893;
+  --ui-ink: #17222b;
+  --ui-ink-2: #53636f;
+  --ui-accent: #0b6784;
+  --ui-on-accent: #fff;
+  --ui-select: #dcf0f6;
+  --ui-ok: #1a7f4b;
+  --ui-late: #b3261e;
+  --ui-late-bg: rgba(179, 38, 30, 0.06);
+  --ui-hidden: #fdf6e9;
+  --ui-module: #9a5b00;
+  --ui-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ui-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+
+/* With the dark theme on, the new look takes the chosen preset's colours. */
+:root[data-tdm-ui][data-tdm] {
+  --ui-canvas: var(--tdm-bg);
+  --ui-surface: var(--tdm-surface);
+  --ui-sunk: var(--tdm-surface-2);
+  --ui-line: var(--tdm-border);
+  --ui-line-strong: color-mix(in srgb, var(--tdm-border-strong) 55%, var(--tdm-border));
+  --ui-ink: var(--tdm-text);
+  --ui-ink-2: var(--tdm-text-2);
+  --ui-accent: var(--tdm-accent);
+  --ui-on-accent: var(--tdm-on-accent);
+  --ui-select: color-mix(in srgb, var(--tdm-accent-strong) 22%, var(--tdm-surface));
+  --ui-control: var(--tdm-border-strong);
+  --ui-ok: var(--tdm-success);
+  --ui-late: var(--tdm-danger);
+  --ui-late-bg: color-mix(in srgb, var(--tdm-danger) 6%, transparent);
+  --ui-hidden: color-mix(in srgb, var(--tdm-warning) 12%, var(--tdm-surface));
+  --ui-module: var(--tdm-warning);
+}
+
+/* ---------- Type ---------- */
+
+:root[data-tdm-ui] :is(body, input, button, select, textarea, [mtype], a.button, .title, .filter, .navigation, .column > span) {
+  font-family: var(--ui-font) !important;
+}
+
+/* ---------- Shell: menu, window tabs, keyboard focus ---------- */
+
+:root[data-tdm-ui] :is(a, button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"]):focus-visible {
+  outline: 2px solid var(--ui-accent) !important;
+  outline-offset: -2px; /* inside, so clipped containers cannot hide it */
+}
+
+/* The menu and sidebar are dark in TOPdesk's light theme: the ring takes their text colour */
+:root[data-tdm-ui] :is([role="navigation"], [guielement="topdesk-menu"]) :focus-visible {
+  outline-color: currentColor !important;
+}
+
+:root[data-tdm-ui] [role="navigation"] {
+  box-shadow: inset -1px 0 0 var(--ui-line);
+}
+
+/* Colours stay TOPdesk's own here: in its light theme the menu is dark with white text. */
+:root[data-tdm-ui] [role="navigation"] [role="button"] {
+  border-radius: 8px;
+}
+
+:root[data-tdm-ui] [guielement="window_tab"][role="tab"] {
+  border-radius: 9px 9px 0 0 !important;
+}
+
+:root[data-tdm-ui] [guielement="window_tab"][role="tab"][aria-selected="true"] {
+  background-color: var(--ui-canvas) !important;
+  box-shadow: inset 0 2px 0 var(--ui-module);
+}
+
+/* Page behind the panels of the shell's windows */
+:root[data-tdm-ui] [guielement="toplevelwindow"] {
+  background-color: var(--ui-canvas) !important;
+}
+
+/* ---------- TOPdesk Menu (positioned by script: paint and shape only) ---------- */
+
+:root[data-tdm-ui] [guielement="topdesk-menu"] {
+  overflow: hidden !important;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--ui-line), 0 14px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* In the dark theme menus and option lists float above the page, so they are a step lighter */
+:root[data-tdm-ui][data-tdm] :is([guielement="topdesk-menu"], [guielement="popupmenu_content"], .more-menu, [guielement="toolbar_menu"], [role="listbox"]:has(> [mango_combobox])) {
+  background-color: var(--ui-sunk) !important;
+}
+
+/* Their items paint their own background, which would show as darker blocks. Kept above the
+   hover and current-option rules, which must win. */
+:root[data-tdm-ui][data-tdm] :is([guielement="toolbar_menu_button"], [guielement="toolbar_menu_button"] > [mtype="label"], [role="option"][mango_combobox]) {
+  background-color: transparent !important;
+}
+
+:root[data-tdm-ui] [guielement="topdesk-menu-item"] {
+  clip-path: inset(2px 6px round 8px);
+}
+
+/* Group lines: below "Nieuw" (the entry with a submenu) and above "Modules". Not by position: the
+   entries differ per operator. */
+:root[data-tdm-ui] [guielement="topdesk-menu-item"][aria-haspopup="true"] + [guielement="topdesk-menu-item"],
+:root[data-tdm-ui] [handle="topdesk_menu_modules"] {
+  box-shadow: inset 0 3px 0 color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* ---------- Module pages ---------- */
+
+:root[data-tdm-ui] [guielement="navigator_container"] {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ui-line);
+}
+
+:root[data-tdm-ui] [guielement="navigator_item"] {
+  border-radius: 8px;
+}
+
+:root[data-tdm-ui] [guielement="navigator_item"][mstyles~="selected"] {
+  box-shadow: inset 3px 0 0 var(--ui-accent);
+  font-weight: 600;
+}
+
+/* Only windows with a navigator: the home page keeps its widgets */
+:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget"] {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ui-line);
+}
+
+:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget_header"] {
+  border-radius: 12px 12px 0 0;
+}
+
+:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget_content_area"] {
+  border-radius: 0 0 12px 12px;
+}
+
+/* Tiles */
+:root[data-tdm-ui] button.richbutton {
+  overflow: hidden;
+  border: 1px solid var(--ui-line) !important;
+  border-radius: 12px !important;
+  background-color: var(--ui-surface) !important;
+}
+
+:root[data-tdm-ui] button.richbutton:hover {
+  border-color: var(--ui-accent) !important;
+  background-color: var(--ui-sunk) !important;
+}
+
+:root[data-tdm-ui] .richbutton-image {
+  background-color: transparent !important;
+}
+
+:root[data-tdm-ui] .richbutton-image > .icon {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+}
+
+:root[data-tdm-ui] .richbutton-image * {
+  color: var(--ui-accent) !important;
+}
+
+:root[data-tdm-ui] .richbutton-title {
+  color: var(--ui-ink) !important;
+  font-weight: 600;
+}
+
+/* ---------- Incident list ---------- */
+
+/* .header, .title and the like are common names, so these stay inside the list's own form. */
+:root[data-tdm-ui] form:has(> .stretchdiv) :is(.header, .topbar, .bottombar, .stretchdiv) {
+  background-color: var(--ui-canvas) !important;
+  border-color: transparent !important;
+}
+
+:root[data-tdm-ui] body:has(> form > .stretchdiv),
+:root[data-tdm-ui] body:has(> form > .stretchdiv) > form {
+  background-color: var(--ui-canvas) !important;
+}
+
+:root[data-tdm-ui] form:has(> .stretchdiv) .title {
+  font-family: var(--ui-font-display) !important;
+  font-weight: 600 !important;
+  color: var(--ui-ink) !important;
+}
+
+:root[data-tdm-ui] .topbar a.filter {
+  display: inline-block;
+  padding: 0 10px !important;
+  border: 1px solid var(--ui-line-strong) !important;
+  border-radius: 20px;
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-ink-2) !important;
+  text-decoration: none !important;
+}
+
+:root[data-tdm-ui] #actionbar > a.button {
+  border: 1px solid var(--ui-line-strong) !important;
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-ink) !important;
+  font-weight: 600 !important;
+}
+
+:root[data-tdm-ui] #actionbar > a.button:hover {
+  border-color: var(--ui-accent) !important;
+}
+
+/* Auto-refresh while it is on */
+:root[data-tdm-ui] #actionbar > a.button.autorefresh-toggled {
+  border-color: var(--ui-accent) !important;
+  background-color: var(--ui-select) !important;
+}
+
+/* One primary action: the first of TOPdesk's two "preferred" buttons. Their order stays, so the
+   keyboard order does too. */
+:root[data-tdm-ui] #actionbar > a.button.preferred:not(a.preferred ~ a.preferred) {
+  border-color: var(--ui-accent) !important;
+  background-color: var(--ui-accent) !important;
+  color: var(--ui-on-accent) !important;
+}
+
+:root[data-tdm-ui] #actionbar > a.button.preferred:not(a.preferred ~ a.preferred):hover {
+  filter: brightness(1.12);
+}
+
+:root[data-tdm-ui] .topbar a.filter:hover {
+  border-color: var(--ui-accent) !important;
+}
+
+:root[data-tdm-ui] iframe#outergridframe {
+  border-radius: 12px;
+  outline: 1px solid var(--ui-line);
+  background-color: var(--ui-surface);
+}
+
+:root[data-tdm-ui] :is(.navigation .currentpage, .navigation a.pageurl) {
+  border-radius: 7px;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+:root[data-tdm-ui] .navigation a.pageurl:hover {
+  background-color: var(--ui-select);
+}
+
+:root[data-tdm-ui] .navigation .currentpage {
+  background-color: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+/* Column headers */
+:root[data-tdm-ui] body:has(> #main > .column),
+:root[data-tdm-ui] #main:has(> .column),
+:root[data-tdm-ui] #main > .column {
+  background-color: var(--ui-sunk) !important;
+  color: var(--ui-ink-2) !important;
+  font-weight: 600 !important;
+}
+
+/* Rows keep TOPdesk's height: its script places the selection bar (div.selected) by it. */
+:root[data-tdm-ui] #columnsscroll .grid-cell-row-separator {
+  border-color: var(--ui-line) !important;
+  background-color: var(--ui-line) !important;
+}
+
+/* Overdue: a marked target date, a stripe and a faint tint instead of a whole red line. Only where
+   the target date column is shown; without it TOPdesk's red text is the only signal. */
+:root[data-tdm-ui] #columnsscroll:has(> #_datumafspraak) > .column > span.overduealarm {
+  color: var(--ui-ink) !important;
+  background-color: var(--ui-late-bg) !important; /* see-through, so the selection bar shows */
+}
+
+:root[data-tdm-ui] #columnsscroll > #_datumafspraak.column > span.overduealarm {
+  color: var(--ui-late) !important;
+  font-weight: 700;
+}
+
+:root[data-tdm-ui] #columnsscroll:has(> #_datumafspraak) > .column:not(.column ~ .column) > span.overduealarm {
+  box-shadow: inset 3px 0 0 var(--ui-late);
+}
+
+:root[data-tdm-ui] #columnsscroll > div.selected {
+  background-color: var(--ui-select) !important;
+}
+
+:root[data-tdm-ui] #columnsscroll > :is(#_datumaangemeld, #_datumafspraak) > span {
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-tdm-ui] #columnsscroll > #_naam > span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status as a label */
+:root[data-tdm-ui] #columnsscroll > #_ref_status > span:not(:empty) {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  height: 21px !important;
+  margin: 3px 4px;
+  padding: 0 9px !important;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+  line-height: 21px !important;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Request / action / attachment panes */
+:root[data-tdm-ui] .memoheadergrid {
+  background-color: var(--ui-sunk) !important;
+  font-weight: 600;
+}
+
+/* ---------- Incident card ---------- */
+
+/* Left column: one panel per group. The wrapper moves 12px into the column gap so the panel edge
+   has room. A margin, not a transform: that would trap drop-down lists under later panels. */
+:root[data-tdm-ui] [mtype="group"]:has(> [guielement="mg-content"] > [role="group"]) {
+  overflow: visible !important;
+  margin-left: 12px !important;
+}
+
+:root[data-tdm-ui] [guielement="mg-content"] > [role="group"] {
+  border-radius: 2px;
+  background-color: var(--ui-surface);
+  box-shadow: 0 0 0 11px var(--ui-surface), 0 0 0 12px var(--ui-line);
+}
+
+/* Fields */
+:root[data-tdm-ui] :is(input[role="combobox"], input[mtype="textbox"]) {
+  border-color: var(--ui-control) !important;
+  background-color: var(--ui-sunk) !important;
+  border-radius: 8px !important;
+}
+
+:root[data-tdm-ui] :is(input[role="combobox"], input[mtype="textbox"]):focus {
+  border-color: var(--ui-accent) !important;
+}
+
+/* Tabs */
+:root[data-tdm-ui] button[role="tab"] {
+  font-weight: 600 !important;
+}
+
+:root[data-tdm-ui] button[role="tab"][aria-selected="true"] {
+  color: var(--ui-ink) !important;
+  border-bottom-color: var(--ui-accent) !important;
+}
+
+/* Card toolbar. Save is filled once there is something to save. */
+:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"] {
+  border: 1px solid var(--ui-line-strong) !important;
+  background-color: var(--ui-surface) !important;
+}
+
+:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"]:not([disabled]):hover {
+  border-color: var(--ui-accent) !important;
+}
+
+:root[data-tdm-ui] [role="menuitem"][handle="dataSave"]:not([disabled]) {
+  border-color: var(--ui-accent) !important;
+  background-color: var(--ui-accent) !important;
+  color: var(--ui-on-accent) !important;
+}
+
+:root[data-tdm-ui] [role="menuitem"][handle="dataSave"]:not([disabled]) * {
+  color: var(--ui-on-accent) !important;
+}
+
+:root[data-tdm-ui] h1 {
+  font-family: var(--ui-font-display) !important;
+  letter-spacing: -0.01em;
+}
+
+/* Hidden from the caller. Every entry has the label; TOPdesk shows it with display: block. */
+:root[data-tdm-ui] [role="listitem"]:has([guielement="pt-is-invisible-label"][style*="display: block"]) {
+  background-color: var(--ui-hidden) !important;
+  box-shadow: inset 3px 0 0 var(--ui-module);
+}
+
+/* ---------- Asset card (an ordinary flowing page) ---------- */
+
+:root[data-tdm-ui] body:has(> .card > card-header) {
+  background-color: var(--ui-canvas) !important;
+}
+
+:root[data-tdm-ui] card-header h1 {
+  color: var(--ui-ink);
+}
+
+:root[data-tdm-ui] card-header h1 .subTitle {
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: 20px;
+  color: var(--ui-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:root[data-tdm-ui] card-header .tdButton {
+  font-weight: 600 !important;
+}
+
+:root[data-tdm-ui] card-header .card.toolbar > .tdButton {
+  border-radius: 8px !important;
+}
+
+:root[data-tdm-ui] :is(card-header .split.buttons, .togglebuttons) > :first-child {
+  border-radius: 8px 0 0 8px !important;
+}
+
+:root[data-tdm-ui] :is(card-header .split.buttons, .togglebuttons) > :last-child {
+  border-radius: 0 8px 8px 0 !important;
+}
+
+/* One panel per widget. No overflow clipping: drop-down lists open outside it. */
+:root[data-tdm-ui] .tdColumn .tdWidgetContainer {
+  border: 1px solid var(--ui-line) !important;
+  border-radius: 12px;
+  background-color: var(--ui-surface) !important;
+  box-shadow: none !important;
+}
+
+:root[data-tdm-ui] .tdColumn .tdWidgetContainer:has(.status-switch.operational) {
+  box-shadow: inset 4px 0 0 var(--ui-ok) !important;
+}
+
+:root[data-tdm-ui] .tdWidgetContainer .editable-title {
+  font-weight: 600;
+}
+
+:root[data-tdm-ui] .tdColumn .field > label {
+  color: var(--ui-ink-2);
+}
+
+:root[data-tdm-ui] .tdColumn .field :is(input[type="text"], input:not([type]), textarea):not(.search),
+:root[data-tdm-ui] .tdColumn .field .ui.selection.dropdown {
+  border-color: var(--ui-control) !important;
+  border-radius: 8px !important;
+  background-color: var(--ui-sunk) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Drop-down menus (.more-menu on lists, toolbar_menu on cards) ---------- */
+
+:root[data-tdm-ui] :is(.more-menu, [guielement="toolbar_menu"]) {
+  border: 1px solid var(--ui-line) !important;
+  border-radius: 12px !important;
+  background-color: var(--ui-surface) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2) !important;
+}
+
+:root[data-tdm-ui] .more-menu .menu-item {
+  margin: 0 5px;
+  border-radius: 8px;
+  border-left-color: transparent !important; /* TOPdesk marks hover with a side bar */
+  color: var(--ui-ink) !important;
+}
+
+/* Positioned by script, so the hover shape is clipped out of the item instead */
+:root[data-tdm-ui] [guielement="toolbar_menu_button"] {
+  clip-path: inset(1px 5px round 8px);
+}
+
+/* A clipped item would cut off its own focus ring, so the clip goes while it has focus */
+:root[data-tdm-ui] :is([guielement="toolbar_menu_button"], [guielement="topdesk-menu-item"]):focus-visible {
+  clip-path: none;
+  border-radius: 8px;
+}
+
+:root[data-tdm-ui] .more-menu .menu-item:hover,
+:root[data-tdm-ui] [guielement="toolbar_menu_button"]:not([mstyles~="disabled"]):hover {
+  background-color: var(--ui-select) !important;
+}
+
+/* The labels paint their own background over the item's */
+:root[data-tdm-ui] [guielement="toolbar_menu_button"]:not([mstyles~="disabled"]):hover > [mtype="label"] {
+  background-color: transparent !important;
+}
+
+/* ---------- Option lists ---------- */
+
+:root[data-tdm-ui] [role="listbox"]:has(> [mango_combobox]) {
+  border: 1px solid var(--ui-line-strong) !important;
+  border-radius: 10px !important;
+  background-color: var(--ui-surface) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* TOPdesk makes options wider than their list; 24px is their own side padding */
+:root[data-tdm-ui] [role="listbox"] > [role="option"][mango_combobox] {
+  max-width: calc(100% - 24px);
+  clip-path: inset(1px 4px round 6px);
+}
+
+/* The current option is the one TOPdesk paints with the system highlight colour */
+:root[data-tdm-ui] [role="option"][mango_combobox][style*="background-color: highlight" i] {
+  background-color: var(--ui-select) !important;
+  color: var(--ui-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* Classic drop-down lists are native <select>s in a popup layer: only the frame can be styled */
+:root[data-tdm-ui] #dropdownlayer select.dropdownselect {
+  border: 1px solid var(--ui-control) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Classic dialogs ---------- */
+
+:root[data-tdm-ui] .modaldiv {
+  opacity: 0.4 !important;
+}
+
+:root[data-tdm-ui] .divpopuproot {
+  outline: 1px solid var(--ui-line);
+  background-color: var(--ui-surface) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+:root[data-tdm-ui] :is(.divpopuproot, .divpopupcontainer) {
+  border-radius: 14px !important;
+}
+
+:root[data-tdm-ui] :is(.divpopupclientarea, .divpopuproot .innermargin > div.buttons) {
+  border-radius: 0 0 14px 14px !important;
+}
+
+/* Lines are drawn inside, so TOPdesk's computed heights stay right */
+:root[data-tdm-ui] .divpopupheader {
+  box-shadow: inset 0 -1px 0 var(--ui-line);
+}
+
+:root[data-tdm-ui] .divpopuptitle {
+  font-family: var(--ui-font-display);
+  font-weight: 600;
+}
+
+/* The footer only: a direct child, so button rows inside a dialog keep their own look */
+:root[data-tdm-ui] .divpopuproot .innermargin > div.buttons {
+  background-color: var(--ui-sunk) !important;
+  box-shadow: inset 0 1px 0 var(--ui-line);
+}
+
+:root[data-tdm-ui] .divpopuproot .innermargin > div.buttons button:not(.primary) {
+  border-color: var(--ui-control) !important;
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-ink) !important;
+}
+
+:root[data-tdm-ui] .divpopuproot .innermargin > div.buttons button:not(.primary):hover {
+  border-color: var(--ui-accent) !important;
+}
+
+:root[data-tdm-ui] .divpopuproot .innermargin > div.buttons button.primary {
+  background-color: var(--ui-accent) !important;
+  border-color: var(--ui-accent) !important;
+  color: var(--ui-on-accent) !important;
+  font-weight: 600;
+}
+
+:root[data-tdm-ui] .divpopuproot .innermargin > div.buttons button.primary:hover {
+  filter: brightness(1.12);
+}
+
+:root[data-tdm-ui] .divpopuproot td.leftCell .label {
+  color: var(--ui-ink-2) !important;
+}
+
+:root[data-tdm-ui] .divpopuproot :is(input.textbox, textarea) {
+  border-color: var(--ui-control) !important;
+  border-radius: 8px !important;
+  background-color: var(--ui-sunk) !important;
+}
+
+:root[data-tdm-ui] .divpopuproot input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--ui-accent);
+}

@@ -193,4 +193,64 @@ for (const { id } of themes) {
   check('#ffffff', theme['accent-strong'], 4.5, `${id}: white on accent-strong`);
 }
 
+// The new look is opt-in: without html[data-tdm-ui] none of its rules may apply
+const look = fs.readFileSync(path.join(__dirname, '../src/styles/redesign.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const preludes = [...look.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim());
+assert.ok(preludes.length > 20);
+for (const prelude of preludes) {
+  // (...) is emptied from the inside out, so only the commas between selectors are left
+  let flat = prelude;
+  while (/\([^()]*\)/.test(flat)) flat = flat.replace(/\([^()]*\)/g, '');
+  for (const selector of flat.split(',')) assert.match(selector.trim(), /^:root\[data-tdm-ui\]/, prelude);
+}
+for (const file of ['../src/content.js', '../src/popup/popup.js']) {
+  assert.match(fs.readFileSync(path.join(__dirname, file), 'utf8'), /const DEFAULTS = \{[^}]*redesign: false/, file);
+}
+
+// New look: the light tokens and the dark mappings stay readable
+const ui = fs.readFileSync(path.join(__dirname, '../src/styles/redesign.css'), 'utf8').replace(/\r\n/g, '\n');
+const uiTokens = (selector) => Object.fromEntries(
+  [...ui.split(`\n${selector} {`)[1].split('}')[0].matchAll(/--ui-([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]])
+);
+const hex = (colour) => toHex(parse(colour).slice(0, 3));
+// A token value as [colour, alpha] under one preset
+function resolve(value, theme) {
+  const token = (v) => hex(v.startsWith('var(') ? theme[v.slice(10, -1)] : v);
+  const mixed = value.match(/^color-mix\(in srgb, (var\([\w-]+\)) (\d+)%, (var\([\w-]+\)|transparent)\)$/);
+  if (mixed) return mixed[3] === 'transparent' ? [token(mixed[1]), mixed[2] / 100] : [mix(token(mixed[1]), token(mixed[3]), mixed[2]), 1];
+  const rgba = value.match(/^rgba\((\d+), (\d+), (\d+), (0\.\d+)\)$/);
+  if (rgba) return [toHex(rgba.slice(1, 4).map(Number)), Number(rgba[4])];
+  return [token(value), 1];
+}
+const lightUi = uiTokens(':root[data-tdm-ui]');
+const darkUi = { ...lightUi, ...uiTokens(':root[data-tdm-ui][data-tdm]') };
+for (const id of ['light', ...themes.map((t) => t.id)]) {
+  const theme = id === 'slate' ? block() : { ...block(), ...block(id === 'light' ? undefined : id) };
+  const set = id === 'light' ? lightUi : darkUi;
+  const c = (name) => resolve(set[name], theme)[0];
+  const [lateBg, alpha] = resolve(set['late-bg'], theme);
+  const late = (under) => mix(lateBg, under, alpha * 100);
+  const surfaces = ['canvas', 'surface', 'sunk'].map(c);
+  for (const under of [...surfaces, c('select'), c('hidden'), late(c('surface')), late(c('select'))]) {
+    check(c('ink'), under, 4.5, `new look ${id}: ink on ${under}`);
+  }
+  // secondary text is never set on an overdue row, but a hovered menu item or selected row has it
+  for (const under of [...surfaces, c('hidden'), c('select')])check(c('ink-2'), under, 4.5, `new look ${id}: ink-2 on ${under}`);
+  for (const under of surfaces) {
+    check(c('accent'), under, 4.5, `new look ${id}: accent on ${under}`);
+    check(c('control'), under, 3, `new look ${id}: field border on ${under}`);
+  }
+  for (const under of [late(c('surface')), late(c('select'))]) check(c('late'), under, 4.5, `new look ${id}: overdue date on ${under}`);
+  check(c('on-accent'), c('accent'), 4.5, `new look ${id}: primary button`);
+  check(c('ok'), c('surface'), 4.5, `new look ${id}: status text`);
+}
+
+// Styles for shadow roots are added to every root, so each rule names its host, and the dark theme
+// translates them like any sheet, so they hold tokens only
+const shadowUi = fs.readFileSync(path.join(__dirname, '../src/content.js'), 'utf8').match(/const SHADOW_UI_CSS = `([\s\S]*?)`;/)[1];
+for (const rule of shadowUi.trim().split(/\r?\n/)) {
+  assert.match(rule.trim(), /^:host\(/);
+  assert.doesNotMatch(rule, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+}
+
 console.log(`All checks passed for ${themes.length} presets.`);

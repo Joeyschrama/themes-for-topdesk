@@ -12,9 +12,10 @@ The popup reads the address of the current tab to show whether the theme is enab
 
 ## What the extension stores
 
-- **Your settings** (on or off, theme, follow system) in your browser's sync storage. If you use
+- **Your settings** (on or off, theme, follow system, new look) in your browser's sync storage. If you use
   browser sync, your browser vendor copies these settings between your own devices.
-- **Your theme preference** (the theme's name or "off", and whether it follows the system) in the
+- **Your appearance preference** (the theme's name or "off", whether it follows the system, and
+  whether the new look is on) in the
   TOPdesk site's local storage, so pages do not flash white while loading.
 
 ## Network
@@ -25,7 +26,7 @@ and no remote code.
 ## Removing your data
 
 Uninstalling the extension removes its settings. Removing a custom domain in the popup also deletes
-the theme preference from that domain's local storage, through the pages of it that are open at that
+the appearance preference from that domain's local storage, through the pages of it that are open at that
 moment. Otherwise it stays until you clear that site's data.
 
 ## Contact
