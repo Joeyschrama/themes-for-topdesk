@@ -13,9 +13,13 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 >
 > - Eight dark themes, from a soft charcoal to OLED black and high contrast
 > - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
-> - Switches instantly, or follows your system's light and dark setting
+> - Switches instantly, also with Alt+Shift+D, or follows your system's light and dark setting
 > - Covers grids, cards, menus, rich-text editors and HTML e-mail
 > - Keeps SLA warnings, status colours, avatars and photos recognisable
+> - Darkens report charts and dashboard sparklines, and keeps their colours as they are
+> - Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
+> - Prints tickets in TOPdesk's own colours
+> - Popup in English and Dutch
 > - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 > - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
 >  lists and classic dialogs, with or without the dark theme
@@ -36,7 +40,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 | Permission | Justification |
 |------------|---------------|
-| `storage` | Saves the on/off switch, the chosen dark and light themes, the follow-system setting and the new-look switch. |
+| `storage` | Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch and the Test, Acceptance or Live markers of sites. |
 | `activeTab` | Reads the current tab's address when the popup is opened, to show and change whether the theme is enabled for that site. |
 | `scripting` | Registers the theme's own bundled scripts and styles for TOPdesk domains that the user enables. |
 | Host `https://*.topdesk.net/*` | TOPdesk's hosted service. The theme restyles these pages. |

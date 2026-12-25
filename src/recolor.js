@@ -282,7 +282,35 @@ globalThis.TDM = globalThis.TDM || (() => {
     probe.src = src;
   }
 
-  return { parse, map, recolor, sheet, element, icon };
+  // TOPdesk's report charts are pictures. This filter flips only their grey pixels (plot, grid,
+  // labels) and lays the coloured ones back on top unchanged, so that red stays red. The mask is
+  // each pixel's chroma, max(r, g, b) - min(r, g, b); a CSS filter function cannot do that.
+  const channel = (row, name) => `<feColorMatrix in="SourceGraphic" result="${name}" values="${row} ${row} ${row} 0 0 0 0 1"/>`;
+  const extreme = (mode, name) => `<feBlend mode="${mode}" in="r" in2="g" result="rg"/><feBlend mode="${mode}" in="rg" in2="b" result="${name}"/>`;
+  const CHART_FILTER = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position: absolute">' +
+    '<filter id="tdm-chart" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    channel('1 0 0 0 0', 'r') + channel('0 1 0 0 0', 'g') + channel('0 0 1 0 0', 'b') +
+    extreme('lighten', 'max') + extreme('darken', 'min') +
+    '<feBlend mode="difference" in="max" in2="min" result="chroma"/>' +
+    '<feColorMatrix in="chroma" result="mask" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -0.4"/>' +
+    // the same as invert(0.88): white paper becomes near black, black text near white
+    '<feColorMatrix in="SourceGraphic" result="flipped" values="-0.76 0 0 0 0.88 0 -0.76 0 0 0.88 0 0 -0.76 0 0.88 0 0 0 1 0"/>' +
+    '<feComposite in="SourceGraphic" in2="mask" operator="in" result="colours"/>' +
+    '<feMerge><feMergeNode in="flipped"/><feMergeNode in="colours"/></feMerge>' +
+    '</filter></svg>';
+
+  // Report charts, and the sparklines of dashboard KPI widgets. Keep in step with operator.css.
+  const CHARTS = 'td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox]';
+
+  /** Adds the filter that styles/operator.css puts on charts to the chart's document. */
+  function chart(el) {
+    const doc = el.ownerDocument;
+    if (!el.matches(CHARTS) || doc.getElementById('tdm-chart')) return;
+    const svg = new DOMParser().parseFromString(CHART_FILTER, 'image/svg+xml').documentElement;
+    doc.documentElement.append(doc.importNode(svg, true));
+  }
+
+  return { parse, map, recolor, sheet, element, icon, chart };
 })();
 
 if (typeof module === 'object') module.exports = globalThis.TDM;

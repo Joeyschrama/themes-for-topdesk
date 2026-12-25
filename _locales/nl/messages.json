@@ -1,0 +1,261 @@
+{
+  "lang": {
+    "message": "nl"
+  },
+  "extDescription": {
+    "message": "Donkere en lichte thema's voor TOPdesk, met een optioneel nieuw uiterlijk (bèta). Onofficieel, niet verbonden aan TOPdesk."
+  },
+  "commandToggle": {
+    "message": "Donkere modus aan of uit"
+  },
+  "darkMode": {
+    "message": "Donkere modus"
+  },
+  "shortcutTitle": {
+    "message": "Sneltoets"
+  },
+  "themesToChoose": {
+    "message": "Thema’s om uit te kiezen"
+  },
+  "darkThemes": {
+    "message": "Donkere thema’s"
+  },
+  "lightThemes": {
+    "message": "Lichte thema’s"
+  },
+  "darkTheme": {
+    "message": "Donker thema"
+  },
+  "lightTheme": {
+    "message": "Licht thema"
+  },
+  "followSystem": {
+    "message": "Volg systeemthema"
+  },
+  "followHelp": {
+    "message": "Alleen donker als je computer donker is"
+  },
+  "newLook": {
+    "message": "Nieuw uiterlijk"
+  },
+  "newLookLabel": {
+    "message": "Nieuw uiterlijk (bèta)"
+  },
+  "beta": {
+    "message": "Bèta"
+  },
+  "lookHelp": {
+    "message": "Rustigere lijsten, kaarten en menu’s"
+  },
+  "thisSite": {
+    "message": "Deze site"
+  },
+  "markAs": {
+    "message": "Markeer als"
+  },
+  "markTitle": {
+    "message": "Zet een gekleurd label op deze site, om test en productie uit elkaar te houden"
+  },
+  "markNone": {
+    "message": "Geen"
+  },
+  "markTest": {
+    "message": "Test"
+  },
+  "markAcceptance": {
+    "message": "Acceptatie"
+  },
+  "markLive": {
+    "message": "Productie"
+  },
+  "showingOn": {
+    "message": "$p1$ staat aan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingOff": {
+    "message": "Donkere modus staat uit."
+  },
+  "showingOffTheme": {
+    "message": "Donker uit: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingSystem": {
+    "message": "Systeem is licht: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingSystemPlain": {
+    "message": "Systeem is licht: donker wacht."
+  },
+  "noticeOff": {
+    "message": "Donkere modus staat uit."
+  },
+  "turnOn": {
+    "message": "Zet aan"
+  },
+  "noticeSystemLight": {
+    "message": "Je computer staat nu op licht."
+  },
+  "alwaysDark": {
+    "message": "Altijd donker"
+  },
+  "noticeUsedWhenLight": {
+    "message": "Voor als je computer licht is."
+  },
+  "noticeUsedWhenOff": {
+    "message": "Voor als donker uit staat."
+  },
+  "turnDarkOff": {
+    "message": "Zet donker uit"
+  },
+  "openSite": {
+    "message": "Open je TOPdesk-site om die hier te beheren."
+  },
+  "allowAccess": {
+    "message": "Toegang toestaan"
+  },
+  "removeDomain": {
+    "message": "Dit domein verwijderen"
+  },
+  "enableDomain": {
+    "message": "Inschakelen op dit domein"
+  },
+  "worksHere": {
+    "message": "Werkt hier vanzelf."
+  },
+  "accessOff": {
+    "message": "Toegang tot TOPdesk-sites staat uit."
+  },
+  "siteOn": {
+    "message": "Aan voor deze site."
+  },
+  "siteOff": {
+    "message": "Hier niet aan. Voeg alleen TOPdesk-sites toe."
+  },
+  "accessError": {
+    "message": "Toegang wijzigen is niet gelukt: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "themeAbout": {
+    "message": "$p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "theme_original": {
+    "message": "TOPdesk"
+  },
+  "about_original": {
+    "message": "Originele kleuren"
+  },
+  "theme_slate": {
+    "message": "Slate Dark"
+  },
+  "about_slate": {
+    "message": "Standaard"
+  },
+  "theme_charcoal": {
+    "message": "Dimmed Charcoal"
+  },
+  "about_charcoal": {
+    "message": "Zachter contrast"
+  },
+  "theme_midnight": {
+    "message": "Midnight"
+  },
+  "about_midnight": {
+    "message": "Zwart, voor OLED"
+  },
+  "theme_nord": {
+    "message": "Nordic Frost"
+  },
+  "about_nord": {
+    "message": "Koel blauwgrijs"
+  },
+  "theme_espresso": {
+    "message": "Warm Espresso"
+  },
+  "about_espresso": {
+    "message": "Amberkleurig accent"
+  },
+  "theme_forest": {
+    "message": "Deep Forest"
+  },
+  "about_forest": {
+    "message": "Dennengroen en mint"
+  },
+  "theme_plum": {
+    "message": "Royal Plum"
+  },
+  "about_plum": {
+    "message": "Lavendelaccent"
+  },
+  "theme_high_contrast": {
+    "message": "Hoog contrast"
+  },
+  "about_high_contrast": {
+    "message": "Maximaal leesbaar"
+  },
+  "theme_light_paper": {
+    "message": "Warm Paper"
+  },
+  "about_light_paper": {
+    "message": "Crème en amber"
+  },
+  "theme_light_grey": {
+    "message": "Soft Grey"
+  },
+  "about_light_grey": {
+    "message": "Minder fel"
+  },
+  "theme_light_mist": {
+    "message": "Nordic Mist"
+  },
+  "about_light_mist": {
+    "message": "Koel blauwgrijs"
+  },
+  "theme_light_sage": {
+    "message": "Garden Sage"
+  },
+  "about_light_sage": {
+    "message": "Zachtgroen"
+  },
+  "theme_light_rose": {
+    "message": "Dusty Rose"
+  },
+  "about_light_rose": {
+    "message": "Roze en bessenrood"
+  },
+  "theme_light_lavender": {
+    "message": "Lavender"
+  },
+  "about_light_lavender": {
+    "message": "Violet accent"
+  },
+  "theme_light_contrast": {
+    "message": "Hoog contrast"
+  },
+  "about_light_contrast": {
+    "message": "Zwart op wit"
+  }
+}

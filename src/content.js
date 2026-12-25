@@ -61,12 +61,28 @@
   let look = false; // the new look
   let flushScheduled = false;
   let sweepTimer = 0;
+  let printing = false;
+
+  // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
+  // Without the attribute every translated colour falls back to the original. Declared here
+  // because a rewritten document needs the same listeners again.
+  function setPrinting(next) {
+    printing = next;
+    mark();
+    for (const style of shadows.values()) style.textContent = shadowCss();
+  }
+  const beforePrint = () => setPrinting(true);
+  const afterPrint = () => setPrinting(false);
+  function watchPrinting() {
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+  }
 
   // Puts everything the stylesheets key on onto <html>.
   function mark() {
     if (window !== window.top) root.dataset.tdmFrame = ''; // see base.css
     if (location.pathname.includes('/tas/public/ssp')) root.dataset.tdmSsp = ''; // see ssp.css
-    if (theme) root.dataset.tdm = theme;
+    if (theme && !printing) root.dataset.tdm = theme;
     else delete root.dataset.tdm;
     if (look) root.dataset.tdmUi = '';
     else delete root.dataset.tdmUi;
@@ -86,7 +102,7 @@
     else stop();
   }
 
-  const shadowCss = () => (theme && !theme.startsWith('light-') ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
+  const shadowCss = () => (theme && !printing && !theme.startsWith('light-') ? SHADOW_CSS : '') + (look ? SHADOW_UI_CSS : '');
 
   function apply() {
     if (!settings) return;
@@ -123,7 +139,10 @@
     if (theme) TDM.element(el);
     const tag = el.localName;
     if (tag === 'img' || (tag === 'input' && el.type === 'image')) {
-      if (theme) TDM.icon(el);
+      if (theme) {
+        TDM.icon(el);
+        TDM.chart(el);
+      }
     } else if (el.shadowRoot) adopt(el.shadowRoot);
     else if (tag.includes('-') && !el.matches(':defined')) pending.set(el, 0);
   }
@@ -137,7 +156,10 @@
     if (!theme) return;
     const el = event.target;
     if (el.localName === 'link') recolorSheets(el.getRootNode());
-    else if (el.localName === 'img' || el.type === 'image') TDM.icon(el);
+    else if (el.localName === 'img' || el.type === 'image') {
+      TDM.icon(el);
+      if (el.localName === 'img') TDM.chart(el);
+    }
   }
 
   function watch(scope) {
@@ -212,6 +234,7 @@
     flushScheduled = false;
     mark();
     document.addEventListener('load', onLoad, true);
+    watchPrinting();
     queue(root);
   }
 
@@ -288,4 +311,6 @@
   });
 
   darkQuery.addEventListener('change', apply);
+
+  watchPrinting();
 })();

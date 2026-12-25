@@ -1,0 +1,261 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "extDescription": {
+    "message": "Accessible dark and light themes for TOPdesk, plus an optional new look (beta). Unofficial, not affiliated with TOPdesk."
+  },
+  "commandToggle": {
+    "message": "Turn dark mode on or off"
+  },
+  "darkMode": {
+    "message": "Dark mode"
+  },
+  "shortcutTitle": {
+    "message": "Keyboard shortcut"
+  },
+  "themesToChoose": {
+    "message": "Themes to choose from"
+  },
+  "darkThemes": {
+    "message": "Dark themes"
+  },
+  "lightThemes": {
+    "message": "Light themes"
+  },
+  "darkTheme": {
+    "message": "Dark theme"
+  },
+  "lightTheme": {
+    "message": "Light theme"
+  },
+  "followSystem": {
+    "message": "Follow system theme"
+  },
+  "followHelp": {
+    "message": "Dark only when your computer is dark"
+  },
+  "newLook": {
+    "message": "New look"
+  },
+  "newLookLabel": {
+    "message": "New look (beta)"
+  },
+  "beta": {
+    "message": "Beta"
+  },
+  "lookHelp": {
+    "message": "A calmer design for lists, cards and menus"
+  },
+  "thisSite": {
+    "message": "This site"
+  },
+  "markAs": {
+    "message": "Mark as"
+  },
+  "markTitle": {
+    "message": "Puts a coloured label on this site, to tell test and live apart"
+  },
+  "markNone": {
+    "message": "None"
+  },
+  "markTest": {
+    "message": "Test"
+  },
+  "markAcceptance": {
+    "message": "Acceptance"
+  },
+  "markLive": {
+    "message": "Live"
+  },
+  "showingOn": {
+    "message": "$p1$ is on.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingOff": {
+    "message": "Dark mode is off."
+  },
+  "showingOffTheme": {
+    "message": "Dark mode off: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingSystem": {
+    "message": "System is light: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingSystemPlain": {
+    "message": "System is light: dark mode waits."
+  },
+  "noticeOff": {
+    "message": "Dark mode is off."
+  },
+  "turnOn": {
+    "message": "Turn on"
+  },
+  "noticeSystemLight": {
+    "message": "Your computer is light right now."
+  },
+  "alwaysDark": {
+    "message": "Always dark"
+  },
+  "noticeUsedWhenLight": {
+    "message": "Used when your computer is light."
+  },
+  "noticeUsedWhenOff": {
+    "message": "Used while dark mode is off."
+  },
+  "turnDarkOff": {
+    "message": "Turn dark off"
+  },
+  "openSite": {
+    "message": "Open your TOPdesk site to manage it from here."
+  },
+  "allowAccess": {
+    "message": "Allow access"
+  },
+  "removeDomain": {
+    "message": "Remove this domain"
+  },
+  "enableDomain": {
+    "message": "Enable on this domain"
+  },
+  "worksHere": {
+    "message": "Works here automatically."
+  },
+  "accessOff": {
+    "message": "Access to TOPdesk sites is turned off."
+  },
+  "siteOn": {
+    "message": "Turned on for this site."
+  },
+  "siteOff": {
+    "message": "Not turned on here. Only add sites that run TOPdesk."
+  },
+  "accessError": {
+    "message": "Could not change access: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "themeAbout": {
+    "message": "$p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "theme_original": {
+    "message": "TOPdesk"
+  },
+  "about_original": {
+    "message": "Original colours"
+  },
+  "theme_slate": {
+    "message": "Slate Dark"
+  },
+  "about_slate": {
+    "message": "Default"
+  },
+  "theme_charcoal": {
+    "message": "Dimmed Charcoal"
+  },
+  "about_charcoal": {
+    "message": "Softer contrast"
+  },
+  "theme_midnight": {
+    "message": "Midnight"
+  },
+  "about_midnight": {
+    "message": "Black, for OLED"
+  },
+  "theme_nord": {
+    "message": "Nordic Frost"
+  },
+  "about_nord": {
+    "message": "Cool blue-grey"
+  },
+  "theme_espresso": {
+    "message": "Warm Espresso"
+  },
+  "about_espresso": {
+    "message": "Amber accent"
+  },
+  "theme_forest": {
+    "message": "Deep Forest"
+  },
+  "about_forest": {
+    "message": "Pine and mint"
+  },
+  "theme_plum": {
+    "message": "Royal Plum"
+  },
+  "about_plum": {
+    "message": "Lavender accent"
+  },
+  "theme_high_contrast": {
+    "message": "High Contrast"
+  },
+  "about_high_contrast": {
+    "message": "Maximum legibility"
+  },
+  "theme_light_paper": {
+    "message": "Warm Paper"
+  },
+  "about_light_paper": {
+    "message": "Cream and amber"
+  },
+  "theme_light_grey": {
+    "message": "Soft Grey"
+  },
+  "about_light_grey": {
+    "message": "Less glare"
+  },
+  "theme_light_mist": {
+    "message": "Nordic Mist"
+  },
+  "about_light_mist": {
+    "message": "Cool blue-grey"
+  },
+  "theme_light_sage": {
+    "message": "Garden Sage"
+  },
+  "about_light_sage": {
+    "message": "Soft green"
+  },
+  "theme_light_rose": {
+    "message": "Dusty Rose"
+  },
+  "about_light_rose": {
+    "message": "Pink and berry"
+  },
+  "theme_light_lavender": {
+    "message": "Lavender"
+  },
+  "about_light_lavender": {
+    "message": "Violet accent"
+  },
+  "theme_light_contrast": {
+    "message": "High Contrast"
+  },
+  "about_light_contrast": {
+    "message": "Black on white"
+  }
+}

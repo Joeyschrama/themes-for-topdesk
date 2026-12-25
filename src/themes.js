@@ -5,21 +5,21 @@
 'use strict';
 
 globalThis.TDM_THEMES = [
-  { id: 'slate', name: 'Slate Dark', description: 'Default' },
-  { id: 'charcoal', name: 'Dimmed Charcoal', description: 'Softer contrast' },
-  { id: 'midnight', name: 'Midnight', description: 'Black, for OLED' },
-  { id: 'nord', name: 'Nordic Frost', description: 'Cool blue-grey' },
-  { id: 'espresso', name: 'Warm Espresso', description: 'Amber accent' },
-  { id: 'forest', name: 'Deep Forest', description: 'Pine and mint' },
-  { id: 'plum', name: 'Royal Plum', description: 'Lavender accent' },
-  { id: 'high-contrast', name: 'High Contrast', description: 'Maximum legibility' },
-  { id: 'light-paper', name: 'Warm Paper', description: 'Cream and amber' },
-  { id: 'light-grey', name: 'Soft Grey', description: 'Less glare' },
-  { id: 'light-mist', name: 'Nordic Mist', description: 'Cool blue-grey' },
-  { id: 'light-sage', name: 'Garden Sage', description: 'Soft green' },
-  { id: 'light-rose', name: 'Dusty Rose', description: 'Pink and berry' },
-  { id: 'light-lavender', name: 'Lavender', description: 'Violet accent' },
-  { id: 'light-contrast', name: 'High Contrast', description: 'Black on white' }
+  { id: 'slate' },
+  { id: 'charcoal' },
+  { id: 'midnight' },
+  { id: 'nord' },
+  { id: 'espresso' },
+  { id: 'forest' },
+  { id: 'plum' },
+  { id: 'high-contrast' },
+  { id: 'light-paper' },
+  { id: 'light-grey' },
+  { id: 'light-mist' },
+  { id: 'light-sage' },
+  { id: 'light-rose' },
+  { id: 'light-lavender' },
+  { id: 'light-contrast' }
 ];
 
 if (typeof module === 'object') module.exports = globalThis.TDM_THEMES;

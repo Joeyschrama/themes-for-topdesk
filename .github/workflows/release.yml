@@ -21,12 +21,13 @@ jobs:
           jq empty manifest.json
           find src tests -name '*.js' -print0 | xargs -0 -n1 node --check
           node tests/recolor.test.js
+          node tests/features.test.js
 
       - name: Package Chromium and Firefox builds
         run: |
           for browser in chromium firefox; do
             mkdir -p "build/$browser" dist
-            cp -r manifest.json src icons LICENSE "build/$browser/"
+            cp -r manifest.json _locales src icons LICENSE "build/$browser/"
           done
           jq 'del(.browser_specific_settings) | del(.background.scripts)' manifest.json > build/chromium/manifest.json
           jq 'del(.background.service_worker) | del(.minimum_chrome_version)' manifest.json > build/firefox/manifest.json

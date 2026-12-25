@@ -28,6 +28,12 @@ Draw the images with `node tools/store-images.js`.
 7. On another `https` site, click **Enable on this domain**, check that it turns dark and stays dark
    after a reload, then click **Remove this domain** and check that it turns back.
 8. Back on `edge://extensions`, there should be no **Errors** button on the extension.
+9. Press **Alt+Shift+D** twice: dark mode goes off and on again.
+10. Under **This site**, set **Mark as** to **Test** and check the label, then set it back to **None**.
+11. Open a report or the dashboard: charts are dark and their colours unchanged.
+12. Open the print preview of an incident while dark mode is on: it uses TOPdesk's own colours.
+   Close it without printing.
+13. With the browser set to Dutch, the popup is in Dutch.
 
 ## Account
 
@@ -62,7 +68,7 @@ Restyle TOPdesk pages: accessible dark and light themes and an optional cleaner 
 **storage**
 
 ```text
-Saves the on/off switch, the chosen dark and light themes, the follow-system setting and the new-look switch.
+Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch and the Test, Acceptance or Live markers of sites.
 ```
 
 **activeTab**
@@ -96,9 +102,13 @@ Calm, readable dark and light themes for TOPdesk, the service desk and ITSM tool
 
 - Eight dark themes, from a soft charcoal to OLED black and high contrast
 - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
-- Switches instantly, or follows your system's light and dark setting
+- Switches instantly, also with Alt+Shift+D, or follows your system's light and dark setting
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
+- Darkens report charts and dashboard sparklines, and keeps their colours as they are
+- Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
+- Prints tickets in TOPdesk's own colours
+- Popup in English and Dutch
 - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
   lists and classic dialogs, with or without the dark theme
@@ -134,7 +144,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off.
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
@@ -142,7 +152,8 @@ The extension only changes pages of TOPdesk, a service management product that n
 The code is plain JavaScript and CSS with no build step. Source: https://github.com/Joeyschrama/topdesk-dark-mode
 ```
 
-## Later: a Dutch listing
+## Dutch listing
 
-Edge only offers listing languages that the package declares in `_locales`, so a Dutch listing needs
-a new version of the extension.
+The package declares Dutch, so **Store listings** also offers **Nederlands**. Paste the Dutch
+description from [store-firefox.md](store-firefox.md#dutch-listing), without the `**` marks, and add
+the same images.

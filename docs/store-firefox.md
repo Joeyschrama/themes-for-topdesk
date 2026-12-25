@@ -30,6 +30,12 @@ reload. Publish a newer release first.
    for permission, open it again. Check that the page is dark, **reload it** and check that it is
    still dark, then click **Remove this domain**.
 9. In `about:debugging`, click **Inspect** on the extension and check the console for errors.
+10. Press **Alt+Shift+D** twice: dark mode goes off and on again.
+11. Under **This site**, set **Mark as** to **Test** and check the label, then set it back to **None**.
+12. Open a report or the dashboard: charts are dark and their colours unchanged.
+13. Open the print preview of an incident while dark mode is on: it uses TOPdesk's own colours.
+   Close it without printing.
+14. With the browser set to Dutch, the popup is in Dutch.
 
 Temporary add-ons disappear when Firefox closes.
 
@@ -59,7 +65,7 @@ Temporary add-ons disappear when Firefox closes.
 **Summary** (250 characters at most)
 
 ```text
-Calm, readable themes for TOPdesk: eight dark, seven light, plus an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
+Calm, readable themes for TOPdesk: eight dark, seven light, Test and Live markers and an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
 ```
 
 **Description**
@@ -70,9 +76,13 @@ optional new look.
 
 - Eight dark themes, from a soft charcoal to OLED black and high contrast
 - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
-- Switches instantly, or follows your system's light and dark setting
+- Switches instantly, also with Alt+Shift+D, or follows your system's light and dark setting
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
+- Darkens report charts and dashboard sparklines, and keeps their colours as they are
+- Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
+- Prints tickets in TOPdesk's own colours
+- Popup in English and Dutch
 - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
   lists and classic dialogs, with or without the dark theme
@@ -91,12 +101,12 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off.
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
 
-Permissions: storage saves the settings; activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
+Permissions: storage saves the settings and the Test, Acceptance or Live markers of sites (on this device only); activeTab lets the popup read the current address; scripting applies the theme on domains the user enables; https://*.topdesk.net/* is TOPdesk's hosted service; the optional http and https access is requested for one hostname at a time, only on a click. No data is collected or sent.
 
 The code is plain JavaScript and CSS with no build step, minification or third-party libraries. Source: https://github.com/Joeyschrama/topdesk-dark-mode
 ```
@@ -104,7 +114,8 @@ The code is plain JavaScript and CSS with no build step, minification or third-p
 **Version notes**
 
 ```text
-Adds seven light themes and "New look" (beta), an optional cleaner design that is off by default.
+Adds seven light themes, the Alt+Shift+D shortcut, Test, Acceptance and Live markers, dark charts,
+normal printing, a Dutch popup and "New look" (beta), an optional design that is off by default.
 ```
 
 ## Dutch listing
@@ -115,7 +126,7 @@ The listing can be translated separately from the extension. If the edit page le
 **Summary**
 
 ```text
-Rustige, goed leesbare thema's voor TOPdesk: acht donkere, zeven lichte en een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
+Rustige thema's voor TOPdesk: acht donkere, zeven lichte, test- en productielabels en een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
 ```
 
 **Description**
@@ -126,9 +137,13 @@ met een optioneel nieuw design.
 
 - Acht donkere thema's, van zacht antraciet tot OLED-zwart en hoog contrast
 - Zeven lichte thema's, van warm papier tot hoog contrast, of de eigen kleuren van TOPdesk
-- Schakelt direct om, of volgt de licht/donker-instelling van je systeem
+- Schakelt direct om, ook met Alt+Shift+D, of volgt de licht/donker-instelling van je systeem
 - Werkt in overzichten, kaarten, menu's, tekstverwerkers en HTML-mail
 - SLA-waarschuwingen, statuskleuren, avatars en foto's blijven herkenbaar
+- Maakt rapportgrafieken en dashboardlijntjes donker en laat hun kleuren zoals ze zijn
+- Markeert een TOPdesk-site als Test, Acceptatie of Productie met een gekleurd label
+- Print meldingen in de eigen kleuren van TOPdesk
+- Pop-up in het Nederlands en Engels
 - Werkt op *.topdesk.net, en op je eigen TOPdesk-domein nadat je dat inschakelt
 - Nieuw design (bèta, standaard uit): een rustiger uiterlijk voor meldingen, assets, menu's,
   keuzelijsten en klassieke vensters, met of zonder donker thema
@@ -136,8 +151,6 @@ met een optioneel nieuw design.
 Geen account, geen tracking, geen dataverzameling. Open source onder de MIT-licentie.
 
 De stijlen voor de Selfserviceportal zijn inbegrepen, maar nog niet op een live portal getest.
-
-De extensie zelf is Engelstalig.
 
 Dit is een onofficieel communityproject, niet verbonden aan of goedgekeurd door TOPdesk.
 ```
