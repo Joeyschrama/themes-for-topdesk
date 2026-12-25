@@ -8,20 +8,39 @@ const LIGHT = [{ id: '', name: 'TOPdesk', description: 'Original colours' }, ...
 const $ = (id) => document.getElementById(id);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
+const span = (className) => Object.assign(document.createElement('span'), { className });
+
 function themeCard(group, { id, name, description }) {
   const radio = Object.assign(document.createElement('input'), { type: 'radio', name: group, value: id });
-  const swatch = document.createElement('span');
-  swatch.className = 'swatch';
-  swatch.setAttribute('aria-hidden', 'true');
+  radio.setAttribute('aria-label', name);
+  const preview = span('preview');
+  preview.setAttribute('aria-hidden', 'true');
+  preview.append(...['menu', 'card', 'title', 'line', 'button'].map((part) => Object.assign(document.createElement('i'), { className: part })));
   if (id) {
-    swatch.dataset.tdm = id; // tokens.css fills in this preset's colours
-    swatch.dataset.tdmSwatch = '';
-  }
-  const text = document.createElement('span');
-  text.append(name, Object.assign(document.createElement('small'), { textContent: description }));
+    preview.dataset.tdm = id; // tokens.css fills in this preset's colours
+    preview.dataset.tdmSwatch = '';
+  } else preview.dataset.original = '';
+  // Read by screen readers after the name; sighted users see it in the line under the tiles.
+  const about = Object.assign(span('visually-hidden'), { id: `about-${id || 'original'}`, textContent: description });
+  radio.setAttribute('aria-describedby', about.id);
   const card = document.createElement('label');
-  card.append(radio, swatch, text);
+  card.title = description;
+  card.append(radio, preview, Object.assign(span('name'), { textContent: name }), about);
   return card;
+}
+
+// Dresses the popup in a preset ('' = TOPdesk's own colours). Remembered, so the next
+// opening does not flash in other colours while the settings load.
+function wear(id) {
+  if (id) {
+    document.body.dataset.tdm = id;
+    document.body.dataset.tdmSwatch = '';
+  } else {
+    delete document.body.dataset.tdm;
+    delete document.body.dataset.tdmSwatch;
+  }
+  document.documentElement.classList.toggle('dark', Boolean(id) && !id.startsWith('light-'));
+  localStorage.setItem('tdm-popup', id);
 }
 
 async function initSettings() {
@@ -32,33 +51,71 @@ async function initSettings() {
   $('lightThemes').append(...LIGHT.map((theme) => themeCard('lightTheme', theme)));
   const showsDark = () => settings.enabled && (!settings.followSystem || systemDark.matches);
 
+  // Why the themes in view are not the ones on screen, and the one switch that changes that.
+  const notice = () => {
+    if ($('darkGroup').checked) {
+      if (showsDark()) return null;
+      if (!settings.enabled) return ['Dark mode is off.', 'Turn on', 'enabled', true];
+      return ['Your computer is light right now.', 'Always dark', 'followSystem', false];
+    }
+    if (!showsDark()) return null;
+    return settings.followSystem
+      ? ['Used when your computer is light.', 'Turn dark off', 'enabled', false]
+      : ['Used while dark mode is off.', 'Turn dark off', 'enabled', false];
+  };
+
   const update = () => {
+    const dark = showsDark();
+    const theme = (dark ? DARK : LIGHT).find(({ id }) => id === (dark ? settings.theme : settings.lightTheme));
+    wear(theme.id);
+    if (!settings.enabled) $('showing').textContent = theme.id ? `Dark mode is off. Showing ${theme.name}.` : 'Dark mode is off.';
+    else if (!dark) $('showing').textContent = theme.id ? `Following your computer: ${theme.name}.` : 'Following your computer: light.';
+    else $('showing').textContent = `${theme.name} is on.`;
+
     $('themes').hidden = !$('darkGroup').checked;
     $('lightThemes').hidden = $('darkGroup').checked;
-    $('followSystem').disabled = $('themes').disabled = !settings.enabled;
-    $('lightThemes').disabled = settings.enabled && !settings.followSystem; // it would never show
-    $('lightHint').hidden = $('lightThemes').hidden || !$('lightThemes').disabled;
-    $('hint').hidden = !(settings.enabled && settings.followSystem && !systemDark.matches);
+    $('followSystem').disabled = !settings.enabled;
+
+    const picked = $('darkGroup').checked
+      ? DARK.find(({ id }) => id === settings.theme)
+      : LIGHT.find(({ id }) => id === settings.lightTheme);
+    $('about').textContent = `${picked.name}: ${picked.description}`;
+
+    const [text, label] = notice() || [];
+    $('notice').hidden = !text;
+    $('noticeText').textContent = text || '';
+    $('noticeButton').textContent = label || '';
   };
   const save = (key, value) => {
     settings[key] = value;
     update();
     chrome.storage.sync.set({ [key]: value });
   };
-  for (const id of ['enabled', 'followSystem', 'redesign']) {
-    $(id).checked = settings[id];
-    $(id).addEventListener('change', (event) => save(id, event.target.checked));
-  }
-  for (const radio of document.querySelectorAll('fieldset input')) {
-    radio.checked = radio.value === settings[radio.name];
-    radio.addEventListener('change', () => save(radio.name, radio.value));
-  }
   // Show the themes that apply now, also after flipping a switch.
   const showGroup = () => {
     $(showsDark() ? 'darkGroup' : 'lightGroup').checked = true;
     update();
   };
-  for (const id of ['enabled', 'followSystem']) $(id).addEventListener('change', showGroup);
+
+  for (const id of ['enabled', 'followSystem', 'redesign']) {
+    $(id).checked = settings[id];
+    $(id).addEventListener('change', (event) => {
+      save(id, event.target.checked);
+      if (id !== 'redesign') showGroup();
+    });
+  }
+  for (const radio of document.querySelectorAll('fieldset input')) {
+    radio.checked = radio.value === settings[radio.name];
+    radio.addEventListener('change', () => save(radio.name, radio.value));
+  }
+  $('noticeButton').addEventListener('click', () => {
+    const [, , key, value] = notice();
+    $(key).checked = value;
+    save(key, value);
+    // The button goes away with the notice: leave keyboard users on the chosen theme.
+    update();
+    document.querySelector('fieldset:not([hidden]) input:checked').focus();
+  });
   for (const id of ['darkGroup', 'lightGroup']) $(id).addEventListener('change', update);
   systemDark.addEventListener('change', showGroup);
   showGroup();
@@ -73,10 +130,10 @@ async function initDomain() {
 
   const button = $('domainButton');
   if (!url || !/^https?:$/.test(url.protocol)) {
-    $('status').textContent = 'Open your TOPdesk site to manage it here.';
+    $('status').textContent = 'Open your TOPdesk site to manage it from here.';
     return;
   }
-  $('host').textContent = url.hostname;
+  $('host').textContent = $('host').title = url.hostname;
 
   // Firefox lets users turn off access even to the built-in domain.
   const builtIn = url.protocol === 'https:' && /(^|\.)topdesk\.net$/.test(url.hostname);
@@ -84,15 +141,16 @@ async function initDomain() {
   let granted = await chrome.permissions.contains(own);
 
   const render = () => {
+    document.querySelector('footer').dataset.state = granted ? 'on' : 'off';
     button.hidden = builtIn && granted;
     button.textContent = builtIn ? 'Allow access' : granted ? 'Remove this domain' : 'Enable on this domain';
     button.className = granted ? 'secondary' : '';
     if (builtIn) {
-      $('status').textContent = granted ? 'Active by default.' : 'Access to TOPdesk sites is turned off.';
+      $('status').textContent = granted ? 'Works on this site automatically.' : 'Access to TOPdesk sites is turned off.';
     } else {
       $('status').textContent = granted
-        ? 'Enabled on this custom domain.'
-        : 'Not enabled. Only add sites that run TOPdesk.';
+        ? 'Turned on for this site.'
+        : 'Not turned on here. Only add sites that run TOPdesk.';
     }
   };
 
@@ -113,5 +171,6 @@ async function initDomain() {
   render();
 }
 
+wear(localStorage.getItem('tdm-popup') ?? (systemDark.matches ? DEFAULTS.theme : ''));
 initSettings();
 initDomain();

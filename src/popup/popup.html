@@ -9,41 +9,47 @@
 </head>
 <body>
   <header>
-    <img src="../../icons/icon32.png" alt="" width="28" height="28">
-    <h1>Dark Mode for TOPdesk</h1>
+    <img src="../../icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Dark Mode for TOPdesk</h1>
+      <p id="showing" role="status"></p>
+    </div>
+    <input type="checkbox" role="switch" id="enabled" aria-label="Dark mode">
   </header>
 
-  <label class="row">
-    <span>Enable dark mode</span>
-    <input type="checkbox" role="switch" id="enabled">
-  </label>
+  <main>
+    <div id="groups" role="radiogroup" aria-label="Themes to choose from">
+      <label><input type="radio" name="group" id="darkGroup"><span>Dark themes</span></label>
+      <label><input type="radio" name="group" id="lightGroup"><span>Light themes</span></label>
+    </div>
+    <fieldset id="themes" aria-label="Dark theme"></fieldset>
+    <fieldset id="lightThemes" aria-label="Light theme"></fieldset>
+    <p id="about" aria-hidden="true"></p>
+    <div id="notice" hidden>
+      <p id="noticeText"></p>
+      <button type="button" id="noticeButton"></button>
+    </div>
 
-  <label class="row">
-    <span>Follow system theme<small>Dark only when your OS is dark</small></span>
-    <input type="checkbox" role="switch" id="followSystem">
-  </label>
+    <div class="settings">
+      <label>
+        <span>Follow system theme<small id="followHelp">Dark only when your computer is dark</small></span>
+        <input type="checkbox" role="switch" id="followSystem" aria-label="Follow system theme" aria-describedby="followHelp">
+      </label>
+      <label>
+        <span>New look <em>Beta</em><small id="lookHelp">A calmer design for lists, cards and menus</small></span>
+        <input type="checkbox" role="switch" id="redesign" aria-label="New look (beta)" aria-describedby="lookHelp">
+      </label>
+    </div>
+  </main>
 
-  <p id="hint" hidden>Your system uses a light theme, so pages stay light.</p>
-
-  <div id="groups" role="radiogroup" aria-label="Themes to choose from">
-    <label><input type="radio" name="group" id="darkGroup">Dark themes</label>
-    <label><input type="radio" name="group" id="lightGroup">Light themes</label>
-  </div>
-  <fieldset id="themes" aria-label="Dark theme"></fieldset>
-  <fieldset id="lightThemes" aria-label="Light theme"></fieldset>
-  <p id="lightHint" hidden>Turn dark mode off, or follow your system, to use a light theme.</p>
-
-  <label class="row">
-    <span>New look<small>Beta: restyles lists, cards and menus</small></span>
-    <input type="checkbox" role="switch" id="redesign">
-  </label>
-
-  <section aria-labelledby="domain-heading">
-    <h2 id="domain-heading">This site</h2>
-    <p id="host"></p>
-    <p id="status" role="status"></p>
+  <footer aria-labelledby="domain-heading">
+    <h2 id="domain-heading" class="visually-hidden">This site</h2>
+    <div>
+      <p id="host"></p>
+      <p id="status" role="status"></p>
+    </div>
     <button type="button" id="domainButton" hidden></button>
-  </section>
+  </footer>
 
   <script src="../themes.js"></script>
   <script src="popup.js"></script>
