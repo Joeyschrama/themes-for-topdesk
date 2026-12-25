@@ -9,7 +9,7 @@ globalThis.TDM_THEMES = [
   { id: 'charcoal', name: 'Dimmed Charcoal', description: 'Softer contrast' },
   { id: 'midnight', name: 'Midnight', description: 'Black, for OLED' },
   { id: 'nord', name: 'Nordic Frost', description: 'Cool blue-grey' },
-  { id: 'espresso', name: 'Warm Espresso', description: 'Warm, amber accent' },
+  { id: 'espresso', name: 'Warm Espresso', description: 'Amber accent' },
   { id: 'forest', name: 'Deep Forest', description: 'Pine and mint' },
   { id: 'plum', name: 'Royal Plum', description: 'Lavender accent' },
   { id: 'high-contrast', name: 'High Contrast', description: 'Maximum legibility' }

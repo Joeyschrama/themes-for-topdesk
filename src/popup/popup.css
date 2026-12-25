@@ -13,7 +13,7 @@
 body {
   width: 320px;
   margin: 0;
-  padding: 14px;
+  padding: 12px;
   background: var(--bg);
   color: var(--text);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -23,7 +23,7 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 h1 {
@@ -55,11 +55,11 @@ label {
 
 .row {
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 input[role="switch"] {
@@ -112,7 +112,7 @@ fieldset:disabled {
 
 fieldset {
   border: 0;
-  margin: 14px 0;
+  margin: 10px 0;
   padding: 0;
   min-width: 0;
 }
@@ -131,7 +131,7 @@ fieldset label {
   position: relative;
   align-items: flex-start;
   gap: 8px;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
@@ -171,7 +171,7 @@ fieldset input {
 }
 
 section {
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 
