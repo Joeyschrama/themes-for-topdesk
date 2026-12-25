@@ -6,7 +6,7 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 
 | What | File |
 |------|------|
-| Package | `themes-for-topdesk-v<version>-chromium.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
+| Package | `themes-for-topdesk-v<version>-chromium.zip` from the [latest GitHub release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) |
 | Extension logo, 300x300 | `screenshots/store/edge-logo-300.png` |
 | Small promo tile, 440x280 | `screenshots/store/promo-tile-440x280.png` |
 | Large promo tile, 1400x560 | `screenshots/store/edge-promo-1400x560.png` |
@@ -58,8 +58,8 @@ is public.
 ### Properties
 
 - Category: **Accessibility** (or **Productivity** if that is not offered)
-- Website: `https://github.com/Joeyschrama/topdesk-dark-mode`
-- Support contact: `https://github.com/Joeyschrama/topdesk-dark-mode/issues`
+- Website: `https://github.com/Joeyschrama/themes-for-topdesk`
+- Support contact: `https://github.com/Joeyschrama/themes-for-topdesk/issues`
 - Mature content: leave unticked
 
 ### Privacy
@@ -96,7 +96,7 @@ TOPdesk's hosted service runs on *.topdesk.net, and the theme restyles those pag
 
 - Remote code: **No**
 - Data usage: tick no data types, tick all certifications
-- Privacy policy URL: `https://github.com/Joeyschrama/topdesk-dark-mode/blob/main/PRIVACY.md`
+- Privacy policy URL: `https://github.com/Joeyschrama/themes-for-topdesk/blob/main/PRIVACY.md`
 
 ### Store listing (English)
 
@@ -158,7 +158,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
 
-The code is plain JavaScript and CSS with no build step. Source: https://github.com/Joeyschrama/topdesk-dark-mode
+The code is plain JavaScript and CSS with no build step. Source: https://github.com/Joeyschrama/themes-for-topdesk
 ```
 
 ## Dutch listing

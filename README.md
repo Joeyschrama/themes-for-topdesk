@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Joeyschrama/topdesk-dark-mode/actions/workflows/ci.yml"><img src="https://github.com/Joeyschrama/topdesk-dark-mode/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/manifest-v3-4c9aff" alt="Manifest V3">
   <img src="https://img.shields.io/badge/build%20step-none-3fb950" alt="No build step">
@@ -29,12 +29,12 @@
 ## Before and after
 
 <p align="center">
-  <a href="https://joeyschrama.github.io/topdesk-dark-mode/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
-  <br><strong><a href="https://joeyschrama.github.io/topdesk-dark-mode/">Try the interactive slider, with or without the New look</a></strong>
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
+  <br><strong><a href="https://joeyschrama.github.io/themes-for-topdesk/">Try the interactive slider, with or without the New look</a></strong>
 </p>
 
 <p align="center">
-  <a href="https://joeyschrama.github.io/topdesk-dark-mode/"><img src="docs/images/before-after-list.png" alt="An incident list, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-list.png" alt="An incident list, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
   <br><sub>Right side: Slate Dark with the New look (beta)</sub>
 </p>
 
@@ -155,11 +155,11 @@ are. Choose **TOPdesk** to keep the original colours.
 | Brave | 122 or newer | Expected to work, not tested yet |
 | Firefox | 140 or newer | Checked on a test page, not yet on a live TOPdesk |
 
-Download the latest zip from [Releases](https://github.com/Joeyschrama/topdesk-dark-mode/releases)
+Download the latest zip from [Releases](https://github.com/Joeyschrama/themes-for-topdesk/releases)
 and unzip it, or clone the repository:
 
 ```sh
-git clone https://github.com/Joeyschrama/topdesk-dark-mode.git
+git clone https://github.com/Joeyschrama/themes-for-topdesk.git
 ```
 
 ### Chrome, Edge and Brave
@@ -253,7 +253,7 @@ system uses a light theme.
 tab.
 
 **A light box or unreadable text somewhere.** Please
-[open an issue](https://github.com/Joeyschrama/topdesk-dark-mode/issues). Leave out real data: no
+[open an issue](https://github.com/Joeyschrama/themes-for-topdesk/issues). Leave out real data: no
 company names, ticket text or screenshots of production systems.
 
 ## Known limitations

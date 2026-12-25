@@ -40,4 +40,4 @@ moment. Otherwise it stays until you clear that site's data.
 
 ## Contact
 
-Questions: open an issue at <https://github.com/Joeyschrama/topdesk-dark-mode/issues>.
+Questions: open an issue at <https://github.com/Joeyschrama/themes-for-topdesk/issues>.
