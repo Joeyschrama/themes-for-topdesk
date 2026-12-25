@@ -388,6 +388,11 @@
   border-color: var(--ui-accent) !important;
 }
 
+/* While its menu is open TOPdesk makes the label white, for a blue fill that the rule above replaces */
+:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"][mstyles~="toolbar_menu_opened"] > [mtype="label"] {
+  color: var(--ui-ink) !important;
+}
+
 :root[data-tdm-ui] [role="menuitem"][handle="dataSave"]:not([disabled]) {
   border-color: var(--ui-accent) !important;
   background-color: var(--ui-accent) !important;
