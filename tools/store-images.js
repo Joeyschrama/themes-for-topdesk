@@ -60,17 +60,31 @@ const capture = (file, title, text) =>
 
 // The popup as it looks with the given settings, as an image
 async function popup(browser, settings) {
-  const context = await browser.newContext({ viewport: { width: 344, height: 600 }, deviceScaleFactor: 2 });
-  await context.addInitScript((stored) => {
+  const context = await browser.newContext({ viewport: { width: 340, height: 600 }, deviceScaleFactor: 2, colorScheme: 'dark' });
+  const messages = require('../_locales/en/messages.json');
+  await context.addInitScript(([stored, words]) => {
     window.chrome = {
-      storage: { sync: { get: async (defaults) => ({ ...defaults, ...stored }), set: async () => {} } },
+      i18n: {
+        getMessage: (key, values = []) => {
+          const entry = words[key];
+          if (!entry) return '';
+          const named = (name) => entry.placeholders[name.toLowerCase()].content;
+          return entry.message.replace(/\$(\w+)\$/g, (_, name) => named(name)).replace(/\$(\d)/g, (_, n) => values[n - 1] ?? '');
+        }
+      },
+      storage: {
+        sync: { get: async (defaults) => ({ ...defaults, ...stored }), set: async () => {} },
+        local: { get: async (defaults) => defaults, set: async () => {} }
+      },
+      commands: { getAll: async () => [{ name: 'toggle-dark-mode', shortcut: 'Alt+Shift+D' }] },
       tabs: { query: async () => [{ url: 'https://example.topdesk.net/tas/secure/' }] },
       permissions: { contains: async () => true }
     };
-  }, settings);
+  }, [settings, messages]);
   const tab = await context.newPage();
   await tab.goto(pathToFileURL(path.join(ROOT, 'src/popup/popup.html')).href);
-  await tab.waitForSelector('#themes input', { state: 'attached' });
+  await tab.waitForSelector('footer[data-state]');
+  await tab.evaluate(() => document.fonts.ready);
   const png = await tab.locator('body').screenshot();
   await context.close();
   return `data:image/png;base64,${png.toString('base64')}`;
@@ -81,7 +95,7 @@ async function popupShot(browser) {
   if (light) popups.push(await popup(browser, { enabled: false, lightTheme: themes[dark].id }));
   const css = `${SHOT}
     .popups { position: absolute; left: 0; right: 0; top: 160px; bottom: 44px; display: flex; justify-content: center; gap: 72px; }
-    .popups img { height: 100%; border: 1px solid #38445a; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
+    .popups img { align-self: center; max-height: 100%; border: 1px solid #38445a; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
   `;
   return page(1280, 800, css, `${header(themeLine, 'Pick one from the toolbar. It applies at once, in every open tab.')}
     <div class="popups">${popups.map((src) => `<img src="${src}">`).join('')}</div>`);
