@@ -1,6 +1,6 @@
-# Privacy policy: Dark Mode for TOPdesk
+# Privacy policy: Themes for TOPdesk
 
-Dark Mode for TOPdesk does not collect, sell or share any data.
+Themes for TOPdesk does not collect, sell or share any data.
 
 ## What the extension reads
 

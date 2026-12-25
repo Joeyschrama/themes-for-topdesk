@@ -71,7 +71,7 @@ $('export').addEventListener('click', async () => {
   const file = new Blob([JSON.stringify(TDM_BACKUP.create(synced, marks, siteThemes), null, 2)], { type: 'application/json' });
   const link = Object.assign(document.createElement('a'), {
     href: URL.createObjectURL(file),
-    download: 'topdesk-dark-mode-settings.json'
+    download: 'themes-for-topdesk-settings.json'
   });
   document.body.append(link); // Firefox only follows links that are on the page
   link.click();

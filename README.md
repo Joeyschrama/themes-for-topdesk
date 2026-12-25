@@ -2,10 +2,10 @@
   <img src="icons/icon128.png" width="96" height="96" alt="">
 </p>
 
-<h1 align="center">Dark Mode for TOPdesk</h1>
+<h1 align="center">Themes for TOPdesk</h1>
 
 <p align="center">
-  A calm, readable dark theme for <a href="https://www.topdesk.com/">TOPdesk</a>, with eight dark presets, seven light ones and an optional new look (beta).<br>
+  Dark mode, light themes and more for <a href="https://www.topdesk.com/">TOPdesk</a>: eight dark presets, seven light ones and an optional new look (beta).<br>
   Plain JavaScript and CSS. No dependencies, no build step, no data collection.
 </p>
 

@@ -3,7 +3,7 @@
     "message": "nl"
   },
   "extDescription": {
-    "message": "Donkere en lichte thema's voor TOPdesk, met een optioneel nieuw uiterlijk (bèta). Onofficieel, niet verbonden aan TOPdesk."
+    "message": "Donkere modus, lichte thema's en meer voor TOPdesk, met optioneel nieuw design (bèta). Onofficieel, niet verbonden aan TOPdesk."
   },
   "commandToggle": {
     "message": "Donkere modus aan of uit"
@@ -271,7 +271,7 @@
     "message": "Accentkleur, schema en back-up"
   },
   "settingsPage": {
-    "message": "Dark Mode for TOPdesk: instellingen"
+    "message": "Themes for TOPdesk: instellingen"
   },
   "noticeSchedule": {
     "message": "Volgens je schema donker vanaf $p1$.",

@@ -141,8 +141,8 @@ function tile(width, height, scale) {
     .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: ${8 * scale}px; max-width: ${dark * 30 * scale}px; margin-top: ${8 * scale}px; }
     i { background-origin: border-box !important; width: ${22 * scale}px; height: ${22 * scale}px; border-radius: 50%; border: ${scale}px solid rgba(255, 255, 255, 0.28); }
   `;
-  return page(width, height, css, `<div class="title"><img src="${icon}"><h1>Dark Mode for TOPdesk</h1></div>
-    <p>${themeLine}. Unofficial.</p><div class="swatches">${swatches()}</div>`);
+  return page(width, height, css, `<div class="title"><img src="${icon}"><h1>Themes for TOPdesk</h1></div>
+    <p>Dark mode, light themes and more. Unofficial.</p><div class="swatches">${swatches()}</div>`);
 }
 
 // node tools/store-images.js --readme also redraws the popup and settings pictures of the README

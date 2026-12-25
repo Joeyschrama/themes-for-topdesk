@@ -6,7 +6,7 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 
 | What | File |
 |------|------|
-| Package | `topdesk-dark-mode-v<version>-chromium.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
+| Package | `themes-for-topdesk-v<version>-chromium.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
 | Extension logo, 300x300 | `screenshots/store/edge-logo-300.png` |
 | Small promo tile, 440x280 | `screenshots/store/promo-tile-440x280.png` |
 | Large promo tile, 1400x560 | `screenshots/store/edge-promo-1400x560.png` |
@@ -103,7 +103,7 @@ TOPdesk's hosted service runs on *.topdesk.net, and the theme restyles those pag
 **Description**
 
 ```text
-Calm, readable dark and light themes for TOPdesk, the service desk and ITSM tool, with an optional new look.
+Dark mode, light themes and more for TOPdesk, the service desk and ITSM tool: calm, readable colours, with an optional new look.
 
 - Eight dark themes, from a soft charcoal to OLED black and high contrast
 - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours

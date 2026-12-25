@@ -3,7 +3,7 @@
     "message": "en"
   },
   "extDescription": {
-    "message": "Accessible dark and light themes for TOPdesk, plus an optional new look (beta). Unofficial, not affiliated with TOPdesk."
+    "message": "Dark mode, light themes and more for TOPdesk, plus an optional new look (beta). Unofficial, not affiliated with TOPdesk."
   },
   "commandToggle": {
     "message": "Turn dark mode on or off"
@@ -271,7 +271,7 @@
     "message": "Accent colour, schedule and backup"
   },
   "settingsPage": {
-    "message": "Dark Mode for TOPdesk: settings"
+    "message": "Themes for TOPdesk: settings"
   },
   "noticeSchedule": {
     "message": "Dark from $p1$ on your schedule.",
