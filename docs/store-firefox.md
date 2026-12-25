@@ -36,6 +36,11 @@ reload. Publish a newer release first.
 13. Open the print preview of an incident while dark mode is on: it uses TOPdesk's own colours.
    Close it without printing.
 14. With the browser set to Dutch, the popup is in Dutch.
+15. Open the settings page with the button at the top of the popup. Turn on **Your own accent colour**,
+   move the slider and check a TOPdesk tab, then turn it off.
+16. Turn on **Dark on a schedule** with times around now and check that TOPdesk follows, then turn it off.
+17. Click **Export settings**, then **Import settings** with that file.
+18. In the popup, turn on **Own theme for this site**, pick another theme, then turn it off again.
 
 Temporary add-ons disappear when Firefox closes.
 
@@ -80,9 +85,13 @@ optional new look.
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
 - Darkens report charts and dashboard sparklines, and keeps their colours as they are
+- Your own accent colour, readable in every theme
+- A day and night schedule that switches between your light and dark theme
+- Its own theme for a TOPdesk site, if you like
+- Export your settings to a file and import them again
 - Marks a TOPdesk site as Test, Acceptance or Live with a coloured label
 - Prints tickets in TOPdesk's own colours
-- Popup in English and Dutch
+- Popup and settings page in English and Dutch
 - Works on *.topdesk.net, and on your own TOPdesk domain after you enable it
 - New look (beta, off by default): a cleaner design for incidents, assets, menus, drop-down
   lists and classic dialogs, with or without the dark theme
@@ -101,7 +110,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme. Alt+Shift+D also turns dark mode on and off. The button at the top of the popup opens the settings page (accent colour, schedule, export and import).
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
@@ -114,8 +123,9 @@ The code is plain JavaScript and CSS with no build step, minification or third-p
 **Version notes**
 
 ```text
-Adds seven light themes, the Alt+Shift+D shortcut, Test, Acceptance and Live markers, dark charts,
-normal printing, a Dutch popup and "New look" (beta), an optional design that is off by default.
+Adds seven light themes, a theme per site, your own accent colour, a day and night schedule, settings
+export and import, better contrast in all themes, the Alt+Shift+D shortcut, Test, Acceptance and Live
+markers, dark charts, normal printing, Dutch, and "New look" (beta), which is off by default.
 ```
 
 ## Dutch listing
@@ -141,9 +151,13 @@ met een optioneel nieuw design.
 - Werkt in overzichten, kaarten, menu's, tekstverwerkers en HTML-mail
 - SLA-waarschuwingen, statuskleuren, avatars en foto's blijven herkenbaar
 - Maakt rapportgrafieken en dashboardlijntjes donker en laat hun kleuren zoals ze zijn
+- Een eigen accentkleur, leesbaar in elk thema
+- Een dag- en nachtschema dat wisselt tussen je lichte en donkere thema
+- Als je wilt een eigen thema voor een TOPdesk-site
+- Zet je instellingen in een bestand en lees ze weer in
 - Markeert een TOPdesk-site als Test, Acceptatie of Productie met een gekleurd label
 - Print meldingen in de eigen kleuren van TOPdesk
-- Pop-up in het Nederlands en Engels
+- Pop-up en instellingenpagina in het Nederlands en Engels
 - Werkt op *.topdesk.net, en op je eigen TOPdesk-domein nadat je dat inschakelt
 - Nieuw design (bèta, standaard uit): een rustiger uiterlijk voor meldingen, assets, menu's,
   keuzelijsten en klassieke vensters, met of zonder donker thema
