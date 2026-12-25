@@ -121,10 +121,12 @@ delete globalThis.Image;
 
 // Which granted origins need the dynamic content script
 globalThis.chrome = {
-  runtime: { getManifest: () => ({ content_scripts: [{}] }), onInstalled: { addListener() {} }, onStartup: { addListener() {} } },
+  runtime: { getManifest: () => ({ content_scripts: [{ css: [], js: [] }] }), onInstalled: { addListener() {} }, onStartup: { addListener() {} } },
   permissions: { onAdded: { addListener() {} }, onRemoved: { addListener() {} } }
 };
-const { isCustom } = require('../src/background.js');
+const { isCustom, relative } = require('../src/background.js');
+// Chrome returns the manifest's paths as written, Firefox as full URLs
+assert.deepStrictEqual(relative(['src/content.js', 'moz-extension://0a1b-2c3d/src/content.js']), ['src/content.js', 'src/content.js']);
 assert.ok(isCustom('https://helpdesk.example.com/*'));
 assert.ok(isCustom('http://topdesk.net/*')); // the manifest only covers https
 assert.ok(isCustom('https://nottopdesk.net/*'));

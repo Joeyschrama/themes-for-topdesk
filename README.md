@@ -135,8 +135,9 @@ are. Choose **TOPdesk** to keep the original colours.
 | Browser | Version | Status |
 |---------|---------|--------|
 | Chrome | 122 or newer | Tested |
-| Edge, Brave | 122 or newer | Expected to work, not tested yet |
-| Firefox | 140 or newer | Supported in the code, not tested yet |
+| Edge | 122 or newer | Checked on a test page, not yet on a live TOPdesk |
+| Brave | 122 or newer | Expected to work, not tested yet |
+| Firefox | 140 or newer | Checked on a test page, not yet on a live TOPdesk |
 
 Download the latest zip from [Releases](https://github.com/Joeyschrama/topdesk-dark-mode/releases)
 and unzip it, or clone the repository:
