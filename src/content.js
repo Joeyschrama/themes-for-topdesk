@@ -143,6 +143,8 @@
         TDM.icon(el);
         TDM.chart(el);
       }
+    } else if (tag === 'canvas') {
+      if (theme) TDM.chart(el);
     } else if (el.shadowRoot) adopt(el.shadowRoot);
     else if (tag.includes('-') && !el.matches(':defined')) pending.set(el, 0);
   }

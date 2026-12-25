@@ -299,8 +299,9 @@ globalThis.TDM = globalThis.TDM || (() => {
     '<feMerge><feMergeNode in="flipped"/><feMergeNode in="colours"/></feMerge>' +
     '</filter></svg>';
 
-  // Report charts, and the sparklines of dashboard KPI widgets. Keep in step with operator.css.
-  const CHARTS = 'td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox]';
+  // Report charts, the sparklines of dashboard KPI widgets, and the canvas charts of the Reporting
+  // Hub dashboards. Keep in step with operator.css.
+  const CHARTS = 'td.reportimage > img, img[mtype="imagearea"][guielement="image"][mangoinfobox], [_echarts_instance_] canvas';
 
   /** Adds the filter that styles/operator.css puts on charts to the chart's document. */
   function chart(el) {

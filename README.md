@@ -239,7 +239,7 @@ company names, ticket text or screenshots of production systems.
 ## Known limitations
 
 - Styles for the Self-Service Portal are included but have not been tested on a live portal yet.
-- Charts drawn on a `<canvas>` keep their original colours.
+- Charts drawn on a `<canvas>` keep their original colours, except the Reporting Hub dashboards.
 - Third-party widgets from other domains are not themed.
 
 ## How it works
