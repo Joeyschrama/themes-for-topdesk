@@ -1,0 +1,39 @@
+/*
+ * Self-Service Portal (content.js sets data-tdm-ssp on /tas/public/ssp pages).
+ *
+ * The portal is built on the TOPdesk design system, so tokens.css and the colour
+ * translation do most of the work. These rules only give its landmarks, search, tiles
+ * and knowledge items their own surfaces, using semantic selectors.
+ */
+
+:root[data-tdm][data-tdm-ssp] :is(header, [role="banner"]) {
+  background-color: var(--tdm-surface) !important;
+  border-color: var(--tdm-border) !important;
+}
+
+:root[data-tdm][data-tdm-ssp] :is([role="search"] input, input[type="search"]) {
+  background-color: var(--tdm-surface-2) !important;
+  border-color: var(--tdm-border-strong) !important;
+  color: var(--tdm-text) !important;
+}
+
+:root[data-tdm][data-tdm-ssp] :is(a, button)[class*="tile" i] {
+  background-color: var(--tdm-surface) !important;
+  border-color: var(--tdm-border) !important;
+  color: var(--tdm-text) !important;
+}
+
+:root[data-tdm][data-tdm-ssp] :is(a, button)[class*="tile" i]:hover {
+  background-color: var(--tdm-surface-3) !important;
+  border-color: var(--tdm-accent) !important;
+}
+
+/* Knowledge items contain authored HTML with their own tables and code blocks */
+:root[data-tdm][data-tdm-ssp] article :is(table, td, th) {
+  border-color: var(--tdm-border);
+}
+
+:root[data-tdm][data-tdm-ssp] article :is(pre, code) {
+  background-color: var(--tdm-surface-2);
+  color: var(--tdm-text);
+}

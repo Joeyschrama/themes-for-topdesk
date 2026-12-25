@@ -1,0 +1,156 @@
+/*
+ * Operator Section: Mango shell (semantic selectors only, its class names are generated)
+ * and the classic grid / card screens (stable TOPdesk class names).
+ */
+
+/* ---------- Mango shell ---------- */
+
+:root[data-tdm] [role="navigation"] {
+  background-color: var(--tdm-surface) !important;
+}
+
+:root[data-tdm] [role="tooltip"] {
+  background-color: var(--tdm-surface-3) !important;
+  color: var(--tdm-text) !important;
+  border-color: var(--tdm-border) !important;
+}
+
+/* ---------- Classic toolbars, buttons and menus ---------- */
+
+:root[data-tdm] :is(.topbar, .bottombar) {
+  background-color: var(--tdm-surface) !important;
+  border-color: var(--tdm-border) !important;
+}
+
+:root[data-tdm] a.button {
+  background-color: var(--tdm-surface-2) !important;
+  border-color: var(--tdm-border) !important;
+  color: var(--tdm-text) !important;
+}
+
+:root[data-tdm] a.button:hover,
+:root[data-tdm] a.button.autorefresh-toggled {
+  background-color: var(--tdm-surface-3) !important;
+  border-color: var(--tdm-border-strong) !important;
+}
+
+:root[data-tdm] a.button.preferred {
+  background-color: var(--tdm-accent) !important;
+  border-color: var(--tdm-accent) !important;
+  color: var(--tdm-on-accent) !important;
+}
+
+:root[data-tdm] a.button.preferred:hover {
+  background-color: var(--tdm-accent-hover) !important;
+  border-color: var(--tdm-accent-hover) !important;
+}
+
+/* Dark icons drawn as background images: overlay a lightened copy of the same image */
+:root[data-tdm] a.button:is(.reload, .setup_button) {
+  position: relative;
+}
+
+:root[data-tdm] a.button:is(.reload, .setup_button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-color: transparent;
+  filter: var(--tdm-icon-filter);
+}
+
+:root[data-tdm] a.button .chevron {
+  filter: var(--tdm-icon-filter);
+}
+
+:root[data-tdm] .more-menu {
+  background-color: var(--tdm-surface-2) !important;
+  border: 1px solid var(--tdm-border) !important;
+  box-shadow: 0 8px 24px var(--tdm-shadow) !important;
+}
+
+:root[data-tdm] .menu-item {
+  color: var(--tdm-text) !important;
+}
+
+:root[data-tdm] .menu-item:hover {
+  background-color: var(--tdm-surface-3) !important;
+}
+
+:root[data-tdm] select.dropdownselect {
+  background-color: var(--tdm-surface-2) !important;
+  color: var(--tdm-text) !important;
+  border-color: var(--tdm-border-strong) !important;
+}
+
+/* ---------- Classic grid ---------- */
+
+:root[data-tdm] .grid-cell-row-separator {
+  border-color: var(--tdm-border) !important;
+  background-color: var(--tdm-border) !important;
+}
+
+:root[data-tdm] .selected {
+  background-color: color-mix(in srgb, var(--tdm-accent) 24%, var(--tdm-surface)) !important;
+  color: var(--tdm-text);
+}
+
+:root[data-tdm] .selected.nofocus {
+  background-color: color-mix(in srgb, var(--tdm-accent) 14%, var(--tdm-surface)) !important;
+}
+
+/* SLA breaches must stay unmistakable, also inside a selected row */
+:root[data-tdm] .overduealarm {
+  color: var(--tdm-danger) !important;
+}
+
+:root[data-tdm] .drop-hint-box {
+  background-color: var(--tdm-surface-2) !important;
+  border-color: var(--tdm-accent) !important;
+  color: var(--tdm-accent) !important;
+}
+
+:root[data-tdm] .ui-resizable-handle {
+  background-color: var(--tdm-border) !important;
+}
+
+/* Image checkboxes and radios are white with a coloured tick (classic grid and Mango sprites) */
+:root[data-tdm] img.fakecheckbox,
+:root[data-tdm] img[uchk_off] {
+  filter: var(--tdm-tile-filter);
+}
+
+/* Small monochrome images, classified by src/recolor.js */
+/* A filter also hits the element's own background, which would turn it into a light blob. */
+:root[data-tdm] [data-tdm-icon] {
+  background-color: transparent !important;
+}
+
+:root[data-tdm] [data-tdm-icon="glyph"] {
+  filter: var(--tdm-icon-filter);
+}
+
+:root[data-tdm] [data-tdm-icon="tile"] {
+  filter: var(--tdm-tile-filter);
+}
+
+/* ---------- Classic cards and memo fields ---------- */
+
+:root[data-tdm] .memoheadergrid {
+  background-color: var(--tdm-surface-2) !important;
+  color: var(--tdm-text);
+  border-color: var(--tdm-border) !important;
+}
+
+:root[data-tdm] .namedatestamp {
+  color: var(--tdm-text-2) !important;
+}
+
+:root[data-tdm] .memocontent {
+  color: var(--tdm-text) !important;
+  border-color: var(--tdm-border) !important;
+}
+
+:root[data-tdm] :is(.memocontainer, .memoseparator) {
+  border-color: var(--tdm-border) !important;
+}

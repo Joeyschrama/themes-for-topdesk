@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Mode for TOPdesk</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="28" height="28">
+    <h1>Dark Mode for TOPdesk</h1>
+  </header>
+
+  <label class="row">
+    <span>Enable dark mode</span>
+    <input type="checkbox" role="switch" id="enabled">
+  </label>
+
+  <label class="row">
+    <span>Follow system theme<small>Dark only when your OS is dark</small></span>
+    <input type="checkbox" role="switch" id="followSystem">
+  </label>
+
+  <p id="hint" hidden>Your system uses a light theme, so pages stay light.</p>
+
+  <fieldset id="themes">
+    <legend>Theme</legend>
+  </fieldset>
+
+  <section aria-labelledby="domain-heading">
+    <h2 id="domain-heading">This site</h2>
+    <p id="host"></p>
+    <p id="status" role="status"></p>
+    <button type="button" id="domainButton" hidden></button>
+  </section>
+
+  <script src="../themes.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

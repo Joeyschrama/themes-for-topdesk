@@ -1,0 +1,26 @@
+# Private structure dumps: never commit
+/reference/
+/Reference/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*~
+.claude/
+
+# Builds
+/build/
+/dist/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# Local review screenshots
+/screenshots/

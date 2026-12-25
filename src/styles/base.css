@@ -1,0 +1,69 @@
+/*
+ * Global dark defaults. Most selectors are wrapped in :where() so they have no extra
+ * specificity: they only replace browser defaults, and TOPdesk's own (translated) rules win.
+ */
+
+/* Painted before anything else: no white flash. */
+:root[data-tdm] {
+  color-scheme: dark;
+  color: var(--tdm-text);
+  scrollbar-color: var(--tdm-border-strong) transparent;
+  accent-color: var(--tdm-accent);
+}
+
+/*
+ * Only the top document gets a page colour. Frames stay transparent (both sides use the
+ * dark color-scheme), so they blend into whatever card or pane holds them.
+ */
+:root[data-tdm]:not([data-tdm-frame]),
+:root[data-tdm]:not([data-tdm-frame]) > body {
+  background-color: var(--tdm-bg) !important;
+}
+
+:where(:root[data-tdm]) body {
+  color: var(--tdm-text);
+}
+
+:where(:root[data-tdm]) a:any-link {
+  color: var(--tdm-accent);
+}
+
+:where(:root[data-tdm]) a:any-link:hover {
+  color: var(--tdm-accent-hover);
+}
+
+:where(:root[data-tdm]) hr {
+  border-color: var(--tdm-border);
+}
+
+/* Form controls that TOPdesk leaves at the browser default */
+:where(:root[data-tdm]) :where(input:not([type="image"], [type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea, button) {
+  background-color: var(--tdm-surface-2);
+  color: var(--tdm-text);
+  border-color: var(--tdm-border-strong);
+}
+
+:where(:root[data-tdm]) :where(option, optgroup) {
+  background-color: var(--tdm-surface-2);
+  color: var(--tdm-text);
+}
+
+:root[data-tdm] ::placeholder {
+  color: var(--tdm-text-2) !important;
+}
+
+:root[data-tdm] ::selection {
+  background-color: var(--tdm-accent-strong);
+  color: #fff;
+}
+
+:root[data-tdm] :is(a, button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"], [tabindex]):focus-visible {
+  outline: 2px solid var(--tdm-accent);
+  outline-offset: -1px;
+}
+
+/* Autofill otherwise paints inputs pale yellow */
+:root[data-tdm] input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--tdm-surface-2) inset !important;
+  -webkit-text-fill-color: var(--tdm-text) !important;
+}

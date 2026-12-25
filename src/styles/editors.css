@@ -1,0 +1,64 @@
+/*
+ * Rich-text editors (CKEditor, TinyMCE, contenteditable) and e-mail content.
+ *
+ * Read-only e-mail HTML is translated colour by colour in src/recolor.js. Editable content
+ * is never modified, so inline colours are overridden here with CSS only.
+ * Editors inside shadow roots are styled by SHADOW_CSS in src/content.js.
+ */
+
+/* Also for editors shown read-only, which recolor.js leaves alone. Keep in step with SHADOW_CSS. */
+:root[data-tdm] :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="color" i], [color]) {
+  color: inherit !important;
+}
+
+:root[data-tdm] :is([contenteditable], .cke_editable, .mce-content-body, .ck-editor__editable) :is([style*="background" i], [bgcolor]) {
+  background-color: transparent !important;
+}
+
+/* Editor iframe bodies (TinyMCE, CKEditor 4) */
+:root[data-tdm] body:is(.mce-content-body, .cke_editable, [contenteditable="true"]) {
+  background-color: var(--tdm-surface-2) !important;
+  color: var(--tdm-text) !important;
+}
+
+/* CKEditor 5 outside shadow DOM */
+:root[data-tdm] {
+  --ck-color-base-background: var(--tdm-surface-2);
+  --ck-color-base-foreground: var(--tdm-surface);
+  --ck-color-base-border: var(--tdm-border);
+  --ck-color-base-text: var(--tdm-text);
+  --ck-color-text: var(--tdm-text);
+  --ck-color-toolbar-background: var(--tdm-surface);
+  --ck-color-toolbar-border: var(--tdm-border);
+  --ck-color-button-default-hover-background: var(--tdm-surface-3);
+  --ck-color-button-on-background: var(--tdm-surface-3);
+  --ck-color-dropdown-panel-background: var(--tdm-surface-2);
+  --ck-color-list-background: var(--tdm-surface-2);
+  --ck-color-input-background: var(--tdm-surface-2);
+  --ck-color-panel-background: var(--tdm-surface-2);
+}
+
+/* CKEditor 4 and TinyMCE chrome */
+:root[data-tdm] :is(.cke_top, .cke_bottom, .tox-toolbar, .tox-toolbar__primary, .tox-editor-header, .tox-statusbar, .tox-menubar) {
+  background: var(--tdm-surface) !important;
+  border-color: var(--tdm-border) !important;
+  color: var(--tdm-text) !important;
+}
+
+:root[data-tdm] :is(.cke_chrome, .tox-tinymce) {
+  border-color: var(--tdm-border) !important;
+}
+
+/* Dark toolbar glyphs in CKEditor 4 and TinyMCE */
+:root[data-tdm] .cke_button_icon {
+  filter: var(--tdm-icon-filter);
+}
+
+:root[data-tdm] .tox-tbtn svg {
+  fill: var(--tdm-text);
+}
+
+/* E-mail tables keep a visible structure */
+:root[data-tdm] .memocontent :is(table, td, th) {
+  border-color: var(--tdm-border);
+}

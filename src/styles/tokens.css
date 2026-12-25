@@ -1,0 +1,537 @@
+/*
+ * Theme presets and TOPdesk design system (--ds-*) overrides.
+ * Everything is scoped to html[data-tdm]; removing the attribute disables the theme.
+ */
+
+/*
+ * Presets. [data-tdm-swatch] lets the popup preview a preset's own colours.
+ * Slate is the base: the others only override what differs.
+ */
+
+/* Slate Dark (default) */
+:is(:root, [data-tdm-swatch])[data-tdm] {
+  --tdm-bg: #0f1117;
+  --tdm-surface: #161b22;
+  --tdm-surface-2: #1f242d;
+  --tdm-surface-3: #2a303b;
+  --tdm-border: #2d333f;
+  --tdm-border-strong: #6e7681;
+  --tdm-text: #e6edf3;
+  --tdm-text-2: #9198a1;
+  --tdm-accent: #4c9aff;
+  --tdm-accent-hover: #6cb0ff;
+  --tdm-accent-strong: #1f6feb;
+  --tdm-on-accent: #0f1117;
+  --tdm-danger: #ff7b72;
+  --tdm-warning: #e3a03e;
+  --tdm-success: #3fb950;
+  --tdm-insight: #bc8cff;
+  --tdm-attention: #d9b021;
+
+  /* Used by the runtime colour translation (src/recolor.js) */
+  /* OKLCH lightness and chroma for colourful surfaces: pale info cards (tint), brand and
+     status fills (fill) and pale coloured borders (line) */
+  --tdm-tint-l: 0.27;
+  --tdm-tint-c: 0.027;
+  --tdm-fill-l: 0.43;
+  --tdm-fill-c: 0.095;
+  --tdm-line-l: 0.5;
+  --tdm-keep: 52%;      /* share of the original hue in coloured text */
+  --tdm-keep-dark: 45%; /* the same, for dark originals such as maroon */
+  --tdm-shadow: rgba(0, 0, 0, 0.45);
+  --tdm-icon-filter: brightness(0) invert(0.8);              /* dark glyphs */
+  --tdm-tile-filter: invert(0.88) hue-rotate(180deg);      /* glyphs on a light plate */
+}
+
+/* Dimmed Charcoal */
+:is(:root, [data-tdm-swatch])[data-tdm="charcoal"] {
+  --tdm-bg: #1b1c1f;
+  --tdm-surface: #222327;
+  --tdm-surface-2: #2a2b30;
+  --tdm-surface-3: #34363c;
+  --tdm-border: #3a3c43;
+  --tdm-border-strong: #80838c;
+  --tdm-text: #d9dbe0;
+  --tdm-text-2: #a7abb4;
+  --tdm-accent: #78a9f0;
+  --tdm-accent-hover: #97bef5;
+  --tdm-accent-strong: #2f66b8;
+  --tdm-on-accent: #141518;
+  --tdm-keep: 40%;
+  --tdm-keep-dark: 35%;
+  --tdm-tint-l: 0.315;
+  --tdm-tint-c: 0.02;
+  --tdm-fill-l: 0.45;
+  --tdm-fill-c: 0.08;
+  --tdm-line-l: 0.54;
+}
+
+/* Midnight */
+:is(:root, [data-tdm-swatch])[data-tdm="midnight"] {
+  --tdm-bg: #000000;
+  --tdm-surface: #0a0c10;
+  --tdm-surface-2: #12151b;
+  --tdm-surface-3: #1c2028;
+  --tdm-border: #232833;
+  --tdm-border-strong: #656d78;
+  --tdm-text-2: #8b929c;
+  --tdm-on-accent: #000000;
+  --tdm-tint-l: 0.21;
+  --tdm-tint-c: 0.028;
+  --tdm-fill-l: 0.39;
+  --tdm-fill-c: 0.095;
+  --tdm-line-l: 0.46;
+}
+
+/* Nordic Frost */
+:is(:root, [data-tdm-swatch])[data-tdm="nord"] {
+  --tdm-bg: #272c36;
+  --tdm-surface: #2e3440;
+  --tdm-surface-2: #353c4a;
+  --tdm-surface-3: #414a5b;
+  --tdm-border: #434c5e;
+  --tdm-border-strong: #919db5;
+  --tdm-text: #eceff4;
+  --tdm-text-2: #bcc5d6;
+  --tdm-accent: #88c0d0;
+  --tdm-accent-hover: #a3d2df;
+  --tdm-accent-strong: #3b6e8f;
+  --tdm-on-accent: #242933;
+  --tdm-keep: 38%;
+  --tdm-keep-dark: 30%;
+  --tdm-danger: #ff9b93;
+  --tdm-success: #62d272;
+  --tdm-insight: #caa6ff;
+  --tdm-tint-l: 0.365;
+  --tdm-tint-c: 0.022;
+  --tdm-fill-l: 0.47;
+  --tdm-fill-c: 0.07;
+  --tdm-line-l: 0.58;
+}
+
+/* Warm Espresso */
+:is(:root, [data-tdm-swatch])[data-tdm="espresso"] {
+  --tdm-bg: #14110f;
+  --tdm-surface: #1d1815;
+  --tdm-surface-2: #27201c;
+  --tdm-surface-3: #332a24;
+  --tdm-border: #3a3029;
+  --tdm-border-strong: #8c7d72;
+  --tdm-text: #efe6dc;
+  --tdm-text-2: #b2a294;
+  --tdm-accent: #e3a24c;
+  --tdm-accent-hover: #f0ba73;
+  --tdm-accent-strong: #9c5a14;
+  --tdm-on-accent: #14110f;
+  --tdm-tint-l: 0.265;
+  --tdm-tint-c: 0.018;
+  --tdm-fill-l: 0.42;
+  --tdm-fill-c: 0.085;
+  --tdm-line-l: 0.5;
+}
+
+/* Deep Forest */
+:is(:root, [data-tdm-swatch])[data-tdm="forest"] {
+  --tdm-bg: #0d1411;
+  --tdm-surface: #131d19;
+  --tdm-surface-2: #1b2822;
+  --tdm-surface-3: #24342d;
+  --tdm-border: #2a3d35;
+  --tdm-border-strong: #70877c;
+  --tdm-text: #e3efe8;
+  --tdm-text-2: #98ada2;
+  --tdm-accent: #48c78e;
+  --tdm-accent-hover: #6ed9a8;
+  --tdm-accent-strong: #1f7a53;
+  --tdm-on-accent: #0b120f;
+  --tdm-tint-l: 0.27;
+  --tdm-tint-c: 0.02;
+  --tdm-fill-l: 0.42;
+  --tdm-fill-c: 0.085;
+  --tdm-line-l: 0.5;
+}
+
+/* Royal Plum */
+:is(:root, [data-tdm-swatch])[data-tdm="plum"] {
+  --tdm-bg: #13101a;
+  --tdm-surface: #1b1726;
+  --tdm-surface-2: #241f33;
+  --tdm-surface-3: #2f2842;
+  --tdm-border: #372f4d;
+  --tdm-border-strong: #82779e;
+  --tdm-text: #ece8f5;
+  --tdm-text-2: #a9a0bf;
+  --tdm-accent: #b48eff;
+  --tdm-accent-hover: #cab0ff;
+  --tdm-accent-strong: #6a3ec9;
+  --tdm-on-accent: #13101a;
+  --tdm-tint-l: 0.265;
+  --tdm-tint-c: 0.022;
+  --tdm-fill-l: 0.42;
+  --tdm-fill-c: 0.1;
+  --tdm-line-l: 0.5;
+}
+
+/* High Contrast */
+:is(:root, [data-tdm-swatch])[data-tdm="high-contrast"] {
+  --tdm-bg: #000000;
+  --tdm-surface: #0a0a0a;
+  --tdm-surface-2: #141414;
+  --tdm-surface-3: #202020;
+  --tdm-border: #666666;
+  --tdm-border-strong: #b0b0b0;
+  --tdm-text: #ffffff;
+  --tdm-text-2: #d6d6d6;
+  --tdm-accent: #66d9ff;
+  --tdm-accent-hover: #99e6ff;
+  --tdm-accent-strong: #0055a5;
+  --tdm-on-accent: #000000;
+  --tdm-danger: #ff8a80;
+  --tdm-warning: #ffc44d;
+  --tdm-success: #5ce67a;
+  --tdm-insight: #d8adff;
+  --tdm-attention: #ffe04d;
+  --tdm-keep: 45%;
+  --tdm-icon-filter: brightness(0) invert(1);
+  --tdm-tile-filter: invert(0.95) hue-rotate(180deg);
+  --tdm-tint-l: 0.22;
+  --tdm-tint-c: 0.045;
+  --tdm-fill-l: 0.37;
+  --tdm-fill-c: 0.11;
+  --tdm-line-l: 0.65;
+}
+
+/*
+ * TOPdesk design system tokens. These inherit into shadow DOM components. Some apps read
+ * --ds-color-x directly and others --ds-color-x-override, so both are set.
+ */
+:root[data-tdm] {
+  --ds-bg-danger-default: color-mix(in srgb, var(--tdm-danger) 10%, var(--tdm-surface));
+  --ds-bg-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 45%, #000);
+  --ds-bg-danger-mid: color-mix(in srgb, var(--tdm-danger) 60%, #000);
+  --ds-bg-danger-mild: color-mix(in srgb, var(--tdm-danger) 18%, var(--tdm-surface));
+  --ds-bg-danger-muted: color-mix(in srgb, var(--tdm-danger) 50%, var(--tdm-surface));
+  --ds-bg-danger-soft: color-mix(in srgb, var(--tdm-danger) 28%, var(--tdm-surface));
+  --ds-bg-default: var(--tdm-surface);
+  --ds-bg-insight-default: color-mix(in srgb, var(--tdm-insight) 10%, var(--tdm-surface));
+  --ds-bg-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 45%, #000);
+  --ds-bg-insight-mid: color-mix(in srgb, var(--tdm-insight) 60%, #000);
+  --ds-bg-insight-mild: color-mix(in srgb, var(--tdm-insight) 18%, var(--tdm-surface));
+  --ds-bg-insight-muted: color-mix(in srgb, var(--tdm-insight) 50%, var(--tdm-surface));
+  --ds-bg-insight-soft: color-mix(in srgb, var(--tdm-insight) 28%, var(--tdm-surface));
+  --ds-bg-mild: var(--tdm-surface-2);
+  --ds-bg-muted: var(--tdm-border-strong);
+  --ds-bg-primary-default: color-mix(in srgb, var(--tdm-accent) 10%, var(--tdm-surface));
+  --ds-bg-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 45%, #000);
+  --ds-bg-primary-mid: color-mix(in srgb, var(--tdm-accent) 60%, #000);
+  --ds-bg-primary-mild: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-bg-primary-muted: color-mix(in srgb, var(--tdm-accent) 50%, var(--tdm-surface));
+  --ds-bg-primary-soft: color-mix(in srgb, var(--tdm-accent) 28%, var(--tdm-surface));
+  --ds-bg-soft: var(--tdm-surface-3);
+  --ds-bg-subtle: var(--tdm-bg);
+  --ds-bg-success-default: color-mix(in srgb, var(--tdm-success) 10%, var(--tdm-surface));
+  --ds-bg-success-emphasis: color-mix(in srgb, var(--tdm-success) 45%, #000);
+  --ds-bg-success-mid: color-mix(in srgb, var(--tdm-success) 60%, #000);
+  --ds-bg-success-mild: color-mix(in srgb, var(--tdm-success) 18%, var(--tdm-surface));
+  --ds-bg-success-muted: color-mix(in srgb, var(--tdm-success) 50%, var(--tdm-surface));
+  --ds-bg-success-soft: color-mix(in srgb, var(--tdm-success) 28%, var(--tdm-surface));
+  --ds-bg-warning-default: color-mix(in srgb, var(--tdm-warning) 10%, var(--tdm-surface));
+  --ds-bg-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 45%, #000);
+  --ds-bg-warning-mid: color-mix(in srgb, var(--tdm-warning) 60%, #000);
+  --ds-bg-warning-mild: color-mix(in srgb, var(--tdm-warning) 18%, var(--tdm-surface));
+  --ds-bg-warning-muted: color-mix(in srgb, var(--tdm-warning) 50%, var(--tdm-surface));
+  --ds-bg-warning-soft: color-mix(in srgb, var(--tdm-warning) 28%, var(--tdm-surface));
+  --ds-border-danger-default: var(--tdm-danger);
+  --ds-border-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 70%, #fff);
+  --ds-border-danger-mild: color-mix(in srgb, var(--tdm-danger) 32%, var(--tdm-surface));
+  --ds-border-danger-muted: color-mix(in srgb, var(--tdm-danger) 60%, var(--tdm-surface));
+  --ds-border-danger-soft: color-mix(in srgb, var(--tdm-danger) 45%, var(--tdm-surface));
+  --ds-border-danger-subtle: color-mix(in srgb, var(--tdm-danger) 22%, var(--tdm-surface));
+  --ds-border-default: var(--tdm-border-strong);
+  --ds-border-insight-default: var(--tdm-insight);
+  --ds-border-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 70%, #fff);
+  --ds-border-insight-mild: color-mix(in srgb, var(--tdm-insight) 32%, var(--tdm-surface));
+  --ds-border-insight-muted: color-mix(in srgb, var(--tdm-insight) 60%, var(--tdm-surface));
+  --ds-border-insight-soft: color-mix(in srgb, var(--tdm-insight) 45%, var(--tdm-surface));
+  --ds-border-insight-subtle: color-mix(in srgb, var(--tdm-insight) 22%, var(--tdm-surface));
+  --ds-border-muted: var(--tdm-border);
+  --ds-border-primary-default: var(--tdm-accent);
+  --ds-border-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 70%, #fff);
+  --ds-border-primary-mild: color-mix(in srgb, var(--tdm-accent) 32%, var(--tdm-surface));
+  --ds-border-primary-muted: color-mix(in srgb, var(--tdm-accent) 60%, var(--tdm-surface));
+  --ds-border-primary-soft: color-mix(in srgb, var(--tdm-accent) 45%, var(--tdm-surface));
+  --ds-border-primary-subtle: color-mix(in srgb, var(--tdm-accent) 22%, var(--tdm-surface));
+  --ds-border-success-default: var(--tdm-success);
+  --ds-border-success-emphasis: color-mix(in srgb, var(--tdm-success) 70%, #fff);
+  --ds-border-success-mild: color-mix(in srgb, var(--tdm-success) 32%, var(--tdm-surface));
+  --ds-border-success-muted: color-mix(in srgb, var(--tdm-success) 60%, var(--tdm-surface));
+  --ds-border-success-soft: color-mix(in srgb, var(--tdm-success) 45%, var(--tdm-surface));
+  --ds-border-success-subtle: color-mix(in srgb, var(--tdm-success) 22%, var(--tdm-surface));
+  --ds-border-warning-default: var(--tdm-warning);
+  --ds-border-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 70%, #fff);
+  --ds-border-warning-mild: color-mix(in srgb, var(--tdm-warning) 32%, var(--tdm-surface));
+  --ds-border-warning-muted: color-mix(in srgb, var(--tdm-warning) 60%, var(--tdm-surface));
+  --ds-border-warning-soft: color-mix(in srgb, var(--tdm-warning) 45%, var(--tdm-surface));
+  --ds-border-warning-subtle: color-mix(in srgb, var(--tdm-warning) 22%, var(--tdm-surface));
+  --ds-color-bg-attention-default: color-mix(in srgb, var(--tdm-attention) 10%, var(--tdm-surface));
+  --ds-color-bg-attention-default-override: color-mix(in srgb, var(--tdm-attention) 10%, var(--tdm-surface));
+  --ds-color-bg-attention-emphasis: color-mix(in srgb, var(--tdm-attention) 45%, #000);
+  --ds-color-bg-attention-emphasis-override: color-mix(in srgb, var(--tdm-attention) 45%, #000);
+  --ds-color-bg-attention-mid: color-mix(in srgb, var(--tdm-attention) 60%, #000);
+  --ds-color-bg-attention-mid-override: color-mix(in srgb, var(--tdm-attention) 60%, #000);
+  --ds-color-bg-attention-mild: color-mix(in srgb, var(--tdm-attention) 18%, var(--tdm-surface));
+  --ds-color-bg-attention-mild-override: color-mix(in srgb, var(--tdm-attention) 18%, var(--tdm-surface));
+  --ds-color-bg-attention-muted: color-mix(in srgb, var(--tdm-attention) 50%, var(--tdm-surface));
+  --ds-color-bg-attention-muted-override: color-mix(in srgb, var(--tdm-attention) 50%, var(--tdm-surface));
+  --ds-color-bg-attention-soft: color-mix(in srgb, var(--tdm-attention) 28%, var(--tdm-surface));
+  --ds-color-bg-attention-soft-override: color-mix(in srgb, var(--tdm-attention) 28%, var(--tdm-surface));
+  --ds-color-bg-danger-default: color-mix(in srgb, var(--tdm-danger) 10%, var(--tdm-surface));
+  --ds-color-bg-danger-default-override: color-mix(in srgb, var(--tdm-danger) 10%, var(--tdm-surface));
+  --ds-color-bg-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 45%, #000);
+  --ds-color-bg-danger-emphasis-override: color-mix(in srgb, var(--tdm-danger) 45%, #000);
+  --ds-color-bg-danger-mid: color-mix(in srgb, var(--tdm-danger) 60%, #000);
+  --ds-color-bg-danger-mid-override: color-mix(in srgb, var(--tdm-danger) 60%, #000);
+  --ds-color-bg-danger-mild: color-mix(in srgb, var(--tdm-danger) 18%, var(--tdm-surface));
+  --ds-color-bg-danger-mild-override: color-mix(in srgb, var(--tdm-danger) 18%, var(--tdm-surface));
+  --ds-color-bg-danger-muted: color-mix(in srgb, var(--tdm-danger) 50%, var(--tdm-surface));
+  --ds-color-bg-danger-muted-override: color-mix(in srgb, var(--tdm-danger) 50%, var(--tdm-surface));
+  --ds-color-bg-danger-soft: color-mix(in srgb, var(--tdm-danger) 28%, var(--tdm-surface));
+  --ds-color-bg-danger-soft-override: color-mix(in srgb, var(--tdm-danger) 28%, var(--tdm-surface));
+  --ds-color-bg-default: var(--tdm-surface);
+  --ds-color-bg-default-override: var(--tdm-surface);
+  --ds-color-bg-insight-default: color-mix(in srgb, var(--tdm-insight) 10%, var(--tdm-surface));
+  --ds-color-bg-insight-default-override: color-mix(in srgb, var(--tdm-insight) 10%, var(--tdm-surface));
+  --ds-color-bg-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 45%, #000);
+  --ds-color-bg-insight-emphasis-override: color-mix(in srgb, var(--tdm-insight) 45%, #000);
+  --ds-color-bg-insight-mid: color-mix(in srgb, var(--tdm-insight) 60%, #000);
+  --ds-color-bg-insight-mid-override: color-mix(in srgb, var(--tdm-insight) 60%, #000);
+  --ds-color-bg-insight-mild: color-mix(in srgb, var(--tdm-insight) 18%, var(--tdm-surface));
+  --ds-color-bg-insight-mild-override: color-mix(in srgb, var(--tdm-insight) 18%, var(--tdm-surface));
+  --ds-color-bg-insight-muted: color-mix(in srgb, var(--tdm-insight) 50%, var(--tdm-surface));
+  --ds-color-bg-insight-muted-override: color-mix(in srgb, var(--tdm-insight) 50%, var(--tdm-surface));
+  --ds-color-bg-insight-soft: color-mix(in srgb, var(--tdm-insight) 28%, var(--tdm-surface));
+  --ds-color-bg-insight-soft-override: color-mix(in srgb, var(--tdm-insight) 28%, var(--tdm-surface));
+  --ds-color-bg-mild: var(--tdm-surface-2);
+  --ds-color-bg-mild-override: var(--tdm-surface-2);
+  --ds-color-bg-muted: var(--tdm-border-strong);
+  --ds-color-bg-muted-override: var(--tdm-border-strong);
+  --ds-color-bg-primary-default: color-mix(in srgb, var(--tdm-accent) 10%, var(--tdm-surface));
+  --ds-color-bg-primary-default-override: color-mix(in srgb, var(--tdm-accent) 10%, var(--tdm-surface));
+  --ds-color-bg-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 45%, #000);
+  --ds-color-bg-primary-emphasis-override: color-mix(in srgb, var(--tdm-accent) 45%, #000);
+  --ds-color-bg-primary-mid: color-mix(in srgb, var(--tdm-accent) 60%, #000);
+  --ds-color-bg-primary-mid-override: color-mix(in srgb, var(--tdm-accent) 60%, #000);
+  --ds-color-bg-primary-mild: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-color-bg-primary-mild-override: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-color-bg-primary-muted: color-mix(in srgb, var(--tdm-accent) 50%, var(--tdm-surface));
+  --ds-color-bg-primary-muted-override: color-mix(in srgb, var(--tdm-accent) 50%, var(--tdm-surface));
+  --ds-color-bg-primary-soft: color-mix(in srgb, var(--tdm-accent) 28%, var(--tdm-surface));
+  --ds-color-bg-primary-soft-override: color-mix(in srgb, var(--tdm-accent) 28%, var(--tdm-surface));
+  --ds-color-bg-soft: var(--tdm-surface-3);
+  --ds-color-bg-soft-override: var(--tdm-surface-3);
+  --ds-color-bg-subtle: var(--tdm-bg);
+  --ds-color-bg-subtle-override: var(--tdm-bg);
+  --ds-color-bg-success-default: color-mix(in srgb, var(--tdm-success) 10%, var(--tdm-surface));
+  --ds-color-bg-success-default-override: color-mix(in srgb, var(--tdm-success) 10%, var(--tdm-surface));
+  --ds-color-bg-success-emphasis: color-mix(in srgb, var(--tdm-success) 45%, #000);
+  --ds-color-bg-success-emphasis-override: color-mix(in srgb, var(--tdm-success) 45%, #000);
+  --ds-color-bg-success-mid: color-mix(in srgb, var(--tdm-success) 60%, #000);
+  --ds-color-bg-success-mid-override: color-mix(in srgb, var(--tdm-success) 60%, #000);
+  --ds-color-bg-success-mild: color-mix(in srgb, var(--tdm-success) 18%, var(--tdm-surface));
+  --ds-color-bg-success-mild-override: color-mix(in srgb, var(--tdm-success) 18%, var(--tdm-surface));
+  --ds-color-bg-success-muted: color-mix(in srgb, var(--tdm-success) 50%, var(--tdm-surface));
+  --ds-color-bg-success-muted-override: color-mix(in srgb, var(--tdm-success) 50%, var(--tdm-surface));
+  --ds-color-bg-success-soft: color-mix(in srgb, var(--tdm-success) 28%, var(--tdm-surface));
+  --ds-color-bg-success-soft-override: color-mix(in srgb, var(--tdm-success) 28%, var(--tdm-surface));
+  --ds-color-bg-warning-default: color-mix(in srgb, var(--tdm-warning) 10%, var(--tdm-surface));
+  --ds-color-bg-warning-default-override: color-mix(in srgb, var(--tdm-warning) 10%, var(--tdm-surface));
+  --ds-color-bg-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 45%, #000);
+  --ds-color-bg-warning-emphasis-override: color-mix(in srgb, var(--tdm-warning) 45%, #000);
+  --ds-color-bg-warning-mid: color-mix(in srgb, var(--tdm-warning) 60%, #000);
+  --ds-color-bg-warning-mid-override: color-mix(in srgb, var(--tdm-warning) 60%, #000);
+  --ds-color-bg-warning-mild: color-mix(in srgb, var(--tdm-warning) 18%, var(--tdm-surface));
+  --ds-color-bg-warning-mild-override: color-mix(in srgb, var(--tdm-warning) 18%, var(--tdm-surface));
+  --ds-color-bg-warning-muted: color-mix(in srgb, var(--tdm-warning) 50%, var(--tdm-surface));
+  --ds-color-bg-warning-muted-override: color-mix(in srgb, var(--tdm-warning) 50%, var(--tdm-surface));
+  --ds-color-bg-warning-soft: color-mix(in srgb, var(--tdm-warning) 28%, var(--tdm-surface));
+  --ds-color-bg-warning-soft-override: color-mix(in srgb, var(--tdm-warning) 28%, var(--tdm-surface));
+  --ds-color-border-attention-default: var(--tdm-attention);
+  --ds-color-border-attention-default-override: var(--tdm-attention);
+  --ds-color-border-attention-emphasis: color-mix(in srgb, var(--tdm-attention) 70%, #fff);
+  --ds-color-border-attention-emphasis-override: color-mix(in srgb, var(--tdm-attention) 70%, #fff);
+  --ds-color-border-attention-mild: color-mix(in srgb, var(--tdm-attention) 32%, var(--tdm-surface));
+  --ds-color-border-attention-mild-override: color-mix(in srgb, var(--tdm-attention) 32%, var(--tdm-surface));
+  --ds-color-border-attention-muted: color-mix(in srgb, var(--tdm-attention) 60%, var(--tdm-surface));
+  --ds-color-border-attention-muted-override: color-mix(in srgb, var(--tdm-attention) 60%, var(--tdm-surface));
+  --ds-color-border-attention-soft: color-mix(in srgb, var(--tdm-attention) 45%, var(--tdm-surface));
+  --ds-color-border-attention-soft-override: color-mix(in srgb, var(--tdm-attention) 45%, var(--tdm-surface));
+  --ds-color-border-attention-subtle: color-mix(in srgb, var(--tdm-attention) 22%, var(--tdm-surface));
+  --ds-color-border-attention-subtle-override: color-mix(in srgb, var(--tdm-attention) 22%, var(--tdm-surface));
+  --ds-color-border-danger-default: var(--tdm-danger);
+  --ds-color-border-danger-default-override: var(--tdm-danger);
+  --ds-color-border-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 70%, #fff);
+  --ds-color-border-danger-emphasis-override: color-mix(in srgb, var(--tdm-danger) 70%, #fff);
+  --ds-color-border-danger-mild: color-mix(in srgb, var(--tdm-danger) 32%, var(--tdm-surface));
+  --ds-color-border-danger-mild-override: color-mix(in srgb, var(--tdm-danger) 32%, var(--tdm-surface));
+  --ds-color-border-danger-muted: color-mix(in srgb, var(--tdm-danger) 60%, var(--tdm-surface));
+  --ds-color-border-danger-muted-override: color-mix(in srgb, var(--tdm-danger) 60%, var(--tdm-surface));
+  --ds-color-border-danger-soft: color-mix(in srgb, var(--tdm-danger) 45%, var(--tdm-surface));
+  --ds-color-border-danger-soft-override: color-mix(in srgb, var(--tdm-danger) 45%, var(--tdm-surface));
+  --ds-color-border-danger-subtle: color-mix(in srgb, var(--tdm-danger) 22%, var(--tdm-surface));
+  --ds-color-border-danger-subtle-override: color-mix(in srgb, var(--tdm-danger) 22%, var(--tdm-surface));
+  --ds-color-border-default: var(--tdm-border-strong);
+  --ds-color-border-default-override: var(--tdm-border-strong);
+  --ds-color-border-insight-default: var(--tdm-insight);
+  --ds-color-border-insight-default-override: var(--tdm-insight);
+  --ds-color-border-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 70%, #fff);
+  --ds-color-border-insight-emphasis-override: color-mix(in srgb, var(--tdm-insight) 70%, #fff);
+  --ds-color-border-insight-mild: color-mix(in srgb, var(--tdm-insight) 32%, var(--tdm-surface));
+  --ds-color-border-insight-mild-override: color-mix(in srgb, var(--tdm-insight) 32%, var(--tdm-surface));
+  --ds-color-border-insight-muted: color-mix(in srgb, var(--tdm-insight) 60%, var(--tdm-surface));
+  --ds-color-border-insight-muted-override: color-mix(in srgb, var(--tdm-insight) 60%, var(--tdm-surface));
+  --ds-color-border-insight-soft: color-mix(in srgb, var(--tdm-insight) 45%, var(--tdm-surface));
+  --ds-color-border-insight-soft-override: color-mix(in srgb, var(--tdm-insight) 45%, var(--tdm-surface));
+  --ds-color-border-insight-subtle: color-mix(in srgb, var(--tdm-insight) 22%, var(--tdm-surface));
+  --ds-color-border-insight-subtle-override: color-mix(in srgb, var(--tdm-insight) 22%, var(--tdm-surface));
+  --ds-color-border-muted: var(--tdm-border);
+  --ds-color-border-muted-override: var(--tdm-border);
+  --ds-color-border-primary-default: var(--tdm-accent);
+  --ds-color-border-primary-default-override: var(--tdm-accent);
+  --ds-color-border-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 70%, #fff);
+  --ds-color-border-primary-emphasis-override: color-mix(in srgb, var(--tdm-accent) 70%, #fff);
+  --ds-color-border-primary-mild: color-mix(in srgb, var(--tdm-accent) 32%, var(--tdm-surface));
+  --ds-color-border-primary-mild-override: color-mix(in srgb, var(--tdm-accent) 32%, var(--tdm-surface));
+  --ds-color-border-primary-muted: color-mix(in srgb, var(--tdm-accent) 60%, var(--tdm-surface));
+  --ds-color-border-primary-muted-override: color-mix(in srgb, var(--tdm-accent) 60%, var(--tdm-surface));
+  --ds-color-border-primary-soft: color-mix(in srgb, var(--tdm-accent) 45%, var(--tdm-surface));
+  --ds-color-border-primary-soft-override: color-mix(in srgb, var(--tdm-accent) 45%, var(--tdm-surface));
+  --ds-color-border-primary-subtle: color-mix(in srgb, var(--tdm-accent) 22%, var(--tdm-surface));
+  --ds-color-border-primary-subtle-override: color-mix(in srgb, var(--tdm-accent) 22%, var(--tdm-surface));
+  --ds-color-border-success-default: var(--tdm-success);
+  --ds-color-border-success-default-override: var(--tdm-success);
+  --ds-color-border-success-emphasis: color-mix(in srgb, var(--tdm-success) 70%, #fff);
+  --ds-color-border-success-emphasis-override: color-mix(in srgb, var(--tdm-success) 70%, #fff);
+  --ds-color-border-success-mild: color-mix(in srgb, var(--tdm-success) 32%, var(--tdm-surface));
+  --ds-color-border-success-mild-override: color-mix(in srgb, var(--tdm-success) 32%, var(--tdm-surface));
+  --ds-color-border-success-muted: color-mix(in srgb, var(--tdm-success) 60%, var(--tdm-surface));
+  --ds-color-border-success-muted-override: color-mix(in srgb, var(--tdm-success) 60%, var(--tdm-surface));
+  --ds-color-border-success-soft: color-mix(in srgb, var(--tdm-success) 45%, var(--tdm-surface));
+  --ds-color-border-success-soft-override: color-mix(in srgb, var(--tdm-success) 45%, var(--tdm-surface));
+  --ds-color-border-success-subtle: color-mix(in srgb, var(--tdm-success) 22%, var(--tdm-surface));
+  --ds-color-border-success-subtle-override: color-mix(in srgb, var(--tdm-success) 22%, var(--tdm-surface));
+  --ds-color-border-warning-default: var(--tdm-warning);
+  --ds-color-border-warning-default-override: var(--tdm-warning);
+  --ds-color-border-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 70%, #fff);
+  --ds-color-border-warning-emphasis-override: color-mix(in srgb, var(--tdm-warning) 70%, #fff);
+  --ds-color-border-warning-mild: color-mix(in srgb, var(--tdm-warning) 32%, var(--tdm-surface));
+  --ds-color-border-warning-mild-override: color-mix(in srgb, var(--tdm-warning) 32%, var(--tdm-surface));
+  --ds-color-border-warning-muted: color-mix(in srgb, var(--tdm-warning) 60%, var(--tdm-surface));
+  --ds-color-border-warning-muted-override: color-mix(in srgb, var(--tdm-warning) 60%, var(--tdm-surface));
+  --ds-color-border-warning-soft: color-mix(in srgb, var(--tdm-warning) 45%, var(--tdm-surface));
+  --ds-color-border-warning-soft-override: color-mix(in srgb, var(--tdm-warning) 45%, var(--tdm-surface));
+  --ds-color-border-warning-subtle: color-mix(in srgb, var(--tdm-warning) 22%, var(--tdm-surface));
+  --ds-color-border-warning-subtle-override: color-mix(in srgb, var(--tdm-warning) 22%, var(--tdm-surface));
+  --ds-color-fg-attention-default: var(--tdm-attention);
+  --ds-color-fg-attention-default-override: var(--tdm-attention);
+  --ds-color-fg-attention-emphasis: color-mix(in srgb, var(--tdm-attention) 65%, #fff);
+  --ds-color-fg-attention-emphasis-override: color-mix(in srgb, var(--tdm-attention) 65%, #fff);
+  --ds-color-fg-attention-muted: var(--tdm-attention);
+  --ds-color-fg-attention-muted-override: var(--tdm-attention);
+  --ds-color-fg-attention-tempered: var(--tdm-attention);
+  --ds-color-fg-attention-tempered-override: var(--tdm-attention);
+  --ds-color-fg-danger-default: var(--tdm-danger);
+  --ds-color-fg-danger-default-override: var(--tdm-danger);
+  --ds-color-fg-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 65%, #fff);
+  --ds-color-fg-danger-emphasis-override: color-mix(in srgb, var(--tdm-danger) 65%, #fff);
+  --ds-color-fg-danger-muted: var(--tdm-danger);
+  --ds-color-fg-danger-muted-override: var(--tdm-danger);
+  --ds-color-fg-default: var(--tdm-text);
+  --ds-color-fg-default-override: var(--tdm-text);
+  --ds-color-fg-insight-default: var(--tdm-insight);
+  --ds-color-fg-insight-default-override: var(--tdm-insight);
+  --ds-color-fg-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 65%, #fff);
+  --ds-color-fg-insight-emphasis-override: color-mix(in srgb, var(--tdm-insight) 65%, #fff);
+  --ds-color-fg-insight-muted: var(--tdm-insight);
+  --ds-color-fg-insight-muted-override: var(--tdm-insight);
+  --ds-color-fg-muted: var(--tdm-text-2);
+  --ds-color-fg-muted-override: var(--tdm-text-2);
+  --ds-color-fg-primary-default: var(--tdm-accent);
+  --ds-color-fg-primary-default-override: var(--tdm-accent);
+  --ds-color-fg-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 65%, #fff);
+  --ds-color-fg-primary-emphasis-override: color-mix(in srgb, var(--tdm-accent) 65%, #fff);
+  --ds-color-fg-primary-muted: var(--tdm-accent);
+  --ds-color-fg-primary-muted-override: var(--tdm-accent);
+  --ds-color-fg-soft: var(--tdm-text-2);
+  --ds-color-fg-soft-override: var(--tdm-text-2);
+  --ds-color-fg-subtle: var(--tdm-text-2);
+  --ds-color-fg-subtle-override: var(--tdm-text-2);
+  --ds-color-fg-success-default: var(--tdm-success);
+  --ds-color-fg-success-default-override: var(--tdm-success);
+  --ds-color-fg-success-emphasis: color-mix(in srgb, var(--tdm-success) 65%, #fff);
+  --ds-color-fg-success-emphasis-override: color-mix(in srgb, var(--tdm-success) 65%, #fff);
+  --ds-color-fg-success-muted: var(--tdm-success);
+  --ds-color-fg-success-muted-override: var(--tdm-success);
+  --ds-color-fg-warning-default: var(--tdm-warning);
+  --ds-color-fg-warning-default-override: var(--tdm-warning);
+  --ds-color-fg-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 65%, #fff);
+  --ds-color-fg-warning-emphasis-override: color-mix(in srgb, var(--tdm-warning) 65%, #fff);
+  --ds-color-fg-warning-muted: var(--tdm-warning);
+  --ds-color-fg-warning-muted-override: var(--tdm-warning);
+  --ds-color-field-bg: var(--tdm-surface-2);
+  --ds-color-field-bg-override: var(--tdm-surface-2);
+  --ds-color-field-border: var(--tdm-border-strong);
+  --ds-color-field-border-focus: var(--tdm-accent);
+  --ds-color-field-border-focus-override: var(--tdm-accent);
+  --ds-color-field-border-override: var(--tdm-border-strong);
+  --ds-color-field-button-bg-hover: var(--tdm-accent-strong);
+  --ds-color-field-button-bg-hover-override: var(--tdm-accent-strong);
+  --ds-color-field-button-fg: var(--tdm-text);
+  --ds-color-field-button-fg-override: var(--tdm-text);
+  --ds-color-field-checked-bg: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-color-field-checked-bg-override: color-mix(in srgb, var(--tdm-accent) 18%, var(--tdm-surface));
+  --ds-color-field-checked-fg: var(--tdm-accent);
+  --ds-color-field-checked-fg-override: var(--tdm-accent);
+  --ds-color-field-checked-label: var(--tdm-text);
+  --ds-color-field-checked-label-override: var(--tdm-text);
+  --ds-color-field-fg: var(--tdm-text);
+  --ds-color-field-fg-override: var(--tdm-text);
+  --ds-color-field-icon-fg: var(--tdm-text-2);
+  --ds-color-field-icon-fg-override: var(--tdm-text-2);
+  --ds-color-field-label-fg: var(--tdm-text-2);
+  --ds-color-field-label-fg-override: var(--tdm-text-2);
+  --ds-color-field-outline-inner: color-mix(in srgb, var(--tdm-accent) 45%, var(--tdm-surface));
+  --ds-color-field-outline-inner-override: color-mix(in srgb, var(--tdm-accent) 45%, var(--tdm-surface));
+  --ds-color-field-outline-outer: var(--tdm-accent);
+  --ds-color-field-outline-outer-override: var(--tdm-accent);
+  --ds-fg-danger-default: var(--tdm-danger);
+  --ds-fg-danger-emphasis: color-mix(in srgb, var(--tdm-danger) 65%, #fff);
+  --ds-fg-danger-muted: var(--tdm-danger);
+  --ds-fg-default: var(--tdm-text);
+  --ds-fg-insight-default: var(--tdm-insight);
+  --ds-fg-insight-emphasis: color-mix(in srgb, var(--tdm-insight) 65%, #fff);
+  --ds-fg-insight-muted: var(--tdm-insight);
+  --ds-fg-muted: var(--tdm-text-2);
+  --ds-fg-primary-default: var(--tdm-accent);
+  --ds-fg-primary-emphasis: color-mix(in srgb, var(--tdm-accent) 65%, #fff);
+  --ds-fg-primary-muted: var(--tdm-accent);
+  --ds-fg-soft: var(--tdm-text-2);
+  --ds-fg-subtle: var(--tdm-text-2);
+  --ds-fg-success-default: var(--tdm-success);
+  --ds-fg-success-emphasis: color-mix(in srgb, var(--tdm-success) 65%, #fff);
+  --ds-fg-success-muted: var(--tdm-success);
+  --ds-fg-warning-default: var(--tdm-warning);
+  --ds-fg-warning-emphasis: color-mix(in srgb, var(--tdm-warning) 65%, #fff);
+  --ds-fg-warning-muted: var(--tdm-warning);
+  --ds-link-bg-color: var(--tdm-accent-strong);
+  --ds-link-bg-color-override: var(--tdm-accent-strong);
+  --ds-link-focus-bg-color: var(--tdm-accent-strong);
+  --ds-link-focus-bg-color-override: var(--tdm-accent-strong);
+  --ds-link-focus-text-decoration-color: var(--tdm-accent-hover);
+  --ds-link-focus-text-decoration-color-override: var(--tdm-accent-hover);
+  --ds-link-hover-fg-color: var(--tdm-accent-hover);
+  --ds-link-hover-fg-color-override: var(--tdm-accent-hover);
+  --ds-link-hover-text-decoration-color: var(--tdm-accent-hover);
+  --ds-link-hover-text-decoration-color-override: var(--tdm-accent-hover);
+  --ds-link-text-decoration-color: var(--tdm-accent);
+  --ds-link-text-decoration-color-override: var(--tdm-accent);
+}

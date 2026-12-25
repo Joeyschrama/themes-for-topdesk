@@ -1,0 +1,32 @@
+# Privacy policy: Dark Mode for TOPdesk
+
+Dark Mode for TOPdesk does not collect, sell or share any data.
+
+## What the extension reads
+
+To apply the theme, it reads the styles and layout of TOPdesk pages inside your browser. On
+`https://*.topdesk.net` this happens by default. On any other address it happens only after you
+enable that domain yourself. Nothing it reads is stored or sent anywhere.
+
+The popup reads the address of the current tab to show whether the theme is enabled for that site.
+
+## What the extension stores
+
+- **Your settings** (on or off, theme, follow system) in your browser's sync storage. If you use
+  browser sync, your browser vendor copies these settings between your own devices.
+- **The active theme name** in the TOPdesk site's local storage, so pages do not flash white while
+  loading.
+
+## Network
+
+The extension sends nothing to the developer or to third parties. It has no analytics, no tracking
+and no remote code.
+
+## Removing your data
+
+Uninstalling the extension removes its settings. The theme name in a site's local storage is removed
+when you clear that site's data.
+
+## Contact
+
+Questions: open an issue at <https://github.com/Joeyschrama/topdesk-dark-mode/issues>.
