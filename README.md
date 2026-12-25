@@ -150,9 +150,9 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
 apply immediately and are saved with your browser's sync storage.
 
-Turn on **New look** for a calmer design of the incident list and card, the asset overview and asset
-card, the TOPdesk Menu, the module pages, drop-down menus, option lists and classic dialogs such as the
-list filter. It is independent of dark mode: an overdue call gets a
+Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
+and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such
+as the list filter, and newer pages built on TOPdesk's design system. It is independent of dark mode: an overdue call gets a
 red stripe and a red target date instead of a fully red line, and actions that are hidden from the
 caller are tinted amber. Layout and workflows stay the same. It is in beta and may need updates when
 TOPdesk changes its pages.
