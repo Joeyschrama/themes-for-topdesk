@@ -113,6 +113,13 @@ chrome.permissions.onRemoved.addListener(async ({ origins = [] }) => {
   }
 });
 chrome.runtime.onInstalled.addListener(sync);
+// First install only: TOPdesk tabs that are already open get the theme without a reload, and a
+// welcome page says where things are. Updates stay quiet.
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'install') return;
+  await inject(['https://*.topdesk.net/*']);
+  await chrome.tabs.create({ url: chrome.runtime.getURL('src/welcome/welcome.html') });
+});
 chrome.runtime.onStartup.addListener(sync);
 
 // The keyboard shortcut switches between dark and not dark, going by what is on screen. When a

@@ -60,7 +60,7 @@
     "message": "Markeer als"
   },
   "markTitle": {
-    "message": "Zet een gekleurd label op deze site, om test en productie uit elkaar te houden"
+    "message": "Zet een gekleurd label op deze site en in de tabbladtitel, om test en productie uit elkaar te houden"
   },
   "markNone": {
     "message": "Geen"
@@ -354,5 +354,77 @@
   },
   "importFailed": {
     "message": "Dat bestand is geen back-up van deze extensie."
+  },
+  "welcomeTitle": {
+    "message": "Welkom bij Themes for TOPdesk"
+  },
+  "welcomeIntro": {
+    "message": "Het staat aan. Kies het thema dat je mooi vindt: je ziet het meteen."
+  },
+  "welcomePick": {
+    "message": "Kies een thema"
+  },
+  "welcomeNext": {
+    "message": "Handig om te weten"
+  },
+  "welcomeOpen": {
+    "message": "Open TOPdesk"
+  },
+  "welcomeOpenHelp": {
+    "message": "Op een topdesk.net-adres werkt het vanzelf. Herlaad een al geopend tabblad als het er nog hetzelfde uitziet."
+  },
+  "welcomeDomain": {
+    "message": "TOPdesk op een eigen domein?"
+  },
+  "welcomePin": {
+    "message": "Houd het bij de hand"
+  },
+  "welcomePinHelp": {
+    "message": "Klik op het puzzelstukje naast de adresbalk en zet Themes for TOPdesk vast op de werkbalk."
+  },
+  "welcomeShortcut": {
+    "message": "Snel wisselen"
+  },
+  "welcomeSettings": {
+    "message": "Meer instellingen"
+  },
+  "aboutHeading": {
+    "message": "Over"
+  },
+  "help": {
+    "message": "Hulp"
+  },
+  "report": {
+    "message": "Probleem melden"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "welcomeDomainHelp": {
+    "message": "Open het, klik op het pictogram van de extensie en kies “Inschakelen op dit domein”."
+  },
+  "welcomeShortcutHelp": {
+    "message": "Met $p1$ zet je de donkere modus aan of uit.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNote": {
+    "message": "Sneltoets: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "version": {
+    "message": "Versie $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

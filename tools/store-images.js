@@ -62,7 +62,7 @@ const capture = (file, title, text) =>
 async function extensionPage(browser, file, ready, settings, width = 340) {
   const context = await browser.newContext({ viewport: { width, height: 600 }, deviceScaleFactor: 2, colorScheme: 'dark', locale: 'en-GB' });
   const messages = require('../_locales/en/messages.json');
-  await context.addInitScript(([stored, words]) => {
+  await context.addInitScript(([stored, words, version]) => {
     window.chrome = {
       i18n: {
         getMessage: (key, values = []) => {
@@ -78,9 +78,10 @@ async function extensionPage(browser, file, ready, settings, width = 340) {
       },
       commands: { getAll: async () => [{ name: 'toggle-dark-mode', shortcut: 'Alt+Shift+D' }] },
       tabs: { query: async () => [{ url: 'https://example.topdesk.net/tas/secure/' }] },
-      permissions: { contains: async () => true }
+      permissions: { contains: async () => true },
+      runtime: { getManifest: () => ({ version }) }
     };
-  }, [settings, messages]);
+  }, [settings, messages, require('../manifest.json').version]);
   const tab = await context.newPage();
   await tab.goto(pathToFileURL(path.join(ROOT, file)).href);
   await tab.waitForSelector(ready, { state: 'attached' });

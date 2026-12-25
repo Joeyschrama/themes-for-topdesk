@@ -184,7 +184,12 @@ input:disabled {
   font-weight: 600;
 }
 
+a {
+  color: var(--accent);
+}
+
 .times,
+.links,
 .buttons {
   justify-content: flex-start;
 }
