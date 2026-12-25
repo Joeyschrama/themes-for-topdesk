@@ -9,7 +9,7 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 **Description**
 
-> Calm, readable dark and light themes for TOPdesk, with an optional new look.
+> Dark mode, light themes and more for TOPdesk: calm, readable colours, with an optional new look.
 >
 > - Eight dark themes, from a soft charcoal to OLED black and high contrast
 > - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
@@ -65,5 +65,5 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 Draw them with `node tools/store-images.js`; they are written to `screenshots/store/`.
 
-- **Screenshots** (at least one, 1280x800): use made-up data only.
+- **Screenshots** (1280x800, at most five): use `01`, `03`, `04`, `05` and `06`, which show made-up data only.
 - **Small promo tile** (440x280): optional, but listings without one are ranked lower.

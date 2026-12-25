@@ -6,7 +6,7 @@ Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla a
 
 | What | File |
 |------|------|
-| Package | `topdesk-dark-mode-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
+| Package | `themes-for-topdesk-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
 | Screenshots, 1280x800 | `screenshots/store/01` to `06` (made-up data, English) |
 
 The icon comes from the package. Draw the images with `node tools/store-images.js`.
@@ -57,7 +57,7 @@ Temporary add-ons disappear when Firefox closes.
 
 ## Fields
 
-- **Name:** `Dark Mode for TOPdesk`
+- **Name:** `Themes for TOPdesk`
 - **Category:** Appearance
 - **Tags:** pick any that fit, such as dark mode or dark theme
 - **Support website:** `https://github.com/Joeyschrama/topdesk-dark-mode/issues`
@@ -70,14 +70,14 @@ Temporary add-ons disappear when Firefox closes.
 **Summary** (250 characters at most)
 
 ```text
-Calm, readable themes for TOPdesk: eight dark, seven light, Test and Live markers and an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
+Dark mode, light themes and more for TOPdesk: eight dark, seven light, Test and Live markers and an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
 ```
 
 **Description**
 
 ```text
-Calm, readable themes for **TOPdesk**, the service desk and ITSM tool: dark, light and an
-optional new look.
+Dark mode, light themes and more for **TOPdesk**, the service desk and ITSM tool: calm, readable
+colours, with an optional new look.
 
 - Eight dark themes, from a soft charcoal to OLED black and high contrast
 - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
@@ -136,14 +136,14 @@ The listing can be translated separately from the extension. If the edit page le
 **Summary**
 
 ```text
-Rustige thema's voor TOPdesk: acht donkere, zeven lichte, test- en productielabels en een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
+Donkere modus, lichte thema's en meer voor TOPdesk: acht donkere, zeven lichte, test- en productielabels en een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
 ```
 
 **Description**
 
 ```text
-Rustige, goed leesbare donkere en lichte thema's voor **TOPdesk**, de servicedesk- en ITSM-tool,
-met een optioneel nieuw design.
+Donkere modus, lichte thema's en meer voor **TOPdesk**, de servicedesk- en ITSM-tool: rustige,
+goed leesbare kleuren, met een optioneel nieuw design.
 
 - Acht donkere thema's, van zacht antraciet tot OLED-zwart en hoog contrast
 - Zeven lichte thema's, van warm papier tot hoog contrast, of de eigen kleuren van TOPdesk

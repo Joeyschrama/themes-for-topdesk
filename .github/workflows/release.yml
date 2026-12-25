@@ -33,7 +33,7 @@ jobs:
           jq 'del(.browser_specific_settings) | del(.background.scripts)' manifest.json > build/chromium/manifest.json
           jq 'del(.background.service_worker) | del(.minimum_chrome_version)' manifest.json > build/firefox/manifest.json
           for browser in chromium firefox; do
-            (cd "build/$browser" && zip -qr "../../dist/topdesk-dark-mode-$GITHUB_REF_NAME-$browser.zip" .)
+            (cd "build/$browser" && zip -qr "../../dist/themes-for-topdesk-$GITHUB_REF_NAME-$browser.zip" .)
           done
 
       - name: Publish GitHub release
