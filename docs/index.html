@@ -21,6 +21,11 @@
     .actions a:hover { border-color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+    .switch { position: sticky; top: 10px; z-index: 2; display: flex; align-items: center; gap: 10px; width: max-content; margin-top: 36px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); cursor: pointer; font-weight: 600; }
+    .switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .switch + h2 { margin-top: 24px; }
+    body:has(#newlook:checked) .compare .plain, body:has(#newlook:not(:checked)) .compare .new { visibility: hidden; }
+
     .compare { --pos: 50%; position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
     .compare:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
     .compare img { display: block; width: 100%; height: auto; pointer-events: none; }
@@ -39,16 +44,19 @@
   <main>
     <h1>TOPdesk, before and after</h1>
     <p>Drag across a picture, or focus it and use the arrow keys. The right side shows the extension
-      with the Slate Dark theme and the opt-in New look (beta, since version 1.1.0).</p>
+      with the Slate Dark theme. The checkbox turns the opt-in New look (beta, since version 1.1.0) on and off.</p>
     <div class="actions">
       <a href="https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest">Download</a>
       <a href="https://github.com/Joeyschrama/topdesk-dark-mode">Source and install steps</a>
     </div>
 
+    <label class="switch"><input type="checkbox" id="newlook" checked> New look (beta)</label>
+
     <h2>Incident card</h2>
     <figure class="compare">
       <img src="images/compare/card-before.png" width="1512" height="788" alt="An incident card in standard TOPdesk">
-      <img class="after" src="images/compare/card-after.png" width="1512" height="788" alt="The same incident card with the extension">
+      <img class="after plain" src="images/compare/card-dark.png" width="1512" height="788" alt="The same incident card in dark mode, without the New look">
+      <img class="after new" src="images/compare/card-after.png" width="1512" height="788" alt="The same incident card in dark mode, with the New look">
       <span class="tag left">Standard TOPdesk</span>
       <span class="tag right">With the extension</span>
       <span class="divider" aria-hidden="true"></span>
@@ -58,7 +66,8 @@
     <h2>Incident list</h2>
     <figure class="compare">
       <img src="images/compare/list-before.png" width="1512" height="788" alt="An incident list in standard TOPdesk">
-      <img class="after" src="images/compare/list-after.png" width="1512" height="788" alt="The same incident list with the extension">
+      <img class="after plain" src="images/compare/list-dark.png" width="1512" height="788" alt="The same incident list in dark mode, without the New look">
+      <img class="after new" src="images/compare/list-after.png" width="1512" height="788" alt="The same incident list in dark mode, with the New look">
       <span class="tag left">Standard TOPdesk</span>
       <span class="tag right">With the extension</span>
       <span class="divider" aria-hidden="true"></span>

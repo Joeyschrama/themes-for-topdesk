@@ -30,7 +30,7 @@
 
 <p align="center">
   <a href="https://joeyschrama.github.io/topdesk-dark-mode/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
-  <br><strong><a href="https://joeyschrama.github.io/topdesk-dark-mode/">Try the interactive slider</a></strong>
+  <br><strong><a href="https://joeyschrama.github.io/topdesk-dark-mode/">Try the interactive slider, with or without the New look</a></strong>
 </p>
 
 <p align="center">
@@ -70,18 +70,18 @@
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="docs/images/incident-card.png"><img src="docs/images/incident-card.png" alt="Incident card in Slate Dark"></a>
-      <br><sub>Incident card, Slate Dark</sub>
+      <a href="docs/images/incident-card.png"><img src="docs/images/incident-card.png" alt="Incident card with the New look in Slate Dark"></a>
+      <br><sub>New look with Slate Dark</sub>
     </td>
     <td width="50%" align="center">
-      <a href="docs/images/incident-list.png"><img src="docs/images/incident-list.png" alt="Incident list in Nordic Frost"></a>
-      <br><sub>Incident list, Nordic Frost</sub>
+      <a href="docs/images/incident-list.png"><img src="docs/images/incident-list.png" alt="Incident list with the New look in Nordic Frost"></a>
+      <br><sub>New look with Nordic Frost</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="docs/images/incident-card-espresso.png"><img src="docs/images/incident-card-espresso.png" alt="Incident card in Warm Espresso"></a>
-      <br><sub>Incident card, Warm Espresso</sub>
+      <a href="docs/images/incident-card-espresso.png"><img src="docs/images/incident-card-espresso.png" alt="Incident card with the New look in Warm Espresso"></a>
+      <br><sub>New look with Warm Espresso</sub>
     </td>
     <td width="50%" align="center">
       <a href="docs/images/homepage.png"><img src="docs/images/homepage.png" alt="Homepage in Slate Dark"></a>
