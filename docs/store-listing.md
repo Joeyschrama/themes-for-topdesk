@@ -65,5 +65,5 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 Draw them with `node tools/store-images.js`; they are written to `screenshots/store/`.
 
-- **Screenshots** (1280x800, at most five): use `01`, `03`, `04`, `05` and `06`, which show made-up data only.
+- **Screenshots** (1280x800, at most five): use `01` to `05`, which show made-up data only.
 - **Small promo tile** (440x280): optional, but listings without one are ranked lower.
