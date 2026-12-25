@@ -124,7 +124,10 @@
     if (theme) TDM.element(el);
     const tag = el.localName;
     if (tag === 'img' || (tag === 'input' && el.type === 'image')) {
-      if (theme) TDM.icon(el);
+      if (theme) {
+        TDM.icon(el);
+        TDM.chart(el);
+      }
     } else if (el.shadowRoot) adopt(el.shadowRoot);
     else if (tag.includes('-') && !el.matches(':defined')) pending.set(el, 0);
   }

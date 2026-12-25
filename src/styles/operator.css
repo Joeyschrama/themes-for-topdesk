@@ -178,9 +178,9 @@
 
 /* ---------- Report and KPI charts ---------- */
 
-/* TOPdesk draws them on the server, so plot, legend and labels are all pixels. Flip the lightness
-   and turn the hue back: series keep roughly their colour. Light presets set the filter to none. */
-:root[data-tdm] td.reportimage > img {
+/* TOPdesk draws them on the server, so plot, legend and labels are all pixels. The filter comes
+   from src/recolor.js. Light presets leave the charts alone. */
+:root[data-tdm]:not([data-tdm^="light-"]) td.reportimage > img {
   border-radius: 8px;
-  filter: var(--tdm-tile-filter);
+  filter: url("#tdm-chart");
 }
