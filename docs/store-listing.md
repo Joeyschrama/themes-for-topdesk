@@ -9,9 +9,10 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 **Description**
 
-> A calm, readable dark theme for TOPdesk, with an optional new look.
+> Calm, readable dark and light themes for TOPdesk, with an optional new look.
 >
-> - Eight themes, from a soft charcoal to OLED black and high contrast
+> - Eight dark themes, from a soft charcoal to OLED black and high contrast
+> - Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
 > - Switches instantly, or follows your system's light and dark setting
 > - Covers grids, cards, menus, rich-text editors and HTML e-mail
 > - Keeps SLA warnings, status colours, avatars and photos recognisable
@@ -29,13 +30,13 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 
 **Single purpose**
 
-> Restyle TOPdesk pages: an accessible dark theme and an optional cleaner look.
+> Restyle TOPdesk pages: accessible dark and light themes and an optional cleaner look.
 
 **Permission justifications**
 
 | Permission | Justification |
 |------------|---------------|
-| `storage` | Saves the on/off switch, chosen theme, follow-system setting and new-look switch. |
+| `storage` | Saves the on/off switch, the chosen dark and light themes, the follow-system setting and the new-look switch. |
 | `activeTab` | Reads the current tab's address when the popup is opened, to show and change whether the theme is enabled for that site. |
 | `scripting` | Registers the theme's own bundled scripts and styles for TOPdesk domains that the user enables. |
 | Host `https://*.topdesk.net/*` | TOPdesk's hosted service. The theme restyles these pages. |
@@ -53,6 +54,8 @@ Copy these into the Developer Dashboard. The name and summary come from `manifes
 > the page straight away. The "New look" switch in the popup is made for TOPdesk; elsewhere it only changes heading fonts.
 
 ## Images
+
+Draw them with `node tools/store-images.js`; they are written to `screenshots/store/`.
 
 - **Screenshots** (at least one, 1280x800): use made-up data only.
 - **Small promo tile** (440x280): optional, but listings without one are ranked lower.

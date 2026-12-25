@@ -7,9 +7,9 @@ Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla a
 | What | File |
 |------|------|
 | Package | `topdesk-dark-mode-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/topdesk-dark-mode/releases/latest) |
-| Screenshots, 1280x800 | `screenshots/store/01` to `05`, plus one of the new look (invented data, English) |
+| Screenshots, 1280x800 | `screenshots/store/01` to `06` (made-up data, English) |
 
-The icon comes from the package.
+The icon comes from the package. Draw the images with `node tools/store-images.js`.
 
 **Do not submit 1.1.0 to Firefox.** In it, a domain you enable yourself turns light again after a
 reload. Publish a newer release first.
@@ -21,7 +21,8 @@ reload. Publish a newer release first.
 3. Open TOPdesk. If it stays light, open the popup and click **Allow access**.
 4. Check the homepage, an incident list, an incident card and its editor. Do not save anything while
    testing.
-5. In the popup, switch themes, turn dark mode off and on, and try **Follow system theme**.
+5. In the popup, switch dark themes, turn dark mode off, pick a few under **Light themes**, choose **TOPdesk**
+   there for the original colours, and try **Follow system theme**.
 6. Reload a TOPdesk tab: it should not flash white.
 7. Turn **New look** on and check a list, a card, the TOPdesk Menu, a drop-down list and the filter
    window, with dark mode on and off.
@@ -58,16 +59,17 @@ Temporary add-ons disappear when Firefox closes.
 **Summary** (250 characters at most)
 
 ```text
-A calm, readable dark theme for TOPdesk with eight presets, plus an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
+Calm, readable themes for TOPdesk: eight dark, seven light, plus an optional new look (beta). Works on *.topdesk.net and on your own TOPdesk domain. No account, no tracking, no data collection. Unofficial community project.
 ```
 
 **Description**
 
 ```text
-A calm, readable dark theme for **TOPdesk**, the service desk and ITSM tool, with an optional new
-look.
+Calm, readable themes for **TOPdesk**, the service desk and ITSM tool: dark, light and an
+optional new look.
 
-- Eight themes, from a soft charcoal to OLED black and high contrast
+- Eight dark themes, from a soft charcoal to OLED black and high contrast
+- Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
 - Switches instantly, or follows your system's light and dark setting
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
@@ -89,7 +91,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, switch between the eight themes, or turn dark mode off.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme.
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
@@ -102,8 +104,7 @@ The code is plain JavaScript and CSS with no build step, minification or third-p
 **Version notes**
 
 ```text
-Adds "New look" (beta), an optional cleaner design that is off by default. The dark theme works as
-before.
+Adds seven light themes and "New look" (beta), an optional cleaner design that is off by default.
 ```
 
 ## Dutch listing
@@ -114,16 +115,17 @@ The listing can be translated separately from the extension. If the edit page le
 **Summary**
 
 ```text
-Een rustig, goed leesbaar donker thema voor TOPdesk met acht varianten, plus een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
+Rustige, goed leesbare thema's voor TOPdesk: acht donkere, zeven lichte en een nieuw design (bèta). Werkt op *.topdesk.net en op je eigen TOPdesk-domein. Geen account, geen tracking, geen dataverzameling. Onofficieel communityproject.
 ```
 
 **Description**
 
 ```text
-Een rustig, goed leesbaar donker thema voor **TOPdesk**, de servicedesk- en ITSM-tool, met een
-optioneel nieuw design.
+Rustige, goed leesbare donkere en lichte thema's voor **TOPdesk**, de servicedesk- en ITSM-tool,
+met een optioneel nieuw design.
 
-- Acht thema's, van zacht antraciet tot OLED-zwart en hoog contrast
+- Acht donkere thema's, van zacht antraciet tot OLED-zwart en hoog contrast
+- Zeven lichte thema's, van warm papier tot hoog contrast, of de eigen kleuren van TOPdesk
 - Schakelt direct om, of volgt de licht/donker-instelling van je systeem
 - Werkt in overzichten, kaarten, menu's, tekstverwerkers en HTML-mail
 - SLA-waarschuwingen, statuskleuren, avatars en foto's blijven herkenbaar

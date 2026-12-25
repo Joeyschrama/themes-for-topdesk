@@ -10,7 +10,9 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 | Extension logo, 300x300 | `screenshots/store/edge-logo-300.png` |
 | Small promo tile, 440x280 | `screenshots/store/promo-tile-440x280.png` |
 | Large promo tile, 1400x560 | `screenshots/store/edge-promo-1400x560.png` |
-| Screenshots, 1280x800 | `screenshots/store/01` to `05`, plus one of the new look (invented data, English) |
+| Screenshots, 1280x800 | `screenshots/store/01` to `06` (made-up data, English) |
+
+Draw the images with `node tools/store-images.js`.
 
 ## Test before you submit
 
@@ -18,7 +20,8 @@ Publishing is free. Dashboard: <https://partner.microsoft.com/dashboard/microsof
 2. Unzip the package. Click **Load unpacked** and pick that folder.
 3. Open TOPdesk and check the homepage, an incident list, an incident card and its editor. Do not
    save anything while testing.
-4. In the popup, switch themes, turn dark mode off and on, and try **Follow system theme**.
+4. In the popup, switch dark themes, turn dark mode off, pick a few under **Light themes**, choose **TOPdesk**
+   there for the original colours, and try **Follow system theme**.
 5. Reload a TOPdesk tab: it should not flash white.
 6. Turn **New look** on and check a list, a card, the TOPdesk Menu, a drop-down list and the filter
    window, with dark mode on and off.
@@ -53,13 +56,13 @@ is public.
 **Single purpose**
 
 ```text
-Restyle TOPdesk pages: an accessible dark theme and an optional cleaner look.
+Restyle TOPdesk pages: accessible dark and light themes and an optional cleaner look.
 ```
 
 **storage**
 
 ```text
-Saves the on/off switch, chosen theme, follow-system setting and new-look switch.
+Saves the on/off switch, the chosen dark and light themes, the follow-system setting and the new-look switch.
 ```
 
 **activeTab**
@@ -89,9 +92,10 @@ TOPdesk's hosted service runs on *.topdesk.net, and the theme restyles those pag
 **Description**
 
 ```text
-A calm, readable dark theme for TOPdesk, the service desk and ITSM tool, with an optional new look.
+Calm, readable dark and light themes for TOPdesk, the service desk and ITSM tool, with an optional new look.
 
-- Eight themes, from a soft charcoal to OLED black and high contrast
+- Eight dark themes, from a soft charcoal to OLED black and high contrast
+- Seven light themes, from warm paper to high contrast, or TOPdesk's own colours
 - Switches instantly, or follows your system's light and dark setting
 - Covers grids, cards, menus, rich-text editors and HTML e-mail
 - Keeps SLA warnings, status colours, avatars and photos recognisable
@@ -130,7 +134,7 @@ The extension only changes pages of TOPdesk, a service management product that n
 
 1. Open any https website and click the extension icon.
 2. Click "Enable on this domain" and accept the permission prompt. The page turns dark.
-3. In the popup, switch between the eight themes, or turn dark mode off.
+3. In the popup, pick any of the eight dark themes. Turn dark mode off and pick a light theme.
 4. Click "Remove this domain". The page returns to normal and the permission is revoked.
 
 "New look" is made for TOPdesk; on other sites it only changes heading fonts.
