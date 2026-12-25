@@ -34,6 +34,24 @@ function contentPage() {
   return { root, listeners };
 }
 
+// background.js with fake browser APIs; returns its shortcut handler and the stored settings
+function background() {
+  const stored = {};
+  let command;
+  const event = { addListener() {} };
+  const chrome = {
+    runtime: { getManifest: () => JSON.parse(source('manifest.json')), onInstalled: event, onStartup: event },
+    permissions: { onAdded: event, onRemoved: event },
+    commands: { onCommand: { addListener: (listener) => { command = listener; } } },
+    storage: { sync: {
+      get: async (defaults) => ({ ...defaults, ...stored }),
+      set: async (values) => { Object.assign(stored, values); }
+    } }
+  };
+  vm.runInNewContext(source('src/background.js'), { chrome, console });
+  return { command, stored };
+}
+
 (async () => {
   // Printing uses TOPdesk's own colours, and the theme returns afterwards
   const { root, listeners } = contentPage();
@@ -43,6 +61,16 @@ function contentPage() {
   assert.strictEqual(root.dataset.tdm, undefined);
   listeners.afterprint();
   assert.strictEqual(root.dataset.tdm, 'slate');
+
+  // The keyboard shortcut declared in the manifest flips the switch, and nothing else does
+  const { command, stored } = background();
+  const [name] = Object.keys(JSON.parse(source('manifest.json')).commands);
+  await command(name);
+  assert.strictEqual(stored.enabled, false);
+  await command(name);
+  assert.strictEqual(stored.enabled, true);
+  await command('something-else');
+  assert.strictEqual(stored.enabled, true);
 
   console.log('Feature checks passed.');
 })();

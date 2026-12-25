@@ -77,4 +77,11 @@ chrome.permissions.onRemoved.addListener(async ({ origins = [] }) => {
 chrome.runtime.onInstalled.addListener(sync);
 chrome.runtime.onStartup.addListener(sync);
 
+// The keyboard shortcut is the popup's "Enable dark mode" switch.
+chrome.commands?.onCommand.addListener(async (command) => { // no commands on Firefox for Android
+  if (command !== 'toggle-dark-mode') return;
+  const { enabled } = await chrome.storage.sync.get({ enabled: true });
+  await chrome.storage.sync.set({ enabled: !enabled });
+});
+
 if (typeof module === 'object') module.exports = { isBroad, isCustom }; // for the tests

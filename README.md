@@ -45,7 +45,7 @@
 
 - **Eight dark themes,** from a soft charcoal to OLED black and high contrast.
 - **Seven light themes,** from warm paper to black-on-white high contrast, or TOPdesk's own colours.
-- **Instant switching** across all open tabs and frames, without reloading.
+- **Instant switching** across all open tabs and frames, without reloading, also with **Alt+Shift+D**.
 - **Follows your system,** if you like: dark only when your operating system is dark.
 - **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and incoming
   HTML e-mail.
@@ -170,6 +170,10 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
 apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
 under **Dark themes** and **Light themes**.
+
+Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. To change the keys, open
+`chrome://extensions/shortcuts` (`edge://extensions/shortcuts`), or in Firefox the gear menu on
+`about:addons` > **Manage Extension Shortcuts**.
 
 Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
 and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such

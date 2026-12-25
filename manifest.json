@@ -18,6 +18,12 @@
       "32": "icons/icon32.png"
     }
   },
+  "commands": {
+    "toggle-dark-mode": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Turn dark mode on or off"
+    }
+  },
   "permissions": ["storage", "scripting", "activeTab"],
   "host_permissions": ["https://*.topdesk.net/*"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],

@@ -257,7 +257,8 @@ button.secondary:hover {
 }
 
 [hidden],
-p:empty {
+p:empty,
+small:empty {
   display: none !important;
 }
 

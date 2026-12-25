@@ -64,6 +64,13 @@ async function initSettings() {
   showGroup();
 }
 
+// The browser may leave the shortcut unassigned, or the user may have changed it.
+async function initShortcut() {
+  const commands = (await chrome.commands?.getAll()) || [];
+  const shortcut = commands.find(({ name }) => name === 'toggle-dark-mode')?.shortcut;
+  if (shortcut) $('shortcut').textContent = `Shortcut: ${shortcut}`;
+}
+
 async function initDomain() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let url;
@@ -114,4 +121,5 @@ async function initDomain() {
 }
 
 initSettings();
+initShortcut();
 initDomain();
