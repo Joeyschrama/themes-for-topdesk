@@ -47,16 +47,40 @@ const page = (width, height, css, body) => ({
 const footnote = '<small>Unofficial community project. All names and data shown are made up.</small>';
 const header = (title, text) => `<header><h1>${title}</h1><p>${text}</p></header>${footnote}`;
 const SHOT = `
-  header { padding: 38px 80px 0; }
-  h1 { font-size: 40px; line-height: 1.15; }
+  header { padding: 36px 48px 0; text-align: center; }
+  h1 { font-size: 42px; line-height: 1.15; }
   p { margin-top: 8px; font-size: 19px; }
-  small { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #6f7d92; }
-  .frame { position: absolute; left: 80px; top: 160px; width: 1120px; border: 1px solid #38445a; border-radius: 12px; overflow: hidden;
-           box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
-  .frame img { display: block; width: 100%; }
+  small { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-size: 12px; color: #6f7d92; }
+  .window { position: absolute; left: 48px; top: 164px; width: 1184px; border: 1px solid #3b4862; border-radius: 14px; overflow: hidden;
+            background: #1b2333; box-shadow: 0 34px 70px rgba(0, 0, 0, 0.6), 0 0 120px rgba(76, 154, 255, 0.16); }
+  .bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a5772; }
+  .bar span { margin: 0 auto; padding: 4px 90px; border-radius: 7px; background: #121826; font-size: 12px; color: #93a1ba; transform: translateX(-26px); }
+  .view { position: relative; }
+  .view img { display: block; width: 100%; }
+  .view .over { position: absolute; inset: 0; }
+  .view b { position: absolute; bottom: 26px; padding: 10px 22px; border-radius: 999px; font-size: 17px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
 `;
-const capture = (file, title, text) =>
-  page(1280, 800, SHOT, `${header(title, text)}<div class="frame"><img src="${dataUrl(file)}"></div>`);
+const frame = (content) =>
+  `<div class="window"><div class="bar"><i></i><i></i><i></i><span>yourcompany.topdesk.net</span></div><div class="view">${content}</div></div>`;
+const img = (file, extra = '') => `<img src="${dataUrl(file)}" ${extra}>`;
+const capture = (file, title, text) => page(1280, 800, SHOT, `${header(title, text)}${frame(img(file))}`);
+
+// Enlarged pieces of the list, laid over the empty preview panes underneath it
+const zoom = (file, position, [x, y, width, height], scale = 1.2) =>
+  `<div class="zoom" style="${position};width:${width * scale}px;height:${height * scale}px"><img src="${dataUrl(file)}"
+    style="width:${1568 * scale}px;margin:${-y * scale}px 0 0 ${-x * scale}px"></div>`;
+const list = (file, title, text) => page(1280, 800, SHOT + `
+  .zoom { position: absolute; top: 527px; overflow: hidden; border: 2px solid #4c9aff; border-radius: 14px; box-shadow: 0 26px 50px rgba(0, 0, 0, 0.6); }
+  .zoom img { display: block; max-width: none; }
+`, `${header(title, text)}${frame(img(file))}${zoom(file, 'left:92px', [178, 105, 440, 166])}${zoom(file, 'right:92px', [948, 105, 406, 166])}`);
+
+// Standard TOPdesk on the left of a slanted line, the extension on the right
+const compare = (before, after) => `${img(before)}
+  ${img(after, 'class="over" style="clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"')}
+  <svg class="over" viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%"><line x1="57" y1="0" x2="43" y2="100" stroke="#4c9aff" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+  <b style="left:22%;background:#fff;color:#16202e">Standard TOPdesk</b><b style="right:14%;background:#4c9aff;color:#08111f">With the extension</b>`;
+const beforeAfter = (kind) => compare(`docs/images/compare/${kind}-before.png`, `docs/images/compare/${kind}-after.png`);
 
 // An extension page as it looks with the given settings, as an image
 async function extensionPage(browser, file, ready, settings, width = 340) {
@@ -155,6 +179,15 @@ async function readmeImages(browser) {
   for (const [name, src] of Object.entries(pictures)) {
     fs.writeFileSync(path.join(ROOT, 'docs/images', `${name}.png`), Buffer.from(src.split(',')[1], 'base64'));
   }
+  const context = await browser.newContext({ viewport: { width: 1568, height: 698 } });
+  const tab = await context.newPage();
+  for (const kind of ['card', 'list']) {
+    const css = `.view { position: relative; } .view img { display: block; width: 100%; } .over { position: absolute; inset: 0; }
+      b { position: absolute; bottom: 34px; padding: 14px 30px; border-radius: 999px; font-size: 24px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }`;
+    await tab.setContent(page(1568, 698, css, `<div class="view">${beforeAfter(kind)}</div>`).html);
+    await tab.screenshot({ path: path.join(ROOT, 'docs/images', `before-after-${kind}.png`) });
+  }
+  await context.close();
 }
 
 async function main() {
@@ -163,12 +196,12 @@ async function main() {
   const images = {
     '01-incident-card': capture('docs/images/incident-card.png', 'TOPdesk, easy on the eyes',
       'A calm dark theme, down to cards, editors and incoming e-mail.'),
-    '02-incident-list': capture('docs/images/incident-list.png', 'Nothing important gets lost',
+    '02-incident-list': list('docs/images/incident-list.png', 'Nothing important gets lost',
       'Overdue calls and status colours stay recognisable.'),
-    '03-before-after': capture('docs/images/before-after-card.png', 'Before and after',
-      'Standard TOPdesk on the left, the extension on the right.'),
+    '03-before-after': page(1280, 800, SHOT, `${header('Before and after',
+      'The same ticket, the same layout. Only easier to look at.')}${frame(beforeAfter('card'))}`),
     '04-themes': await popupShot(browser),
-    '05-new-look': capture('docs/images/new-look-list.png', 'A new look, if you want one',
+    '05-new-look': list('docs/images/new-look-list.png', 'A new look, if you want one',
       'An optional cleaner design (beta) that also works without dark mode.'),
     '06-settings': await settingsShot(browser),
     'promo-tile-440x280': tile(440, 280, 1),
