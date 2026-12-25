@@ -96,8 +96,8 @@
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the theme picker and the current site">
-      <br><sub>The popup</sub>
+      <img src="docs/images/popup.png" width="240" alt="The popup with the on/off switch, the theme previews, the settings and the current site">
+      <br><sub>The popup, in English or Dutch to match your browser</sub>
     </td>
   </tr>
 </table>

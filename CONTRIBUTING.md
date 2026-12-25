@@ -31,8 +31,10 @@ and no screenshots of production data. Replace text with dummy values before pas
 
 ## Add a theme preset
 
-Add its colours to `src/styles/tokens.css` (only what differs from Slate) and its name to
-`src/themes.js`. The popup picks it up, and the tests check that it is readable.
+Add its colours to `src/styles/tokens.css` (only what differs from Slate) and its id to
+`src/themes.js`. Give it a name and a short description in `_locales/en/messages.json` and
+`_locales/nl/messages.json` (`theme_<id>` and `about_<id>`, with `_` for `-`). The popup picks it up,
+and the tests check that it is readable and that both languages have it.
 
 The id of a light preset starts with `light-`. It inherits from the shared light block in
 `tokens.css`, so give it all its surface, text, accent and menu colours.
