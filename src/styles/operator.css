@@ -184,3 +184,8 @@
   border-radius: 8px;
   filter: url("#tdm-chart");
 }
+
+/* Promo cards fade to a literal white inside a shorthand with var(), which cannot be translated */
+:root[data-tdm]:where(:not([data-tdm^="light-"])) .promo-card {
+  background: linear-gradient(to bottom, var(--ds-color-bg-attention-soft), var(--tdm-surface)) !important;
+}
