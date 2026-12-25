@@ -111,12 +111,12 @@
 }
 
 :root[data-tdm] .selected {
-  background-color: color-mix(in srgb, var(--tdm-accent) 24%, var(--tdm-surface)) !important;
+  background-color: color-mix(in srgb, var(--tdm-accent) 16%, var(--tdm-surface)) !important;
   color: var(--tdm-text);
 }
 
 :root[data-tdm] .selected.nofocus {
-  background-color: color-mix(in srgb, var(--tdm-accent) 14%, var(--tdm-surface)) !important;
+  background-color: color-mix(in srgb, var(--tdm-accent) 10%, var(--tdm-surface)) !important;
 }
 
 /* SLA breaches must stay unmistakable, also inside a selected row */

@@ -67,6 +67,12 @@
   outline-offset: -1px;
 }
 
+/* On the filled button an accent ring would not show: it goes inside, in the label's colour */
+:root[data-tdm] a.button.preferred:focus-visible {
+  outline-color: var(--tdm-on-accent);
+  outline-offset: -3px;
+}
+
 /* Autofill otherwise paints inputs pale yellow */
 :root[data-tdm] input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 100px var(--tdm-surface-2) inset !important;

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="settingsPage">Dark Mode for TOPdesk: settings</title>
+  <link rel="icon" href="../../icons/icon48.png">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/accent.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1 data-i18n="settings">Settings</h1>
+        <p class="hint">Dark Mode for TOPdesk</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="accentHeading">
+      <h2 id="accentHeading" data-i18n="accentHeading">Accent colour</h2>
+      <label class="row">
+        <span><span data-i18n="ownAccent">Your own accent colour</span><small data-i18n="ownAccentHelp">For links, buttons and selections, in every theme</small></span>
+        <input type="checkbox" role="switch" id="ownAccent">
+      </label>
+      <div class="row">
+        <input type="range" id="hue" min="0" max="359" step="1" aria-label="Hue" data-i18n-label="hue">
+      </div>
+      <div class="row sample" aria-hidden="true">
+        <span class="link" data-i18n="sampleLink">A link</span>
+        <span class="selected" data-i18n="sampleSelected">A selected row</span>
+        <span class="button" data-i18n="sampleButton">A button</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="scheduleHeading">
+      <h2 id="scheduleHeading" data-i18n="scheduleHeading">Day and night</h2>
+      <label class="row">
+        <span><span data-i18n="useSchedule">Dark on a schedule</span><small data-i18n="useScheduleHelp">Your light theme by day, your dark theme at night</small></span>
+        <input type="checkbox" role="switch" id="schedule">
+      </label>
+      <div class="row times">
+        <label><span data-i18n="darkFrom">Dark from</span> <input type="time" id="darkFrom" required></label>
+        <label><span data-i18n="darkUntil">until</span> <input type="time" id="darkUntil" required></label>
+      </div>
+      <p class="row hint" id="scheduleNote" role="status"></p>
+    </section>
+
+    <section aria-labelledby="backupHeading">
+      <h2 id="backupHeading" data-i18n="backupHeading">Backup</h2>
+      <p class="row hint" data-i18n="backupHelp">Save your settings, themes per site and site labels to a file, or bring them back. Access to your own domains is not in the file: allow it again from the popup.</p>
+      <div class="row buttons">
+        <button type="button" id="export" data-i18n="exportSettings">Export settings</button>
+        <button type="button" id="import" data-i18n="importSettings">Import settings</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="row hint" id="backupStatus" role="status"></p>
+    </section>
+  </main>
+
+  <script src="../themes.js"></script>
+  <script src="../schedule.js"></script>
+  <script src="backup.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

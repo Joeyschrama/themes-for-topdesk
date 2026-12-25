@@ -1,0 +1,238 @@
+/*
+ * The settings page wears the theme that is on, like the popup. The fallbacks are TOPdesk's
+ * own light colours.
+ */
+:root {
+  color-scheme: light;
+  background: #f3f5f6;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  --bg: var(--tdm-bg, #f3f5f6);
+  --surface: var(--tdm-surface, #ffffff);
+  --surface-2: var(--tdm-surface-2, #edf1f3);
+  --border: var(--tdm-border, #d5dde1);
+  --control: var(--tdm-border-strong, #6b7a84);
+  --text: var(--tdm-text, #1b2a32);
+  --text-2: var(--tdm-text-2, #506069);
+  --accent: var(--tdm-accent, #046a94);
+  --on-accent: var(--tdm-on-accent, #ffffff);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+h2 {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+section {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+
+small {
+  display: block;
+}
+
+small,
+.hint {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+label {
+  cursor: pointer;
+}
+
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--control);
+  transition: transform 0.15s;
+}
+
+input[role="switch"]:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+input[role="switch"]:checked::after {
+  background: var(--on-accent);
+  transform: translateX(16px);
+}
+
+/* The colour wheel, rolled out flat */
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin: 4px 0;
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  background: linear-gradient(to right in oklch longer hue, oklch(0.7 0.12 0), oklch(0.7 0.12 359));
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: oklch(0.6 0.13 var(--tdm-hue, 250));
+  box-shadow: 0 0 0 1px #333;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: oklch(0.6 0.13 var(--tdm-hue, 250));
+  box-shadow: 0 0 0 1px #333;
+}
+
+input:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.sample {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.sample .link {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.sample .selected {
+  padding: 5px 12px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+
+.sample .button {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.times,
+.buttons {
+  justify-content: flex-start;
+}
+
+input[type="time"],
+button {
+  padding: 6px 10px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  padding: 7px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--surface-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.row:empty,
+[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  input[role="switch"]::after {
+    background: CanvasText;
+  }
+
+  input[role="switch"]:checked {
+    background: Highlight;
+  }
+
+  input[role="switch"]:checked::after {
+    background: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

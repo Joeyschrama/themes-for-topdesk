@@ -12,9 +12,12 @@
 
   const LABELS = { test: 'Test', acceptance: 'Acceptance', live: 'Live' };
   let marker = null;
+  let marks = {};
+  let allowed = true;
 
-  function show(marks = {}) {
-    const kind = marks[location.hostname];
+  function show(next = marks) {
+    marks = next;
+    const kind = allowed && marks[location.hostname];
     if (!LABELS[kind]) {
       marker?.remove();
       marker = null;
@@ -30,11 +33,20 @@
     marker.firstChild.textContent = chrome.i18n?.getMessage(`mark${LABELS[kind]}`) || LABELS[kind];
   }
 
-  const load = () => chrome.storage.local.get({ marks: {} }).then(({ marks }) => show(marks));
+  // content.js, which hears when access to this site is taken away or given back
+  globalThis.tdmMarker = {
+    allow(next) {
+      if (next === allowed) return;
+      allowed = next;
+      show();
+    }
+  };
+
+  const load = () => chrome.storage.local.get({ marks: {} }).then((stored) => show(stored.marks));
   // Added after parsing: an element before <head> could upset the page's own scripts.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load, { once: true });
   else load();
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.marks && document.readyState !== 'loading') show(changes.marks.newValue);
+    if (area === 'local' && changes.marks && document.readyState !== 'loading') show(changes.marks.newValue || {});
   });
 })();

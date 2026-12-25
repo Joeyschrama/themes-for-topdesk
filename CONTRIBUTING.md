@@ -27,7 +27,9 @@ and no screenshots of production data. Replace text with dummy values before pas
    | an editor or e-mail body | `src/styles/editors.css` (inside shadow DOM: `SHADOW_CSS` in `src/content.js`) |
 
 3. Reload the extension, refresh TOPdesk, and check a few dark and light presets and the "off" state.
-4. Run `node tests/recolor.test.js` and `node tests/features.test.js`.
+4. Run `node tests/recolor.test.js`, `node tests/features.test.js` and `node tests/contrast.test.js`.
+   The last one measures text and controls in every preset and state from the stylesheets themselves
+   (`--report` prints every ratio). If you add a rule that paints text on a new fill, add a line for it.
 
 ## Add a theme preset
 

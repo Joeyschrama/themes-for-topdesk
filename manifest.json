@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "122",
   "name": "Dark Mode for TOPdesk",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "icons": {
@@ -19,6 +19,10 @@
       "32": "icons/icon32.png"
     }
   },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
   "commands": {
     "toggle-dark-mode": {
       "suggested_key": { "default": "Alt+Shift+D" },
@@ -30,7 +34,7 @@
   "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": {
     "service_worker": "src/background.js",
-    "scripts": ["src/background.js"]
+    "scripts": ["src/schedule.js", "src/background.js"]
   },
   "content_scripts": [
     {
@@ -42,9 +46,10 @@
         "src/styles/ssp.css",
         "src/styles/editors.css",
         "src/styles/redesign.css",
-        "src/styles/marker.css"
+        "src/styles/marker.css",
+        "src/styles/accent.css"
       ],
-      "js": ["src/recolor.js", "src/content.js", "src/marker.js"],
+      "js": ["src/schedule.js", "src/recolor.js", "src/content.js", "src/marker.js"],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,

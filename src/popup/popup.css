@@ -374,6 +374,15 @@ footer {
   gap: 10px;
 }
 
+#ownRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
 #markRow {
   display: flex;
   flex: none;
@@ -455,6 +464,14 @@ button.secondary {
 button.secondary:hover {
   background: var(--surface-2);
   filter: none;
+}
+
+#settings {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
 }
 
 footer button {

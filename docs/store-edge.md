@@ -68,7 +68,7 @@ Restyle TOPdesk pages: accessible dark and light themes and an optional cleaner 
 **storage**
 
 ```text
-Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch and the Test, Acceptance or Live markers of sites.
+Saves the on/off switch, the chosen dark and light themes, the follow-system setting, the new-look switch, the accent colour and schedule, and per site its own theme and its Test, Acceptance or Live marker.
 ```
 
 **activeTab**

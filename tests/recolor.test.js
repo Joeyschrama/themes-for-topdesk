@@ -122,7 +122,8 @@ delete globalThis.Image;
 // Which granted origins need the dynamic content script
 globalThis.chrome = {
   runtime: { getManifest: () => ({ content_scripts: [{ css: [], js: [] }] }), onInstalled: { addListener() {} }, onStartup: { addListener() {} } },
-  permissions: { onAdded: { addListener() {} }, onRemoved: { addListener() {} } }
+  permissions: { onAdded: { addListener() {} }, onRemoved: { addListener() {} } },
+  storage: { onChanged: { addListener() {} } }
 };
 const { isCustom, relative } = require('../src/background.js');
 // Chrome returns the manifest's paths as written, Firefox as full URLs
@@ -314,3 +315,33 @@ console.log(`All checks passed for ${themes.length} presets.`);
 
 // Design-system links are plain text: a filled --ds-link-bg-color boxes every link
 assert.doesNotMatch(css, /--ds-link-bg-color/);
+
+// Your own accent colour: every hue stays readable on every preset (styles/accent.css)
+const accentCss = fs.readFileSync(path.join(__dirname, '../src/styles/accent.css'), 'utf8').replace(/\r\n/g, '\n');
+const accentBlock = (selector) => {
+  const body = accentCss.split(`:is(:root, [data-tdm-swatch])${selector}[data-tdm-accent] {`)[1];
+  assert.ok(body, `accent.css has no block ${selector}`);
+  return Object.fromEntries([...body.split('}')[0].matchAll(/--tdm-([\w-]+): oklch\(([\d.]+) ([\d.]+) var\(--tdm-hue\)\)/g)].map((m) => [m[1], [Number(m[2]), Number(m[3])]]));
+};
+const oklch = (L, chroma, hue) => {
+  const A = chroma * Math.cos((hue * Math.PI) / 180);
+  const B = chroma * Math.sin((hue * Math.PI) / 180);
+  const [x, y, z] = [[0.3963377774, 0.2158037573], [-0.1055613458, -0.0638541728], [-0.0894841775, -1.291485548]]
+    .map(([p, q]) => (L + p * A + q * B) ** 3);
+  return toHex([4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z,
+    -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z,
+    -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z].map(gamma));
+};
+for (const { id } of themes) {
+  const theme = presetOf(id);
+  const accent = accentBlock(id === 'high-contrast' || id === 'light-contrast' ? `[data-tdm="${id}"]` : isLight(id) ? '[data-tdm^="light-"]' : ['slate', 'nord'].includes(id) ? `[data-tdm="${id}"]` : '[data-tdm]');
+  const min = id === 'high-contrast' || id === 'light-contrast' ? 7 : 4.5;
+  for (let hue = 0; hue < 360; hue += 3) {
+    const colour = (name) => oklch(...accent[name], hue);
+    for (const surface of ['bg', 'surface', 'surface-2']) check(colour('accent'), theme[surface], min, `${id}: accent hue ${hue} on ${surface}`);
+    for (const fill of ['accent', 'accent-hover']) check(theme['on-accent'], colour(fill), 4.5, `${id}: button text on ${fill} hue ${hue}`);
+    check('#ffffff', colour('accent-strong'), 4.5, `${id}: white on accent-strong hue ${hue}`);
+    check(theme.text, mix(colour('accent'), theme.surface, 24), 4.5, `${id}: selected row hue ${hue}`);
+  }
+}
+console.log('Accent colours checked.');

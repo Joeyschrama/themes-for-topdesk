@@ -50,6 +50,12 @@
   "thisSite": {
     "message": "This site"
   },
+  "ownTheme": {
+    "message": "Own theme for this site"
+  },
+  "ownThemeTitle": {
+    "message": "The theme you pick is then used on this site only"
+  },
   "markAs": {
     "message": "Mark as"
   },
@@ -257,5 +263,96 @@
   },
   "about_light_contrast": {
     "message": "Black on white"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsTitle": {
+    "message": "Accent colour, schedule and backup"
+  },
+  "settingsPage": {
+    "message": "Dark Mode for TOPdesk: settings"
+  },
+  "noticeSchedule": {
+    "message": "Dark from $p1$ on your schedule.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noticeUsedByDay": {
+    "message": "Used by day on your schedule."
+  },
+  "showingDay": {
+    "message": "Daytime: $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showingDayPlain": {
+    "message": "Daytime: dark mode waits."
+  },
+  "accentHeading": {
+    "message": "Accent colour"
+  },
+  "ownAccent": {
+    "message": "Your own accent colour"
+  },
+  "ownAccentHelp": {
+    "message": "For links, buttons and selections, in every theme"
+  },
+  "hue": {
+    "message": "Hue"
+  },
+  "sampleLink": {
+    "message": "A link"
+  },
+  "sampleSelected": {
+    "message": "A selected row"
+  },
+  "sampleButton": {
+    "message": "A button"
+  },
+  "scheduleHeading": {
+    "message": "Day and night"
+  },
+  "useSchedule": {
+    "message": "Dark on a schedule"
+  },
+  "useScheduleHelp": {
+    "message": "Your light theme by day, your dark theme at night"
+  },
+  "darkFrom": {
+    "message": "Dark from"
+  },
+  "darkUntil": {
+    "message": "until"
+  },
+  "scheduleWaits": {
+    "message": "Dark mode is off, so the schedule waits."
+  },
+  "backupHeading": {
+    "message": "Backup"
+  },
+  "backupHelp": {
+    "message": "Save your settings, themes per site and site labels to a file, or bring them back. Access to your own domains is not in the file: allow it again from the popup."
+  },
+  "exportSettings": {
+    "message": "Export settings"
+  },
+  "importSettings": {
+    "message": "Import settings"
+  },
+  "exported": {
+    "message": "Saved to your downloads."
+  },
+  "imported": {
+    "message": "Settings imported."
+  },
+  "importFailed": {
+    "message": "That file is not a settings backup of this extension."
   }
 }

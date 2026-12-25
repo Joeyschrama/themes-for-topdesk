@@ -12,14 +12,20 @@ The popup reads the address of the current tab to show whether the theme is enab
 
 ## What the extension stores
 
-- **Your settings** (on or off, dark theme, light theme, follow system, new look) in your browser's sync storage. If you use
+- **Your settings** (on or off, dark theme, light theme, follow system, new look, accent colour, schedule and its times) in your browser's sync storage. If you use
   browser sync, your browser vendor copies these settings between your own devices.
 - **Your appearance preference** (the dark theme's name or "off", the light theme's name, whether
-  it follows the system, and whether the new look is on) in the
+  it follows the system or a schedule and its times, the accent colour, and whether the new look is on) in the
   TOPdesk site's local storage, so pages do not flash white while loading.
 
 - **Site markers** (the address of a site you marked, and whether it is test, acceptance or live) in
   the extension's local storage on this device. They are not synced.
+
+- **Site themes** (the address of a site you gave its own theme, and which themes) in the extension's
+  local storage on this device. They are not synced.
+
+- **Backup files** are made only when you press Export settings. The file goes to your own computer
+  and holds your settings, including the addresses of sites you marked or gave their own theme.
 
 ## Network
 
