@@ -63,6 +63,21 @@
   let sweepTimer = 0;
   let printing = false;
 
+  // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
+  // Without the attribute every translated colour falls back to the original. Declared here
+  // because a rewritten document needs the same listeners again.
+  function setPrinting(next) {
+    printing = next;
+    mark();
+    for (const style of shadows.values()) style.textContent = shadowCss();
+  }
+  const beforePrint = () => setPrinting(true);
+  const afterPrint = () => setPrinting(false);
+  function watchPrinting() {
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+  }
+
   // Puts everything the stylesheets key on onto <html>.
   function mark() {
     if (window !== window.top) root.dataset.tdmFrame = ''; // see base.css
@@ -219,6 +234,7 @@
     flushScheduled = false;
     mark();
     document.addEventListener('load', onLoad, true);
+    watchPrinting();
     queue(root);
   }
 
@@ -296,13 +312,5 @@
 
   darkQuery.addEventListener('change', apply);
 
-  // Paper is white: print in TOPdesk's own colours, or light text comes out almost invisible.
-  // Without the attribute every translated colour falls back to the original.
-  function setPrinting(next) {
-    printing = next;
-    mark();
-    for (const style of shadows.values()) style.textContent = shadowCss();
-  }
-  window.addEventListener('beforeprint', () => setPrinting(true));
-  window.addEventListener('afterprint', () => setPrinting(false));
+  watchPrinting();
 })();
