@@ -439,8 +439,9 @@
   border-bottom-color: var(--ui-accent) !important;
 }
 
-/* Card toolbar. Save is filled once there is something to save. */
-:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"] {
+/* Card toolbar. Save is filled once there is something to save. Blue buttons keep TOPdesk's fill,
+   as their label is white. */
+:root[data-tdm-ui] [role="menuitem"][guielement="toolbar_button"]:not([mstyles~="blue"]) {
   border: 1px solid var(--ui-line-strong) !important;
   background-color: var(--ui-surface) !important;
 }
