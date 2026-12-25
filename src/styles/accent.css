@@ -4,8 +4,22 @@
  * tests/recolor.test.js checks every hue against every preset.
  */
 :is(:root, [data-tdm-swatch])[data-tdm][data-tdm-accent] {
-  --tdm-accent: oklch(0.77 0.12 var(--tdm-hue));
-  --tdm-accent-hover: oklch(0.83 0.09 var(--tdm-hue));
+  --tdm-accent: oklch(0.74 0.11 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.81 0.09 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.5 0.13 var(--tdm-hue));
+}
+
+/* Selected rows are tinted with the accent: Slate's secondary text needs a darker one there,
+ * Nordic Frost's lighter surfaces a lighter one. */
+:is(:root, [data-tdm-swatch])[data-tdm="slate"][data-tdm-accent] {
+  --tdm-accent: oklch(0.705 0.11 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.79 0.09 var(--tdm-hue));
+  --tdm-accent-strong: oklch(0.5 0.13 var(--tdm-hue));
+}
+
+:is(:root, [data-tdm-swatch])[data-tdm="nord"][data-tdm-accent] {
+  --tdm-accent: oklch(0.82 0.09 var(--tdm-hue));
+  --tdm-accent-hover: oklch(0.87 0.07 var(--tdm-hue));
   --tdm-accent-strong: oklch(0.5 0.13 var(--tdm-hue));
 }
 

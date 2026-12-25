@@ -334,7 +334,7 @@ const oklch = (L, chroma, hue) => {
 };
 for (const { id } of themes) {
   const theme = presetOf(id);
-  const accent = accentBlock(id === 'high-contrast' || id === 'light-contrast' ? `[data-tdm="${id}"]` : isLight(id) ? '[data-tdm^="light-"]' : '[data-tdm]');
+  const accent = accentBlock(id === 'high-contrast' || id === 'light-contrast' ? `[data-tdm="${id}"]` : isLight(id) ? '[data-tdm^="light-"]' : ['slate', 'nord'].includes(id) ? `[data-tdm="${id}"]` : '[data-tdm]');
   const min = id === 'high-contrast' || id === 'light-contrast' ? 7 : 4.5;
   for (let hue = 0; hue < 360; hue += 3) {
     const colour = (name) => oklch(...accent[name], hue);
