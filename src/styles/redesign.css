@@ -1,6 +1,7 @@
 /*
- * Opt-in "new look" for the incident list and card, the asset card, the TOPdesk Menu and the
- * module pages, plus drop-down menus, option lists and classic dialogs.
+ * Opt-in "new look" for the home page, the incident list and card, the asset card, the TOPdesk
+ * Menu and the module pages, plus drop-down menus, option lists, classic dialogs and pages built
+ * on TOPdesk's design system.
  * Everything is scoped to html[data-tdm-ui]; it works with the dark theme on or off.
  * The asset overview lives in shadow roots: see SHADOW_UI_CSS in content.js.
  *
@@ -48,6 +49,49 @@
   --ui-late-bg: color-mix(in srgb, var(--tdm-danger) 6%, transparent);
   --ui-hidden: color-mix(in srgb, var(--tdm-warning) 12%, var(--tdm-surface));
   --ui-module: var(--tdm-warning);
+}
+
+/* ---------- Newer pages ---------- */
+
+/* Pages built on TOPdesk's design system take their colours from its variables, which also reach
+   into components. The dark theme sets the same ones in tokens.css, so this is for light only.
+   Fills and status colours stay TOPdesk's own. The portal (data-tdm-ssp) is left alone. */
+:root[data-tdm-ui]:not([data-tdm], [data-tdm-ssp]) {
+  --ds-bg-subtle: var(--ui-canvas);
+  --ds-color-bg-subtle: var(--ui-canvas);
+  --ds-color-bg-subtle-override: var(--ui-canvas);
+  --ds-bg-mild: var(--ui-sunk);
+  --ds-color-bg-mild: var(--ui-sunk);
+  --ds-color-bg-mild-override: var(--ui-sunk);
+  --ds-border-muted: var(--ui-line);
+  --ds-color-border-muted: var(--ui-line);
+  --ds-color-border-muted-override: var(--ui-line);
+  --ds-fg-default: var(--ui-ink);
+  --ds-color-fg-default: var(--ui-ink);
+  --ds-color-fg-default-override: var(--ui-ink);
+  --ds-fg-muted: var(--ui-ink-2);
+  --ds-color-fg-muted: var(--ui-ink-2);
+  --ds-color-fg-muted-override: var(--ui-ink-2);
+  --ds-fg-soft: var(--ui-ink-2);
+  --ds-color-fg-soft: var(--ui-ink-2);
+  --ds-color-fg-soft-override: var(--ui-ink-2);
+  --ds-fg-subtle: var(--ui-ink-2);
+  --ds-color-fg-subtle: var(--ui-ink-2);
+  --ds-color-fg-subtle-override: var(--ui-ink-2);
+  --ds-fg-primary-default: var(--ui-accent);
+  --ds-color-fg-primary-default: var(--ui-accent);
+  --ds-color-fg-primary-default-override: var(--ui-accent);
+  --ds-border-primary-default: var(--ui-accent);
+  --ds-color-border-primary-default: var(--ui-accent);
+  --ds-color-border-primary-default-override: var(--ui-accent);
+  --ds-color-field-border: var(--ui-control);
+  --ds-color-field-border-override: var(--ui-control);
+  --ds-color-field-border-focus: var(--ui-accent);
+  --ds-color-field-border-focus-override: var(--ui-accent);
+  --ds-color-field-fg: var(--ui-ink);
+  --ds-color-field-fg-override: var(--ui-ink);
+  --ds-color-field-label-fg: var(--ui-ink-2);
+  --ds-color-field-label-fg-override: var(--ui-ink-2);
 }
 
 /* ---------- Type ---------- */
@@ -137,17 +181,17 @@
   font-weight: 600;
 }
 
-/* Only windows with a navigator: the home page keeps its widgets */
-:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget"] {
+/* Widgets, on module pages and the home page */
+:root[data-tdm-ui] [guielement="toplevelwindow"] [guielement="widget"] {
   border-radius: 12px;
   box-shadow: 0 0 0 1px var(--ui-line);
 }
 
-:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget_header"] {
+:root[data-tdm-ui] [guielement="toplevelwindow"] [guielement="widget_header"] {
   border-radius: 12px 12px 0 0;
 }
 
-:root[data-tdm-ui] [guielement="toplevelwindow"]:has([guielement="navigator_container"]) [guielement="widget_content_area"] {
+:root[data-tdm-ui] [guielement="toplevelwindow"] [guielement="widget_content_area"] {
   border-radius: 0 0 12px 12px;
 }
 
@@ -361,6 +405,12 @@
 
 :root[data-tdm-ui] :is(input[role="combobox"], input[mtype="textbox"]):focus {
   border-color: var(--ui-accent) !important;
+}
+
+/* Classic pages outside dialogs. Shape and border only: their fills can carry meaning. */
+:root[data-tdm-ui] :is(input.textbox, select.dropdownselect) {
+  border-color: var(--ui-control) !important;
+  border-radius: 8px !important;
 }
 
 /* Tabs */
