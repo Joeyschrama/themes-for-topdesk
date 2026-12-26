@@ -1,65 +1,113 @@
 <p align="center">
-  <img src="icons/icon128.png" width="96" height="96" alt="">
-</p>
-
-<h1 align="center">Themes for TOPdesk</h1>
-
-<p align="center">
-  <strong>Dark mode, light themes and more for <a href="https://www.topdesk.com/">TOPdesk</a>.</strong><br>
-  A browser extension that is easy on the eyes and keeps every status colour where it belongs.
+  <img src="docs/images/banner.webp" alt="Themes for TOPdesk: dark mode, light themes and more, fifteen themes" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><img src="https://img.shields.io/github/v/release/Joeyschrama/themes-for-topdesk?label=release&color=4c9aff" alt="Latest release"></a>
-  <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/data%20collected-none-3fb950" alt="Collects no data">
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><img src="https://img.shields.io/github/v/release/Joeyschrama/themes-for-topdesk?style=for-the-badge&label=release&labelColor=152445&color=4c9aff" alt="Latest release"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Joeyschrama/themes-for-topdesk/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=152445" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff9f5a?style=for-the-badge&labelColor=152445" alt="MIT license"></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/data_collected-none-3fb950?style=for-the-badge&labelColor=152445" alt="Collects no data"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><strong>Download</strong></a> ·
   <a href="https://joeyschrama.github.io/themes-for-topdesk/"><strong>Live before and after</strong></a> ·
+  <a href="#pick-your-theme">Themes</a> ·
+  <a href="#what-you-get">Features</a> ·
   <a href="#installation">Installation</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#themes">Themes</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
+Themes for TOPdesk is a browser extension that gives [TOPdesk](https://www.topdesk.com/) a dark mode, or a light theme
+of your own. You get **fifteen themes**, your own accent colour, and every status colour stays where it belongs.
+
 <p align="center">
-  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right"></a>
-  <br><sub>Standard TOPdesk on the left, Slate Dark with the New look on the right.
-  <a href="https://joeyschrama.github.io/themes-for-topdesk/">Drag the slider yourself.</a></sub>
+  <img src="docs/images/all-themes.webp" alt="The same incident list changing from standard TOPdesk through all fifteen themes" width="100%">
 </p>
 
 > [!NOTE]
 > An unofficial community project, not affiliated with or endorsed by TOPdesk.
-> All names, calls and messages in the screenshots are made up.
+> All names, calls and messages in the pictures are made up.
 
-## Features
+## Pick your theme
 
-### Look
+Click a picture to see it larger.
 
-- **15 themes:** eight dark and seven light, plus your own accent colour.
-- **New look (beta, off by default):** a calmer design for incidents, assets, menus and filter windows,
-  with or without dark mode.
-- **Meaning stays intact:** SLA warnings, status colours, avatars and photos are not inverted.
-- **Readable:** every theme is tested against WCAG AA contrast, including hover, selected and focus states.
+### Dark
 
-### Comfort
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/slate.jpg"><img src="docs/images/themes/slate.webp" alt="Incident list in Slate Dark"></a><br><b>Slate Dark</b><br>The default: deep blue-grey with a clear blue accent</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/charcoal.jpg"><img src="docs/images/themes/charcoal.webp" alt="Incident list in Dimmed Charcoal"></a><br><b>Dimmed Charcoal</b><br>Neutral grey with softer contrast</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/midnight.jpg"><img src="docs/images/themes/midnight.webp" alt="Incident list in Midnight"></a><br><b>Midnight</b><br>True black, for OLED screens</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/nord.jpg"><img src="docs/images/themes/nord.webp" alt="Incident list in Nordic Frost"></a><br><b>Nordic Frost</b><br>Cool blue-grey with a frosty accent</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/espresso.jpg"><img src="docs/images/themes/espresso.webp" alt="Incident list in Warm Espresso"></a><br><b>Warm Espresso</b><br>Warm browns with an amber accent</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/forest.jpg"><img src="docs/images/themes/forest.webp" alt="Incident list in Deep Forest"></a><br><b>Deep Forest</b><br>Pine greens with a mint accent</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/plum.jpg"><img src="docs/images/themes/plum.webp" alt="Incident list in Royal Plum"></a><br><b>Royal Plum</b><br>Muted purples with a lavender accent</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/high-contrast.jpg"><img src="docs/images/themes/high-contrast.webp" alt="Incident list in High Contrast"></a><br><b>High Contrast</b><br>Maximum legibility</td>
+  </tr>
+</table>
 
-- **One shortcut:** **Alt+Shift+D** switches all open tabs at once, without reloading.
-- **Automatic:** follow your system theme, or switch by the clock.
-- **Per site:** give a TOPdesk address its own theme, and mark it as Test, Acceptance or Live.
-- **Yours to keep:** export your settings to a file and import them again. English and Dutch.
+### Light
 
-### Coverage
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-paper.jpg"><img src="docs/images/themes/light-paper.webp" alt="Incident list in Warm Paper"></a><br><b>Warm Paper</b><br>Cream surfaces with an amber accent</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-grey.jpg"><img src="docs/images/themes/light-grey.webp" alt="Incident list in Soft Grey"></a><br><b>Soft Grey</b><br>Dimmed white, for less glare</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-mist.jpg"><img src="docs/images/themes/light-mist.webp" alt="Incident list in Nordic Mist"></a><br><b>Nordic Mist</b><br>Cool blue-grey</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-sage.jpg"><img src="docs/images/themes/light-sage.webp" alt="Incident list in Garden Sage"></a><br><b>Garden Sage</b><br>Soft green</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-rose.jpg"><img src="docs/images/themes/light-rose.webp" alt="Incident list in Dusty Rose"></a><br><b>Dusty Rose</b><br>Pink with a berry accent</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-lavender.jpg"><img src="docs/images/themes/light-lavender.webp" alt="Incident list in Lavender"></a><br><b>Lavender</b><br>Pale violet</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/themes-src/light-contrast.jpg"><img src="docs/images/themes/light-contrast.webp" alt="Incident list in High Contrast"></a><br><b>High Contrast</b><br>Black on white</td>
+    <td width="50%" align="center"><a href="docs/images/themes-src/standard.jpg"><img src="docs/images/themes/standard.webp" alt="Incident list in TOPdesk"></a><br><b>TOPdesk</b><br>The original colours, whenever you want them</td>
+  </tr>
+</table>
 
-- **Goes deep:** nested frames, shadow DOM, classic grids and cards, rich-text editors and HTML e-mail.
-- **Dark charts:** report charts and dashboard sparklines turn dark and keep their colours.
-- **Your own domain:** on-premise and vanity TOPdesk addresses work too, one domain at a time.
-- **Prints normally:** tickets print in TOPdesk's own colours, also while dark mode is on.
+A light theme shows while dark mode is off, or while **Follow system theme** is on and your system is light. It tints
+the pages and the TOPdesk menu and keeps status colours and text in editors as they are. Choose **TOPdesk** to keep the
+original colours.
 
-## Screenshots
+## What you get
+
+<p align="center">
+  <img src="docs/images/close.webp" alt="Close-ups of an incident card with its editor in Warm Espresso, overdue calls in Midnight and status labels in Dusty Rose" width="100%">
+</p>
+
+- **Meaning stays intact.** SLA warnings, status colours, avatars and photos are not inverted.
+- **Made to be read.** Every theme is tested against WCAG AA contrast, including hover, selected and focus states.
+- **All of TOPdesk.** Nested frames, shadow DOM, grids and cards, rich-text editors, HTML e-mail and report charts.
+- **One shortcut.** **Alt+Shift+D** switches all open tabs at once, without reloading.
+- **Automatic.** Follow your system theme, or switch by the clock.
+- **Per site.** Give a TOPdesk address its own theme, and mark it as Test, Acceptance or Live.
+- **Your own domain.** On-premise and vanity TOPdesk addresses work too, one domain at a time.
+- **Yours to keep.** Export your settings to a file and import them again. English and Dutch.
+- **Prints normally.** Tickets print in TOPdesk's own colours, also while dark mode is on.
+
+## Before and after
+
+<p align="center">
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/"><img src="docs/images/before-after-card.png" alt="An incident card, split diagonally: standard TOPdesk on the left, the extension on the right" width="100%"></a>
+  <br><sub>Standard TOPdesk on the left, Slate Dark with the New look on the right.
+  <a href="https://joeyschrama.github.io/themes-for-topdesk/">Drag the slider yourself.</a></sub>
+</p>
+
+## The New look
+
+An optional, calmer design (beta, off by default) for the home page, incidents, assets, menus and filter windows. It
+works with dark mode on or off. An overdue call gets a red stripe and a red target date instead of a fully red line, and
+actions that are hidden from the caller are tinted amber. Layout and workflows stay the same.
 
 <table>
   <tr>
@@ -84,19 +132,6 @@
   </tr>
 </table>
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/images/popup.png" width="300" alt="The popup with the on/off switch, theme previews, settings and the current site">
-      <br><sub><strong>Popup:</strong> themes and everyday switches</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/images/settings.png" width="320" alt="The settings page with accent colour, day and night schedule and backup">
-      <br><sub><strong>Settings:</strong> accent colour, schedule and backup</sub>
-    </td>
-  </tr>
-</table>
-
 <details>
 <summary><strong>More screenshots</strong></summary>
 <br>
@@ -109,38 +144,20 @@
 
 </details>
 
-## Themes
+## Popup and settings
 
-![The eight dark themes side by side](docs/images/themes.png)
-
-| Theme | Character |
-|-------|-----------|
-| Slate Dark | The default: deep blue-grey with a clear blue accent |
-| Dimmed Charcoal | Neutral grey with softer contrast |
-| Midnight | True black, for OLED screens |
-| Nordic Frost | Cool blue-grey with a frosty accent |
-| Warm Espresso | Warm browns with an amber accent |
-| Deep Forest | Pine greens with a mint accent |
-| Royal Plum | Muted purples with a lavender accent |
-| High Contrast | Maximum legibility |
-
-### Light themes
-
-![The seven light themes side by side](docs/images/themes-light.png)
-
-| Theme | Character |
-|-------|-----------|
-| Warm Paper | Cream surfaces with an amber accent |
-| Soft Grey | Dimmed white, for less glare |
-| Nordic Mist | Cool blue-grey |
-| Garden Sage | Soft green |
-| Dusty Rose | Pink with a berry accent |
-| Lavender | Pale violet |
-| High Contrast | Black on white |
-
-A light theme shows while dark mode is off, or while **Follow system theme** is on and your system is
-light. It tints the pages and the TOPdesk menu and keeps status colours and text in editors as they
-are. Choose **TOPdesk** to keep the original colours.
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/popup.png" width="300" alt="The popup with the on/off switch, theme previews, settings and the current site">
+      <br><sub><strong>Popup:</strong> themes and everyday switches</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/settings.png" width="320" alt="The settings page with accent colour, day and night schedule and backup">
+      <br><sub><strong>Settings:</strong> accent colour, schedule and backup</sub>
+    </td>
+  </tr>
+</table>
 
 ## Installation
 
@@ -202,12 +219,7 @@ Under **This site**, **Mark as** puts a coloured label at the top of that TOPdes
 **Test**, purple for **Acceptance**, red for **Live**. The same word leads the tab's title, so you can
 tell tabs apart before opening them. It works with dark mode on or off, and is not printed.
 
-Turn on **New look** for a calmer design of the home page, the incident list and card, the asset overview
-and asset card, the TOPdesk Menu, the module pages, drop-down menus, option lists, classic dialogs such
-as the list filter, and newer pages built on TOPdesk's design system. It is independent of dark mode: an overdue call gets a
-red stripe and a red target date instead of a fully red line, and actions that are hidden from the
-caller are tinted amber. Layout and workflows stay the same. It is in beta and may need updates when
-TOPdesk changes its pages.
+Turn on **New look** for [the calmer design](#the-new-look). It is in beta and may need updates when TOPdesk changes its pages.
 
 ### Your own TOPdesk domain
 
@@ -289,9 +301,16 @@ node tests/features.test.js
 node tests/contrast.test.js
 ```
 
+`node tools/readme-images.js` redraws the pictures at the top of this page.
+
 [CONTRIBUTING.md](CONTRIBUTING.md) explains where to fix an unstyled element and how to add a theme.
 
 To publish a release, set `version` in `manifest.json`, then push a matching tag such as `v1.0.0`.
+
+## Questions and ideas
+
+Something looks wrong, or a page is not covered? [Open an issue](https://github.com/Joeyschrama/themes-for-topdesk/issues),
+without real data. If the extension makes your working day easier on the eyes, a star helps other people find it.
 
 ## License
 
