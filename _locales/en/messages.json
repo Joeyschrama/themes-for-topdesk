@@ -264,6 +264,9 @@
   "about_light_contrast": {
     "message": "Black on white"
   },
+  "back": {
+    "message": "Back"
+  },
   "settings": {
     "message": "Settings"
   },

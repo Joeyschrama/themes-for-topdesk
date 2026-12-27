@@ -104,6 +104,7 @@ document.documentElement.lang = t('lang'); // screen readers pick their voice by
 for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
 for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
 $('hue').value = HUE;
+$('back').hidden = new URLSearchParams(location.search).get('from') !== 'welcome';
 
 $('version').textContent = t('version', chrome.runtime.getManifest().version);
 (async () => {

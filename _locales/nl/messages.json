@@ -264,6 +264,9 @@
   "about_light_contrast": {
     "message": "Zwart op wit"
   },
+  "back": {
+    "message": "Terug"
+  },
   "settings": {
     "message": "Instellingen"
   },
