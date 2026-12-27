@@ -123,9 +123,9 @@ The code is plain JavaScript and CSS with no build step, minification or third-p
 **Version notes**
 
 ```text
-Adds seven light themes, a theme per site, your own accent colour, a day and night schedule, settings
-export and import, better contrast in all themes, the Alt+Shift+D shortcut, Test, Acceptance and Live
-markers, dark charts, normal printing, Dutch, and "New look" (beta), which is off by default.
+New logo. The welcome page now has the "New look" switch, and "More settings" opens the settings
+page in the same tab, with a Back button. No new permissions, and nothing changes in how your data is
+handled.
 ```
 
 ## Dutch listing
