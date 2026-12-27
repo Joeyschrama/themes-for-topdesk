@@ -200,7 +200,9 @@ Temporary add-ons are removed when Firefox closes. A permanent install needs a s
 
 Click the toolbar icon to turn dark mode on or off, pick a theme, or follow the system theme. Changes
 apply immediately and are saved with your browser's sync storage. Pick the dark and the light theme
-under **Dark themes** and **Light themes**. After installing, a welcome page lets you pick a first theme.
+under **Dark themes** and **Light themes**. After installing, a welcome page lets you turn on the
+[New look](#the-new-look) and pick a first theme. Its **More settings** button opens the settings page in the same tab,
+and **Back** returns you to the welcome page.
 
 Press **Alt+Shift+D** to turn dark mode on or off without opening the popup. If **Follow system
 theme** keeps the page light, the shortcut pauses following and goes dark; press again to resume. To change the keys, open
@@ -219,7 +221,7 @@ Under **This site**, **Mark as** puts a coloured label at the top of that TOPdes
 **Test**, purple for **Acceptance**, red for **Live**. The same word leads the tab's title, so you can
 tell tabs apart before opening them. It works with dark mode on or off, and is not printed.
 
-Turn on **New look** for [the calmer design](#the-new-look). It is in beta and may need updates when TOPdesk changes its pages.
+Turn on **New look**, in the popup or on the welcome page, for [the calmer design](#the-new-look). It is in beta and may need updates when TOPdesk changes its pages.
 
 ### Your own TOPdesk domain
 
