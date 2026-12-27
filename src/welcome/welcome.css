@@ -1,4 +1,24 @@
 /* The welcome page, on top of the settings page's styles (../options/options.css). */
+/* The new look is the extension's other half, so it gets the accent outline. */
+.look {
+  border-color: var(--accent);
+}
+
+.look .row {
+  border-top: 0;
+  padding-block: 14px;
+}
+
+.look em {
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-style: normal;
+}
+
 .group {
   padding: 12px 16px 14px;
   border-top: 1px solid var(--border);

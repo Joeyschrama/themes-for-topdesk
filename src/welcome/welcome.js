@@ -7,7 +7,7 @@ const t = (key, ...values) => chrome.i18n.getMessage(key, values);
 const $ = (id) => document.getElementById(id);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const DEFAULTS = {
-  enabled: true, theme: 'slate', lightTheme: '', followSystem: false,
+  enabled: true, theme: 'slate', lightTheme: '', followSystem: false, redesign: false,
   schedule: false, darkFrom: '19:00', darkUntil: '07:00', accent: -1
 };
 const isLight = (id) => id === '' || id.startsWith('light-');
@@ -34,6 +34,7 @@ function wear(element, id) {
 
 function render() {
   const current = onScreen();
+  $('redesign').checked = settings.redesign;
   wear(document.body, current);
   document.documentElement.classList.toggle('dark', !isLight(current));
   for (const button of document.querySelectorAll('.swatches button')) {
@@ -65,7 +66,13 @@ for (const id of ['', ...TDM_THEMES.map((theme) => theme.id)]) {
 
 document.documentElement.lang = t('lang'); // screen readers pick their voice by this
 for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
-$('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
+for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+$('redesign').addEventListener('change', (event) => {
+  settings.redesign = event.target.checked;
+  chrome.storage.sync.set({ redesign: settings.redesign });
+});
+// Same tab: the settings page shows a way back when it is opened from here.
+$('settings').addEventListener('click', () => location.assign('../options/options.html?from=welcome'));
 
 // No shortcut to show when the browser left it unassigned.
 (async () => {
@@ -81,6 +88,8 @@ const load = async () => {
   render();
 };
 systemDark.addEventListener('change', render);
+// The browser's back button can bring this page back as it was left: read the settings again.
+addEventListener('pageshow', (event) => event.persisted && load());
 chrome.storage.onChanged?.addListener((changes, area) => {
   if (area === 'sync') load();
 });
