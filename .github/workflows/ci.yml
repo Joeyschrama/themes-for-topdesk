@@ -21,3 +21,9 @@ jobs:
           node tests/recolor.test.js
           node tests/features.test.js
           node tests/contrast.test.js
+
+      - name: Build and check the Firefox versions
+        run: |
+          node tools/build.mjs
+          npx --yes web-ext@10.10.0 lint --self-hosted --source-dir dist/firefox
+          npx --yes web-ext@10.10.0 lint --source-dir dist/firefox-store

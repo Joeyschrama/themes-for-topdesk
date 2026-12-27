@@ -170,7 +170,7 @@ actions that are hidden from the caller are tinted amber. Layout and workflows s
 | Brave | 122 or newer | Expected to work, not tested yet |
 | Firefox | 140 or newer | Checked on a test page, not yet on a live TOPdesk |
 
-Download the zip for your browser from the
+For Chrome, Edge and Brave, download the `chromium` zip from the
 [latest release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) and unzip it into a folder you
 keep. To update later, copy the new files over that folder, so your settings stay. You can also clone
 the repository:
@@ -191,12 +191,15 @@ When loading the source folder, the browser may show a harmless warning about `b
 
 ### Firefox
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and select `manifest.json`.
+1. Open the [latest release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) in Firefox and
+   click the file ending in `firefox.xpi`. Mozilla has signed it.
+2. Click **Continue to Installation**, then **Add**.
 3. Reload any open TOPdesk tabs.
 
-Temporary add-ons are removed when Firefox closes. A permanent install needs a signed package from
-[addons.mozilla.org](https://addons.mozilla.org/developers/).
+It stays installed and updates itself from the releases on GitHub.
+
+To try the source code instead, open `about:debugging#/runtime/this-firefox`, click **Load Temporary
+Add-on** and select `manifest.json`. Firefox removes it again when it closes.
 
 ## Usage
 
@@ -310,6 +313,9 @@ node tests/contrast.test.js
 [CONTRIBUTING.md](CONTRIBUTING.md) explains where to fix an unstyled element and how to add a theme.
 
 To publish a release, set `version` in `manifest.json`, then push a matching tag such as `v1.0.0`.
+GitHub builds the zips and has Mozilla sign the Firefox version. That needs the repository secrets
+`AMO_JWT_ISSUER` and `AMO_JWT_SECRET`, from Mozilla's
+[API key page](https://addons.mozilla.org/developers/addon/api/key/).
 
 ## Questions and ideas
 
