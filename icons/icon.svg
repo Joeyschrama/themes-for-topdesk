@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- icon128.png is this artwork at 104px, leaving the transparent margin the Web Store asks for. -->
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#161b22" stroke="#4c9aff" stroke-width="6"/>
-  <path fill="#4c9aff" d="M82 26a40 40 0 1 0 20 63 32 32 0 0 1-20-63z"/>
-  <circle cx="94" cy="46" r="7" fill="#e6edf3"/>
+  <!-- icon128.png is this artwork at 104px, leaving the transparent margin the Web Store asks for.
+       icon16.png and icon32.png come from icon-small.svg. -->
+  <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fd4ff"/><stop offset=".5" stop-color="#4c8dff"/><stop offset="1" stop-color="#7a4ee6"/></linearGradient>
+  <mask id="k"><rect width="128" height="128" fill="#fff"/><circle cx="6" cy="64" r="13" fill="#000"/><circle cx="122" cy="64" r="13" fill="#000"/></mask></defs>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#111729"/>
+  <g transform="rotate(-10 64 64)"><rect x="10" y="30" width="108" height="68" rx="13" fill="url(#t)" mask="url(#k)"/>
+  <path fill="#fff" d="M66 41a23 23 0 1 0 17 37a20 20 0 0 1-17-37z"/></g>
 </svg>
