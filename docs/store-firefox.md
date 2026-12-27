@@ -6,10 +6,14 @@ Submit at <https://addons.mozilla.org/developers/addon/submit/> with a Mozilla a
 
 | What | File |
 |------|------|
-| Package | `themes-for-topdesk-v<version>-firefox.zip` from the [latest GitHub release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) |
+| Package | `themes-for-topdesk-v<version>-firefox-store.zip` from the [latest GitHub release](https://github.com/Joeyschrama/themes-for-topdesk/releases/latest) |
 | Screenshots, 1280x800 | `screenshots/store/01` to `06` (made-up data, English) |
 
 The icon comes from the package. Draw the images with `node tools/store-images.js`.
+
+The store package has `.1` behind its version number, such as 1.6.1.1: Mozilla accepts each number
+once, and the version signed for GitHub already uses 1.6.1. Upload the `.xpi` nowhere: the store
+refuses its update address. To upload a second time, raise `STORE_BUILD` in `tools/build.mjs`.
 
 **Do not submit 1.1.0 to Firefox.** In it, a domain you enable yourself turns light again after a
 reload. Publish a newer release first.
@@ -46,7 +50,7 @@ Temporary add-ons disappear when Firefox closes.
 
 ## Steps
 
-1. Choose **On this site**.
+1. Choose **On this site**. For an update, use **Upload New Version** on the existing add-on.
 2. Upload the package and wait for validation. Expect no errors and one warning about Firefox for
    Android (`KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION`); it does not matter for a
    desktop-only listing.

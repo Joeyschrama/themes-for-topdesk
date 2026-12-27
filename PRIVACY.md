@@ -32,6 +32,8 @@ The popup reads the address of the current tab to show whether the theme is enab
 The extension sends nothing to the developer or to third parties. It has no analytics, no tracking
 and no remote code.
 
+If you installed the Firefox version from GitHub, Firefox itself checks GitHub for updates now and then.
+
 ## Removing your data
 
 Uninstalling the extension removes its settings. Removing a custom domain in the popup also deletes
