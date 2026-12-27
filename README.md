@@ -3,10 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><img src="https://img.shields.io/github/v/release/Joeyschrama/themes-for-topdesk?style=for-the-badge&label=release&labelColor=152445&color=4c9aff" alt="Latest release"></a>
-  <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Joeyschrama/themes-for-topdesk/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=152445" alt="CI status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff9f5a?style=for-the-badge&labelColor=152445" alt="MIT license"></a>
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/data_collected-none-3fb950?style=for-the-badge&labelColor=152445" alt="Collects no data"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases/latest"><img src="https://raw.githubusercontent.com/Joeyschrama/themes-for-topdesk/badges/release.svg" alt="Latest release"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/releases"><img src="https://raw.githubusercontent.com/Joeyschrama/themes-for-topdesk/badges/downloads.svg" alt="Number of downloads"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/stargazers"><img src="https://raw.githubusercontent.com/Joeyschrama/themes-for-topdesk/badges/stars.svg" alt="Number of stars"></a>
+  <a href="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml"><img src="https://github.com/Joeyschrama/themes-for-topdesk/actions/workflows/ci.yml/badge.svg?branch=main" height="28" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://raw.githubusercontent.com/Joeyschrama/themes-for-topdesk/badges/license.svg" alt="MIT license"></a>
+  <a href="PRIVACY.md"><img src="https://raw.githubusercontent.com/Joeyschrama/themes-for-topdesk/badges/data.svg" alt="Collects no data"></a>
 </p>
 
 <p align="center">
